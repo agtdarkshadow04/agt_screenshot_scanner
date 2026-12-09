@@ -106,7 +106,9 @@ names the commit (TEST-8), on pull requests and pushes to `main`.
   (`worker-src 'self'`).
 - **Licensing:** the app is AGPL-3.0-or-later. A new dependency must pass `npm run check:licenses`; a licence joins its
   allowlist only with a reason in the PR. Never remove or hide the footer's **Source code** link, and keep it built
-  from `repository.url` and the commit. Bundled fonts stay unmodified under their own licences (UI-15).
+  from `repository.url` and the commit. Bundled fonts stay unmodified under their own licences (UI-15). The glyph templates
+  (`public/glyphs/templates.json`, CC BY-NC-SA 4.0 like NMS Glyphs Mono) are served as their own file and fetched at
+  run time: never import them or anything derived from them into `src/`, so no bundle mixes them with AGPL code.
 - **Test corpus:** the corpus is its own public repository under CC0 1.0 (`docs/PLAN.md` §10), read by CI with no
   credentials. Fixtures in this repository come from it, metadata stripped; never commit a screenshot that is not
   in the corpus.

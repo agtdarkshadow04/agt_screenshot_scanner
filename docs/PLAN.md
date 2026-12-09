@@ -36,7 +36,7 @@ Decisions already taken with the maintainer:
 | Scanning | **One screenshot at a time.** Screen type **Auto** by default, or chosen in a dropdown. Only as many screenshots as the important data needs (§4) |
 | Priority | **Reliability over completeness.** An empty, flagged field is better than a wrong value (§6) |
 | Recognizer | **Plain TypeScript compiled to JavaScript, no WebAssembly**, trained on real screenshots. No spec change and no CSP deviation (§5) |
-| Test data | A **public corpus** under CC0 1.0: the maintainer's 875 Hyades screenshots and members' contributions (1,180 in all, §3), in its own repository. A **small fixture set** cut from it is committed for `npm test` (§10) |
+| Test data | A **public corpus** under CC0 1.0: the maintainer's 874 Hyades screenshots and members' contributions (1,179 in all, §3), in its own repository. A **small fixture set** cut from it is committed for `npm test` (§10) |
 | Name | **AGT Screenshot Scanner** |
 
 ## 2. Identity (NAME-1, NAME-2, §2.1)
@@ -58,13 +58,13 @@ Decisions already taken with the maintainer:
 
 ## 3. What the corpus shows
 
-The corpus (§10) holds **1,180 screenshots of 123 systems** in three galaxies, in four setups (all at the
+The corpus (§10) holds **1,179 screenshots of 123 systems** in three galaxies, in four setups (all at the
 default HUD scale). Each system is in one setup only: the Eissentam member's PC and Xbox systems are different
 systems.
 
 | Setup | Contributor | Galaxy | Systems | Screenshots |
 | --- | --- | --- | ---: | ---: |
-| PC, 2560×1440 JPEG | the maintainer (Bevais region survey) | Hyades | 75 | 875 |
+| PC, 2560×1440 JPEG | the maintainer (Bevais region survey) | Hyades | 75 | 874 |
 | PC, 1920×1080 JPEG (28 of them cropped) | a member | Isdoraijung | 28 | 135 |
 | PC, 1920×1200 PNG | a member | Eissentam | 11 | 100 |
 | Xbox, 1920×1080 PNG | the same member | Eissentam | 9 | 70 |
@@ -200,15 +200,19 @@ left out for the same reason (§8).
   `src/lib/recognizer/model.bin` with a manifest (input size, character set, SHA-256).
 - The glyph templates come from **NMS Glyphs Mono**, the font the app already bundles for UI-14. `tools/glyphs/`
   renders the 16 characters `0`–`F` once, in the Playwright Chromium the browser tests already use, at a fixed
-  size (64×64, grayscale), and writes `src/lib/glyphs/templates.json`, which is committed with the font's SHA-256.
-  Browsers, workers and the Node tests all use these same bitmaps, so no platform's font rendering changes the
+  size (64×64, grayscale), and writes `public/glyphs/templates.json`, which is committed with the font's SHA-256.
+  It is never imported or bundled: the server serves it at `/glyphs/templates.json` like the font files, the
+  worker fetches it (`connect-src 'self'`), and the Node tests read it from disk. Browsers, workers and the Node
+  tests all use these same bitmaps, so no platform's font rendering changes the
   scores, the worker never loads a font, and the tests can read glyphs. Rerun the tool only when the font
   changes. The thickening and blur that match the game's bolder, glowing strokes are plain TypeScript applied
   to the templates at load time, with amounts tuned on the corpus. The font's order is the game's: decoding
   Almgaen's photo-mode strip with it gives `1 0A1 F3 545 C3E`, the address in §3.
 - The templates are an adaptation of the font, so they keep its licence (CC BY-NC-SA 4.0: non-commercial,
-  share-alike, crediting Hello Games and Stephan van der Feest) and are listed with it in `README.md`. That term
-  covers the font and the templates only; the app's code stays AGPL-3.0-or-later (§1, §9).
+  share-alike, crediting Hello Games and Stephan van der Feest) and are listed with it in `README.md`, with
+  `public/glyphs/LICENSE` beside them. Kept a separate file, they never share a file with AGPL code: that term
+  covers the font and the templates only, and the app's code and its JavaScript bundles stay
+  AGPL-3.0-or-later (§1, §9).
 - **Fallback:** if the corpus shows a glyph the font can't separate from another, templates are cut from the
   maintainer's own screenshots instead. The portal glyph designs are Hello Games' (No Man's Sky): the
   maintainer's CC0 1.0 dedication then covers only the maintainer's own rights in the crops, as for the corpus
@@ -360,8 +364,11 @@ only with a reason in the PR.
   the game's interface, artwork and text they show remain Hello Games' (No Man's Sky), and the corpus's `README.md`
   and this repository's `README.md` say so. Screenshots are committed only after their metadata is stripped
   (capture IDs, timestamps, comments, Exif, XMP; the corpus's `tools/strip_metadata.py`, which checks that the
-  pixels are unchanged). CI checks the corpus out with no credentials, at the commit named in
-  `tests/corpus/corpus.lock`; no key or secret is involved.
+  pixels are unchanged). CI checks the corpus out with no credentials and no key or secret: `actions/checkout`
+  with `repository: agtdarkshadow04/agt_screenshot_scanner_corpus`, `ref` set to the commit in
+  `tests/corpus/corpus.lock` and `fetch-depth: 1`, so it fetches that one commit (about 650 MB of images), never
+  the history. `actions/cache` keeps the checkout keyed by that commit, so runs download it only when the lock
+  changes; PRs from forks read the cache the base branch saved.
 - **Fixtures.** A few screenshots per screen type and setup, copied from the corpus into `tests/fixtures/screens/`
   with their expected values, gamertags included. `npm test` runs the whole reading pipeline on them without
   fetching anything.
@@ -379,7 +386,8 @@ only with a reason in the PR.
   screenshots are published in the corpus under CC0 1.0 and used to test and train AGT Screenshot Scanner. Members
   send their screenshots, setup details and permission directly to the maintainer, not through GitHub, so nothing
   is public before the metadata is stripped and the permission checked; the maintainer keeps the messages that gave
-  it. Each contribution adds its setup to the corpus and to the targets. A member can ask for their screenshots to
+  it. Contributors are asked to prefer systems they discovered themselves; a screen that shows another
+  player's name (a discoverer, a system named after them) may be left out, and is removed if that player asks. Each contribution adds its setup to the corpus and to the targets. A member can ask for their screenshots to
   be removed at any time. Removal means: deleted from the current corpus and kept out of every model trained
   afterwards. It does not reach the corpus's past commits, copies others made under CC0, or models already
   published, which still contain what was learned from them.
