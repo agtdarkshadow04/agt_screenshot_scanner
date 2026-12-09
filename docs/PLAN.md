@@ -254,8 +254,13 @@ Discord and no outbound requests.
 
 **Licence and source (AGPL §13).** The footer has a **Source code** link to the exact code the server runs. The
 build writes it into the bundle: the repository URL from `package.json` (`repository.url`) and the commit
-(`git rev-parse HEAD`), giving `<repository>/tree/<commit>`, so builds between releases and modified forks link to
-their own code. A build from a source archive without git falls back to the version's tag. `README.md` tells forks
+giving `<repository>/tree/<commit>`, so builds between releases and modified forks link to their own code. The
+build takes the commit from the `SOURCE_COMMIT` environment variable when set, otherwise from `git rev-parse HEAD`.
+The Docker build has no `.git` (DEP-1's `.dockerignore`), so the Dockerfile declares `ARG SOURCE_COMMIT`,
+`docker-compose.yml` passes `build.args: SOURCE_COMMIT: ${SOURCE_COMMIT:-}`, and the README's install steps run
+`SOURCE_COMMIT=$(git rev-parse HEAD) docker compose build`. With no commit known, the link points at the version's
+tag when the version is released (no `-` suffix and no unreleased CHANGELOG heading), and at the repository's
+default branch otherwise, never at a tag that doesn't exist. `README.md` tells forks
 to set `repository.url` to their own repository, since AGPL §13 makes the person running a modified version offer
 its source. `LICENSE` holds the AGPL text; `README.md` explains the licence and lists the fonts and the public
 fixtures under their own licences (UI-15: the fonts are bundled unmodified and keep their licences, NMS Glyphs
