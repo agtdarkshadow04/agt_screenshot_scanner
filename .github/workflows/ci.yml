@@ -1,0 +1,79 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: npm run check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
+      - name: Every install script has a decision (STACK-7)
+        run: |
+          npm install-scripts ls
+          npm install-scripts ls --json | node -e 'process.exit(JSON.parse(require("fs").readFileSync(0, "utf8")).allowScripts.length ? 1 : 0)'
+      - name: Every dependency has an AGPL-compatible licence
+        run: npm run check:licenses
+      - run: npm run check
+
+  e2e:
+    name: npm run test:e2e
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
+      # The project's own Playwright installs the matching Chromium and its system libraries (TEST-6).
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - name: Upload the Playwright report
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7
+
+  docker:
+    name: Docker Compose stack (TEST-8)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build and start the stack until it is healthy
+        run: |
+          printf 'AGT_SCREENSHOT_SCANNER_SETUP_PASSWORD=ci-setup-password-123\n' > .env
+          touch config.yaml
+          SOURCE_COMMIT=$(git rev-parse HEAD) docker compose build
+          docker compose up -d --wait --wait-timeout 120
+          curl --fail --silent http://127.0.0.1:8085/api/health
+      - name: The Source code link names the commit (AGPL-3.0 §13)
+        run: docker compose exec -T screenshot-scanner grep -rlq "tree/$(git rev-parse HEAD)" dist/assets
+      - name: Show the logs
+        if: failure()
+        run: docker compose logs
+      - name: Stop the stack
+        if: always()
+        run: docker compose down -v
