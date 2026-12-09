@@ -36,7 +36,7 @@ Decisions already taken with the maintainer:
 | Scanning | **One screenshot at a time.** Screen type **Auto** by default, or chosen in a dropdown. Only as many screenshots as the important data needs (§4) |
 | Priority | **Reliability over completeness.** An empty, flagged field is better than a wrong value (§6) |
 | Recognizer | **Plain TypeScript compiled to JavaScript, no WebAssembly**, trained on real screenshots. No spec change and no CSP deviation (§5) |
-| Test data | A **private corpus**: the maintainer's 875 Hyades screenshots and members' contributions (1,180 in all, §3), used only to test and train the app and never published. A **small public fixture set** from the maintainer's own screenshots (CC0, gamertag included) is committed for `npm test` (§10) |
+| Test data | A **private corpus**: the maintainer's 875 Hyades screenshots and members' contributions (1,180 in all, §3), used only to test and train the app and never published. A **small public fixture set** from the maintainer's own screenshots (the maintainer's rights dedicated CC0, gamertag included) is committed for `npm test` (§10) |
 | Name | **AGT Screenshot Scanner** |
 
 ## 2. Identity (NAME-1, NAME-2, §2.1)
@@ -59,7 +59,8 @@ Decisions already taken with the maintainer:
 ## 3. What the corpus shows
 
 The private corpus (§10) holds **1,180 screenshots of 123 systems** in three galaxies, in four setups (all at the
-default HUD scale):
+default HUD scale). Each system is in one setup only: the Eissentam member's PC and Xbox systems are different
+systems.
 
 | Setup | Contributor | Galaxy | Systems | Screenshots |
 | --- | --- | --- | ---: | ---: |
@@ -75,7 +76,7 @@ default HUD scale):
 | Analysis visor, in space | Discovered By, date and time (`7/28/2026 (17:50)`), system name, Celestial Bodies (`6 Planets // 1 Moon`), Dominant Lifeform, Economy, Wealth, Conflict level |
 | Photo mode | The 12 portal glyphs and the galaxy name (`Hyades Galaxy`) at the bottom left |
 | Signal booster | Galactic coordinates (`LAGU:043D:0072:0D44:00A1`) |
-| Galaxy map, the system and 5–6 neighbours | Name, region, distance, star class, water, lifeform, economy with sell/buy %, conflict; at the top left, the galaxy and the distance to its core (`Galactic Core (Hyades Galaxy)`, `662,868 LY`) |
+| Galaxy map, the system and 5–6 neighbours | Name, region, distance, star class, water, dissonance, lifeform, economy with sell/buy %, conflict; at the top left, the galaxy and the distance to its core (`Galactic Core (Hyades Galaxy)`, `662,868 LY`) |
 | Trade terminal, station system view | Not read (kept in the corpus for later) |
 
 What follows from it:
@@ -133,16 +134,21 @@ So a system needs:
 | --- | --- |
 | `photo-mode` or `signal-booster` | **Required:** the location |
 | `galaxy-map` | **Required:** the system's details (economy, conflict and the rest) |
-| `discoveries` | Recommended: the name and the counts |
+| `discoveries` | **Required:** the name (the galaxy map hides long names and the guide lags renames) and the counts |
 | `analysis-visor` | Recommended: the discoverer and the date |
 | `exploration-guide` | Fallback: name, region, stellar class and lifeform when the galaxy map does not show them readably |
 
 Rules:
 
+- **Readings from lower sources.** When a field already has a value from a higher source, a lower source's
+  different reading never replaces it and is never a `conflict`: it is kept with the field's readings and shown
+  as a note ("the exploration guide shows *Almgaen*"). A `conflict` is two different readings from the **same**
+  source (two discoveries screenshots), or portal glyphs and coordinates that do not convert into each other.
 - **Important fields** (the record is "complete" when they are confirmed): name, galaxy, portal address or
   coordinates, region, stellar class, dominant lifeform, economy type, wealth, conflict.
 - The app stores the portal address and the coordinates whichever one it read, by converting it; reading both
-  confirms both.
+  confirms both. A system is identified by its galaxy and the last 11 glyphs of its address (or its coordinates);
+  the planet index is never compared (§7).
 - Every other value a screen shows (the guide's economy, conflict and planet count, the visor's bodies, economy and
   conflict, the guide's age) is not read.
 - A galaxy map screenshot of a neighbour is simply a screenshot of that system: if its name differs from the
@@ -191,8 +197,9 @@ left out for the same reason (§8).
 - `tools/train/` cuts the characters out of the corpus's field crops, labels them from the expected text, adds
   variations (scale, blur, JPEG quality, contrast), trains the network and writes its weights to
   `src/lib/recognizer/model.bin` with a manifest (input size, character set, SHA-256).
-- The glyph templates are cut once from the maintainer's own screenshots (dedicated to the public domain, CC0
-  1.0, like the fixtures, §10) and committed.
+- The glyph templates are cut once from the maintainer's own screenshots and committed. The portal glyph designs
+  are Hello Games' (No Man's Sky): the maintainer's CC0 1.0 dedication covers only the maintainer's own rights in
+  the crops, as for the fixtures (§10), and `README.md` credits the designs to Hello Games.
 
 The weights, the training code, the data format and the public fixtures are all in the repository, so anyone can
 retrain or fine-tune the model on their own screenshots. The corpus itself stays private (§10): it holds members'
@@ -208,15 +215,15 @@ Each field has a **status**, shown in the review form and kept in the record:
 
 | Status | Meaning |
 | --- | --- |
-| `confirmed` | Read and valid, and either from a closed list with high confidence or read the same on two screens |
+| `confirmed` | Read and valid, and either from a closed list with high confidence, read the same on two screens, or free text read with high confidence from the field's first source (§4) |
 | `read` | Read and valid, but only once, and free text (names) or not high confidence |
-| `conflict` | Two screens disagree. Both readings are shown and the player picks |
+| `conflict` | Two readings from the same source disagree, or glyphs and coordinates do not convert into each other (§4). Both readings are shown and the player picks. A lower source's different reading is only a note |
 | `missing` | Not read yet, or read but rejected |
 | `edited` | Typed or corrected by the player |
 
 Rules:
 
-- **Closed lists:** dominant lifeform, economy type, wealth, conflict, water and galaxy must match a known value;
+- **Closed lists:** dominant lifeform, economy type, wealth, conflict, water, dissonance and galaxy must match a known value;
   the stellar class must parse as a valid class (`G5p`: spectral class, number, optional peculiarity letters). The
   match is a constrained decode: the recognizer's character probabilities are scored against each allowed value,
   so a reading is either one of them with a margin or nothing.
@@ -224,18 +231,20 @@ Rules:
   prefix is a label the game generates; the app stores it as read (`boosterPrefix`) and never uses it in the
   conversion. The coordinates are the four groups `XXXX:YYYY:ZZZZ:SSSS`; SSSS must start with `0`, since the
   portal address holds the system index in three digits (SSS), or the reading is rejected. A portal address is
-  exactly 12 glyphs; coordinates and address must agree when both exist. Age is a number with "million" or "billion years"; percentages are signed
+  exactly 12 glyphs; coordinates and address must agree when both exist. Percentages are signed
   numbers; dates are parsed in both orders and an ambiguous one (both parts ≤ 12 and different) asks the player, who can set
   their date order once in Settings.
-- **Free text** (system, planet and discoverer names) is never confirmed by one reading: two screens showing the
-  same name confirm it.
+- **Free text** (system, planet and discoverer names) is confirmed by two screens showing the same name, or by one
+  reading from the field's first source (§4) in which every character is above the confirmation threshold. A
+  field with one source (the discoverer, planet and moon names) is confirmed that way or by the player; a name
+  that is cut off or has a weak character stays `read`.
 - **Never guess:** a character or glyph below its threshold leaves the field `missing` with the crop shown,
   rather than a plausible wrong value. Thresholds are tuned on the corpus so that wrong values stay below the
   target in §10.
 - **The crop beside every field.** The review form shows each value next to the part of the screenshot it came
   from, with weak characters highlighted, so checking takes a glance.
 
-The closed lists (lifeforms, economies, wealth levels, conflict levels, galaxies, …) live in
+The closed lists (lifeforms, economies, wealth levels, conflict levels, water and dissonance, galaxies, …) live in
 `src/lib/vocabulary.ts`. They are compiled from the corpus and from what members confirm, not copied from a wiki,
 so they carry no other licence.
 
@@ -245,7 +254,8 @@ A **record** is a system (later a planet) with its fields, each field holding it
 the screen type, the raw text, the confidence and when it was read. The screenshot is dropped as soon as the
 player moves to the next one; only these readings remain.
 
-- **Current record.** Scans go into the current record. A screenshot whose name or address differs from it asks:
+- **Current record.** Scans go into the current record. A screenshot whose name or address differs from it asks (addresses are compared
+  without the planet index, the first glyph, which is usually `0` in space and a planet's number on its surface):
   add to this record, or start a new one.
 - **Saving is optional.** The player can work without saving (copy or export, then leave) or save records to the
   browser database.
@@ -255,8 +265,8 @@ player moves to the next one; only these readings remain.
 - **Browser storage is not a backup.** The app asks for `navigator.storage.persist()`, shows whether the browser
   granted it, and reminds the player to save a database file after changes.
 - **Database file.** *Save database* downloads one JSON file (§8) with every record; *Open database* reads one
-  back, either replacing the browser database or merging into it (same address or same name and galaxy → one
-  record, with conflicts shown).
+  back, either replacing the browser database or merging into it (same galaxy and the same address without the planet
+  index, or the same name and galaxy → one record, with conflicts shown).
 - **Records list.** Search by name, filter by galaxy and region, sort, open a record to review or delete it.
 
 ## 8. Copy and export
@@ -302,8 +312,8 @@ The Docker build has no `.git` (DEP-1's `.dockerignore`), so the Dockerfile decl
 tag when the version is released (no `-` suffix and no unreleased CHANGELOG heading), and at the repository's
 default branch otherwise, never at a tag that doesn't exist. `README.md` tells forks
 to set `repository.url` to their own repository, since AGPL §13 makes the person running a modified version offer
-its source. `LICENSE` holds the AGPL text; `README.md` explains the licence and lists the fonts and the public
-fixtures under their own licences (UI-15: the fonts are bundled unmodified and keep their licences, NMS Glyphs
+its source. `LICENSE` holds the AGPL text; `README.md` explains the licence and lists the fonts, the public
+fixtures and the glyph templates under their own licences (and credits the game's content in them to Hello Games) (UI-15: the fonts are bundled unmodified and keep their licences, NMS Glyphs
 Mono's CC BY-NC-SA 4.0 included, which is not a free licence and allows non-commercial use only).
 
 `scripts/check-licenses.mjs` runs in CI over every package in `package-lock.json` and fails on any licence outside
@@ -328,7 +338,9 @@ only with a reason in the PR.
   with a read-only token (a repository secret), at the commit named in `tests/corpus/corpus.lock`. The corpus is
   never published, never attached to issues or releases, and never committed to this repository.
 - **Public fixtures.** A few of the maintainer's own screenshots per screen type in `tests/fixtures/screens/`,
-  dedicated to the public domain (CC0 1.0), gamertag included, with their expected values. `npm test` runs the
+  gamertag included, with their expected values. The maintainer dedicates their own rights in them to the public
+  domain (CC0 1.0); the game's interface, artwork and text they show remain Hello Games' (No Man's Sky), and
+  `README.md` says so. `npm test` runs the
   whole reading pipeline on them, so every PR, including a PR from a fork, tests it.
 - **`npm run test:corpus`** runs the whole pipeline over the corpus and reports, per screen type, field and
   setup: correct, wrong, missing, and the detection accuracy. CI runs it on every PR from a branch of
