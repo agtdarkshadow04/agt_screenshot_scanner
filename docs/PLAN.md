@@ -107,8 +107,8 @@ What follows from it:
 
 ## 4. Screens and fields (systems)
 
-Each field has its sources **in order of precedence**: the app fills it from the first source the player has
-scanned that shows it readably, and a lower source never replaces a higher one. A value that is cut off (an
+Each field has its sources **in order of precedence**: the app fills it from the highest-precedence source among the
+screens scanned that shows it readably, and a lower source never replaces a higher one. A value that is cut off (an
 ellipsis, a clipped edge) or overlapped by other text counts as not read on that screen, so the next source fills
 it. The scan page shows a checklist of the screen types scanned and the fields still empty.
 
@@ -151,8 +151,8 @@ Rules:
   the planet index is never compared (§7).
 - Every other value a screen shows (the guide's economy, conflict and planet count, the visor's bodies, economy and
   conflict, the guide's age) is not read.
-- A galaxy map screenshot of a neighbour is simply a screenshot of that system: if its name differs from the
-  current record's, the app offers to start a new record.
+- A galaxy map screenshot of a neighbour is simply a screenshot of that system. Which record a screenshot belongs
+  to is decided as §7 says, never by a name from a lower source alone.
 - The UI shows portal addresses in NMS Glyphs Mono with the hex beside them (UI-14).
 
 ## 5. How the app reads a screenshot
@@ -215,7 +215,7 @@ Each field has a **status**, shown in the review form and kept in the record:
 
 | Status | Meaning |
 | --- | --- |
-| `confirmed` | Read and valid, and either from a closed list with high confidence, read the same on two screens, or free text read with high confidence from the field's first source (§4) |
+| `confirmed` | Read and valid, and either from a closed list with high confidence, read the same on two screens, or free text read with high confidence from the field's highest-precedence source (§4) |
 | `read` | Read and valid, but only once, and free text (names) or not high confidence |
 | `conflict` | Two readings from the same source disagree, or glyphs and coordinates do not convert into each other (§4). Both readings are shown and the player picks. A lower source's different reading is only a note |
 | `missing` | Not read yet, or read but rejected |
@@ -235,8 +235,9 @@ Rules:
   numbers; dates are parsed in both orders and an ambiguous one (both parts ≤ 12 and different) asks the player, who can set
   their date order once in Settings.
 - **Free text** (system, planet and discoverer names) is confirmed by two screens showing the same name, or by one
-  reading from the field's first source (§4) in which every character is above the confirmation threshold. A
-  field with one source (the discoverer, planet and moon names) is confirmed that way or by the player; a name
+  reading from the field's highest-precedence source in §4's order (for the system name, `discoveries`; a clean
+  galaxy map name alone stays `read`) in which every character is above the confirmation threshold. A field
+  with one source (the discoverer, planet and moon names) is confirmed that way or by the player; a name
   that is cut off or has a weak character stays `read`.
 - **Never guess:** a character or glyph below its threshold leaves the field `missing` with the crop shown,
   rather than a plausible wrong value. Thresholds are tuned on the corpus so that wrong values stay below the
@@ -254,9 +255,15 @@ A **record** is a system (later a planet) with its fields, each field holding it
 the screen type, the raw text, the confidence and when it was read. The screenshot is dropped as soon as the
 player moves to the next one; only these readings remain.
 
-- **Current record.** Scans go into the current record. A screenshot whose name or address differs from it asks (addresses are compared
-  without the planet index, the first glyph, which is usually `0` in space and a planet's number on its surface):
-  add to this record, or start a new one.
+- **Current record.** Scans go into the current record. Which system a screenshot shows decides whether it
+  belongs there; when it shows another system, the app asks: add to this record, or start a new one.
+  - **Photo mode and signal booster:** by address. The same galaxy and the same address without the planet
+    index (the first glyph, usually `0` in space and a planet's number on its surface) is the same system.
+  - **Galaxy map:** it shows the selected system, which may be a neighbour. It belongs to the current record when
+    its panel says "(Current Location)" or its name is the record's name; otherwise it is another system.
+  - **Discoveries, analysis visor, exploration guide:** they show the system the player is in. A name that
+    differs from the record's name counts only when it comes from the same source as the record's name or a
+    higher one (§4); a different name from a lower source, such as the guide before a rename, is a note.
 - **Saving is optional.** The player can work without saving (copy or export, then leave) or save records to the
   browser database.
 - **The browser database** is IndexedDB (`agt_screenshot_scanner`), with one store per record type. It holds only
@@ -265,8 +272,8 @@ player moves to the next one; only these readings remain.
 - **Browser storage is not a backup.** The app asks for `navigator.storage.persist()`, shows whether the browser
   granted it, and reminds the player to save a database file after changes.
 - **Database file.** *Save database* downloads one JSON file (§8) with every record; *Open database* reads one
-  back, either replacing the browser database or merging into it (same galaxy and the same address without the planet
-  index, or the same name and galaxy → one record, with conflicts shown).
+  back, either replacing the browser database or merging into it (same galaxy and the same address without
+  the planet index, or the same name and galaxy → one record, with conflicts shown).
 - **Records list.** Search by name, filter by galaxy and region, sort, open a record to review or delete it.
 
 ## 8. Copy and export
@@ -313,8 +320,9 @@ tag when the version is released (no `-` suffix and no unreleased CHANGELOG head
 default branch otherwise, never at a tag that doesn't exist. `README.md` tells forks
 to set `repository.url` to their own repository, since AGPL §13 makes the person running a modified version offer
 its source. `LICENSE` holds the AGPL text; `README.md` explains the licence and lists the fonts, the public
-fixtures and the glyph templates under their own licences (and credits the game's content in them to Hello Games) (UI-15: the fonts are bundled unmodified and keep their licences, NMS Glyphs
-Mono's CC BY-NC-SA 4.0 included, which is not a free licence and allows non-commercial use only).
+fixtures and the glyph templates under their own licences, and credits the game's content in them to Hello
+Games (UI-15: the fonts are bundled unmodified and keep their licences, NMS Glyphs Mono's CC BY-NC-SA 4.0
+included, which is not a free licence and allows non-commercial use only).
 
 `scripts/check-licenses.mjs` runs in CI over every package in `package-lock.json` and fails on any licence outside
 its allowlist of SPDX IDs:
@@ -385,8 +393,9 @@ One issue per step, each one or more PRs (WF-3). Versions are pre-1.0 (VER-7).
 5. **Location.** Glyph reader, coordinates reader, the address conversion, the `photo-mode` and `signal-booster`
    screens.
 6. **Text recognizer.** The training tools, the model, the closed lists and the constrained decode, the
-   `galaxy-map` screen.
-7. **Other screens.** `discoveries`, `analysis-visor`, `exploration-guide`, and the field precedence of §4.
+   required `galaxy-map` and `discoveries` screens.
+7. **Other screens.** `analysis-visor`, `exploration-guide`, the field precedence of §4 and the record matching
+   of §7.
 8. **Scan page.** Upload, Auto and the dropdown, the review form with statuses and crops, the checklist, merging,
    layout profiles.
 9. **Local database and export.** IndexedDB, persistence, the database file, merge on import, the records list,
