@@ -43,8 +43,9 @@ licence for details.
 **Source code for users (AGPL §13).** The footer of every page has a **Source code** link to the code the server
 runs. The build writes it into the app from `repository.url` in `package.json` and the commit it was built from:
 
-- with a commit (the `SOURCE_COMMIT` environment variable when it is set and not empty, otherwise
-  `git rev-parse HEAD`): `<repository>/tree/<commit>`;
+- with a commit (the `SOURCE_COMMIT` environment variable when it is set and not empty, otherwise the Git
+  checkout's `HEAD`, used only when the app's directory is the top of the checkout and has no uncommitted changes):
+  `<repository>/tree/<commit>`;
 - without one: the release tag `<repository>/tree/vX.Y.Z` for a released version, otherwise the repository.
 
 The Docker build has no `.git`, so build the image with `SOURCE_COMMIT=$(git rev-parse HEAD) docker compose build`
@@ -220,7 +221,7 @@ Downgrading in place is not supported: when the newer version has migrated the d
 
    If the error names the log store (`Log store schema version …`), move `logs.sqlite*` aside the same way.
 
-2. Set `AGT_SCREENSHOT_SCANNER_SETUP_PASSWORD` in `.env` again and rebuild and start the previous version: ``SOURCE_COMMIT=$(git rev-parse HEAD) docker compose build && docker compose up -d`, or `sudo npm ci && sudo npm run build && sudo npm prune --omit=dev && sudo systemctl start agt-screenshot-scanner`.
+2. Set `AGT_SCREENSHOT_SCANNER_SETUP_PASSWORD` in `.env` again and rebuild and start the previous version: `SOURCE_COMMIT=$(git rev-parse HEAD) docker compose build && docker compose up -d`, or `sudo npm ci && sudo npm run build && sudo npm prune --omit=dev && sudo systemctl start agt-screenshot-scanner`.
 3. Create a temporary admin account at `/admin` (see [First run](#first-run)), then restore the backup under **Backup & restore → Restore** (see [Restore](#restore)). The restore brings back your settings and admin account.
 4. Remove `AGT_SCREENSHOT_SCANNER_SETUP_PASSWORD` from `.env` again and restart.
 

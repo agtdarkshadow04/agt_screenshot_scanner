@@ -141,12 +141,17 @@ export function parseConfigText(text: string): ConfigFile {
 /** The listen address when `server.host` is not in config.yaml (SEC-4). The Dockerfile sets `AGT_SCREENSHOT_SCANNER_SERVER_HOST=0.0.0.0`. */
 export const DEFAULT_HOST = '127.0.0.1';
 
+/** The environment variables config resolution uses; `server/index.ts` reads them (SRV-1). */
+export interface ConfigEnv {
+  AGT_SCREENSHOT_SCANNER_SERVER_HOST?: string;
+}
+
 export function resolveConfig(
   file: ConfigFile,
   rawText: string | null,
   filePath: string,
   baseDir = process.cwd(),
-  env: NodeJS.ProcessEnv = process.env,
+  env: ConfigEnv = {},
 ): ResolvedConfig {
   const dataDir = path.resolve(baseDir, file.storage?.dataDir ?? 'data');
   const inData = (value: string | undefined, fallback: string) => path.resolve(dataDir, value ?? fallback);
@@ -181,7 +186,7 @@ export function resolveConfig(
  * Loads and validates the config file. A missing file means "all defaults".
  * Relative storage paths resolve against the working directory.
  */
-export function loadConfig(filePath: string): ResolvedConfig {
+export function loadConfig(filePath: string, env: ConfigEnv = {}): ResolvedConfig {
   let rawText: string | null = null;
   try {
     rawText = readFileSync(filePath, 'utf8');
@@ -191,5 +196,5 @@ export function loadConfig(filePath: string): ResolvedConfig {
     }
   }
   const file = rawText === null ? {} : parseConfigText(rawText);
-  return resolveConfig(file, rawText, filePath);
+  return resolveConfig(file, rawText, filePath, process.cwd(), env);
 }

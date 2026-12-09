@@ -6,7 +6,7 @@ import { ConfigError, loadConfig } from './config';
 import type { AppContext } from './context';
 import { OperationLock } from './dataWrite';
 import { openDatabase } from './db';
-import type { Migration } from './db';
+import type { Db, Migration } from './db';
 import { LogStore, createLogger } from './logs';
 import { getAdmin } from './repository';
 import { logStartup, readSetupPassword, restoreFailedError } from './startup';
@@ -19,13 +19,19 @@ function appVersion(root: string): string {
   }
 }
 
+/** Ends startup with one line on stderr and exit code 1 (SRV-8). */
+function refuse(error: unknown): never {
+  console.error(`Refusing to start: ${error instanceof Error ? error.message : String(error)}`);
+  process.exit(1);
+}
+
 async function main() {
   const here = path.dirname(fileURLToPath(import.meta.url));
   const root = path.resolve(here, '..');
   const configPath = path.resolve(process.env.AGT_SCREENSHOT_SCANNER_CONFIG_FILE ?? 'config.yaml');
   let config;
   try {
-    config = loadConfig(configPath);
+    config = loadConfig(configPath, { AGT_SCREENSHOT_SCANNER_SERVER_HOST: process.env.AGT_SCREENSHOT_SCANNER_SERVER_HOST });
   } catch (error) {
     if (error instanceof ConfigError) {
       console.error(`Refusing to start: ${error.message}`);
@@ -40,10 +46,18 @@ async function main() {
     process.exit(1);
   }
 
+  // A database or log store this version cannot open (a newer schema after a rollback, a damaged or unreadable file)
+  // is one clear line and exit 1, not a stack trace (SRV-8).
+  let logs: LogStore;
+  let db: Db;
   const logMigrations: Migration[] = [];
-  const logs = LogStore.open(config.logDatabaseFile, (migration) => logMigrations.push(migration));
   const migrations: Migration[] = [];
-  const db = openDatabase(config.databaseFile, { onMigration: (migration) => migrations.push(migration) });
+  try {
+    logs = LogStore.open(config.logDatabaseFile, (migration) => logMigrations.push(migration));
+    db = openDatabase(config.databaseFile, { onMigration: (migration) => migrations.push(migration) });
+  } catch (error) {
+    refuse(error);
+  }
   const setupPassword = readSetupPassword(process.env.AGT_SCREENSHOT_SCANNER_SETUP_PASSWORD, getAdmin(db) !== null);
   if (setupPassword.error) {
     console.error(`Refusing to start: ${setupPassword.error}`);
@@ -74,8 +88,13 @@ async function main() {
   process.on('SIGTERM', () => void shutdown('SIGTERM'));
   process.on('SIGINT', () => void shutdown('SIGINT'));
 
-  const address = await app.listen({ host: config.host, port: config.port });
+  let address: string;
+  try {
+    address = await app.listen({ host: config.host, port: config.port });
+  } catch (error) {
+    refuse(error);
+  }
   logStartup(app.log, context, { migrations, logMigrations, address });
 }
 
-void main();
+main().catch(refuse);
