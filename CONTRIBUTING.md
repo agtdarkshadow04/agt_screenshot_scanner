@@ -21,14 +21,15 @@ uninhabited or abandoned systems, very long names, names with apostrophes or hyp
 
 ### How to send them
 
-1. **File a [Screenshot contribution](../../issues/new?template=screenshots.yml) issue** with your setup details
-   and your permission. Do not attach the screenshots or post a link to them in the issue: issues are public.
-2. **Send the files to the maintainer privately**, mentioning the issue number. Send the original files exactly
-   as captured: no cropping, resizing, editing or filters. Zip them or use a file-sharing link; chat apps often
-   compress images.
+Send your screenshots **directly to the maintainer**, not through GitHub. With them, send:
 
-If you have no GitHub account, send the maintainer the setup details and the permission below with your files,
-and they will file the issue for you.
+- **Your setup:** platform, resolution and aspect ratio, HUD scale and any UI or text size settings you changed,
+  and the game version if you know it.
+- **How to credit you** in the private corpus index, or "anonymous".
+- **The permission below,** in your own message.
+
+Send the original files exactly as captured: no cropping, resizing, editing or filters. Zip them or use a
+file-sharing link; chat apps often compress images.
 
 ### The permission you give
 
@@ -41,7 +42,7 @@ and they will file the issue for you.
   that it reads the discoverer's name.
 - **The trained model** is published with the app under AGPL-3.0-or-later. It is learned from the screenshots
   but does not contain them.
-- **Removal:** you can ask for your screenshots to be removed at any time, on your issue or privately. They are
+- **Removal:** you can ask for your screenshots to be removed at any time by messaging the maintainer. They are
   dropped from the current corpus and from every model trained afterwards. The private corpus's past versions still
   hold the screenshots, and models already published still contain what was learned from them.
 - Only send screenshots you captured yourself.
@@ -49,7 +50,7 @@ and they will file the issue for you.
 ### What the maintainer records
 
 For each contribution, the private corpus index (`corpus.json`) records the contributor (or "anonymous"), the
-setup details, and the date and issue number of the permission.
+setup details, and the date the permission was given. The maintainer keeps the message that gave it.
 
 ## Code
 

@@ -285,7 +285,7 @@ only with a reason in the PR.
 - **Full corpus: private.** A private repository, `agtdarkshadow04/agt_screenshot_scanner_corpus`, created in
   step 3 of the delivery plan (§12) with the maintainer's survey. Every screenshot is renamed
   `<galaxy>/<system-id>/<screen-type>-<n>.<ext>`, with each system's `expected.json` (the values the app must read, per screen) and a `corpus.json` index (platform,
-  resolution, HUD scale, game version, contributor, the date and issue number of their permission). CI checks it out
+  resolution, HUD scale, game version, contributor, the date their permission was given). CI checks it out
   with a read-only token (a repository secret), at the commit named in `tests/corpus/corpus.lock`. The corpus is
   never published, never attached to issues or releases, and never committed to this repository.
 - **Public fixtures.** A few of the maintainer's own screenshots per screen type in `tests/fixtures/screens/`,
@@ -302,9 +302,9 @@ only with a reason in the PR.
     **0.5%** of read fields.
   - Required fields filled: at least **98%** of required-screen scans.
 - **Contributions.** `CONTRIBUTING.md` holds the collection guide and the permission members give: their
-  screenshots are used to test and train AGT Screenshot Scanner and never published. A member files the
-  **Screenshot contribution** issue form (setup details and the permission checkboxes; no screenshots and no links
-  in the public issue) and sends the files to the maintainer privately. Each contribution adds its setup to the
+  screenshots are used to test and train AGT Screenshot Scanner and never published. Members send
+  their screenshots, setup details and permission directly to the maintainer, never through GitHub; the
+  maintainer keeps the messages that gave the permission. Each contribution adds its setup to the
   corpus and to the targets. A member can ask for their screenshots to be removed at any time. Removal
   means: dropped from the current corpus and from every model trained afterwards. It does not reach the private
   corpus's past commits, which still hold the screenshots, or models already published, which still contain what
