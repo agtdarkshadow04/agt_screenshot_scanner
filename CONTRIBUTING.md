@@ -41,8 +41,9 @@ and they will file the issue for you.
   that it reads the discoverer's name.
 - **The trained model** is published with the app under AGPL-3.0-or-later. It is learned from the screenshots
   but does not contain them.
-- **Removal:** you can ask for your screenshots to be removed at any time, on your issue or privately. The next
-  corpus update drops them.
+- **Removal:** you can ask for your screenshots to be removed at any time, on your issue or privately. They are
+  dropped from the current corpus and from every model trained afterwards. The private corpus's past versions still
+  hold the screenshots, and models already published still contain what was learned from them.
 - Only send screenshots you captured yourself.
 
 ### What the maintainer records

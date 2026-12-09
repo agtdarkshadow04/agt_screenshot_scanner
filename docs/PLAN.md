@@ -25,7 +25,7 @@ Decisions already taken with the maintainer:
 
 | Question | Decision |
 | --- | --- |
-| Licence | **AGPL-3.0-or-later**, completely free software. Every dependency has a compatible licence (§9) |
+| Licence | **AGPL-3.0-or-later**, completely free software. Every code dependency has an AGPL-compatible licence (§9). The one exception is the **NMS Glyphs Mono** font, which UI-14 requires: a separate work under CC BY-NC-SA 4.0 (not a free licence), bundled unmodified and used only non-commercially (UI-15) |
 | Where extraction runs | **In the browser.** The server never sees a screenshot |
 | What it reads | **Only the text and glyphs on the screenshot.** No group conventions (such as HTF's "AGT … HTF" names) are built in |
 | First discovery type | **Systems**, then **planets**. Creatures, flora and the rest come later |
@@ -35,7 +35,7 @@ Decisions already taken with the maintainer:
 | Game language | **English** first. Other game languages later. The app's UI itself is in all 10 AGT locales (§17) |
 | Scanning | **One screenshot at a time.** Screen type **Auto** by default, or chosen in a dropdown. Only as many screenshots as the important data needs (§4) |
 | Priority | **Reliability over completeness.** An empty, flagged field is better than a wrong value (§6) |
-| Recognizer | **Plain JavaScript, no WebAssembly**, trained on real screenshots. No spec change and no CSP deviation (§5) |
+| Recognizer | **Plain TypeScript compiled to JavaScript, no WebAssembly**, trained on real screenshots. No spec change and no CSP deviation (§5) |
 | Test data | A **private corpus**: the maintainer's 1,163 Hyades screenshots and members' contributions, used only to test and train the app and never published. A **small public fixture set** from the maintainer's own screenshots (CC0, gamertag included) is committed for `npm test` (§10) |
 | Name | **AGT Screenshot Scanner** |
 
@@ -181,9 +181,12 @@ Rules:
   the stellar class must parse as a valid class (`G5p`: spectral class, number, optional peculiarity letters). The
   match is a constrained decode: the recognizer's character probabilities are scored against each allowed value,
   so a reading is either one of them with a margin or nothing.
-- **Formats:** coordinates are four hex groups (`XXXX:YYYY:ZZZZ:SSSS`); a portal address is exactly 12 glyphs;
-  both must agree when both exist. Age is a number with "million" or "billion years"; percentages are signed
-  numbers; dates are parsed in both orders and an ambiguous one (both parts ≤ 12) asks the player, who can set
+- **Formats:** the signal booster shows a letter prefix and four hex groups (`LAGU:043D:0072:0D44:00A1`). The
+  prefix is a label the game generates; the app stores it as read (`boosterPrefix`) and never uses it in the
+  conversion. The coordinates are the four groups `XXXX:YYYY:ZZZZ:SSSS`; SSSS must start with `0`, since the
+  portal address holds the system index in three digits (SSS), or the reading is rejected. A portal address is
+  exactly 12 glyphs; coordinates and address must agree when both exist. Age is a number with "million" or "billion years"; percentages are signed
+  numbers; dates are parsed in both orders and an ambiguous one (both parts ≤ 12 and different) asks the player, who can set
   their date order once in Settings.
 - **Free text** (system, planet and discoverer names) is never confirmed by one reading: two screens showing the
   same name confirm it.
@@ -223,8 +226,8 @@ player moves to the next one; only these readings remain.
 | --- | --- | --- |
 | Copy | One field, or a whole record as labelled text | Clipboard API, with a confirmation in a live region |
 | JSON | The database file, and any selection of records | Versioned (`format: "agt-screenshot-scanner"`, `version`), published as a JSON Schema in `docs/` and checked in the tests. Imports read every older version |
-| CSV | `systems.csv` (planets later), one row per record, RFC 4180, UTF-8 with BOM for Excel | Values starting with `=`, `+`, `-`, `@`, tab or CR are neutralized as LOG-22 does; an option turns it off for tools other than spreadsheets |
-| TSV | The same rows, for pasting into a sheet | Also on the clipboard |
+| CSV | `systems.csv` (planets later), one row per record, RFC 4180, UTF-8 with BOM for Excel | Numeric fields are written as plain numbers (`-12.5`), never neutralized. Any other value starting with `=`, `+`, `-`, `@`, tab or CR is neutralized as LOG-22 does, so a name can't run as a formula; an option turns it off for tools other than spreadsheets |
+| TSV | The same rows, for pasting into a sheet | Also on the clipboard; the same neutralization rule as CSV, since it is pasted straight into sheets |
 | Markdown | A table of the selected records | For Discord and GitHub |
 
 Exports carry values only, not statuses or readings, except the JSON database file, which keeps everything. Later
@@ -249,20 +252,34 @@ only on the scan page and are cached as hashed `/assets/` files (SRV-9).
 The server has no member accounts, no AGT sign-in, no uploads, no anonymous writes (so no ALTCHA, §11), no
 Discord and no outbound requests.
 
-**Licence and source (AGPL §13).** The footer has a **Source code** link to the repository at the running
-version's tag, so every user can get the corresponding source of the code their browser runs. `LICENSE` holds the
-AGPL text; `README.md` explains the licence and lists the fonts and the public fixtures under their own licences (UI-15:
-the fonts are bundled unmodified and keep their licences, NMS Glyphs Mono's CC BY-NC-SA 4.0 included).
-`scripts/check-licenses.mjs` runs in CI and fails when a package in `package-lock.json` has a licence outside an
-allowlist compatible with AGPL-3.0-or-later (MIT, ISC, BSD-2/3-Clause, Apache-2.0, 0BSD, CC0-1.0, Unlicense,
-BlueOak-1.0.0, LGPL, GPL-3.0, AGPL-3.0).
+**Licence and source (AGPL §13).** The footer has a **Source code** link to the exact code the server runs. The
+build writes it into the bundle: the repository URL from `package.json` (`repository.url`) and the commit
+(`git rev-parse HEAD`), giving `<repository>/tree/<commit>`, so builds between releases and modified forks link to
+their own code. A build from a source archive without git falls back to the version's tag. `README.md` tells forks
+to set `repository.url` to their own repository, since AGPL §13 makes the person running a modified version offer
+its source. `LICENSE` holds the AGPL text; `README.md` explains the licence and lists the fonts and the public
+fixtures under their own licences (UI-15: the fonts are bundled unmodified and keep their licences, NMS Glyphs
+Mono's CC BY-NC-SA 4.0 included, which is not a free licence and allows non-commercial use only).
+
+`scripts/check-licenses.mjs` runs in CI over every package in `package-lock.json` and fails on any licence outside
+its allowlist of SPDX IDs:
+
+- **Every package:** `MIT`, `ISC`, `0BSD`, `BSD-2-Clause`, `BSD-3-Clause`, `Apache-2.0`, `MPL-2.0`, `CC0-1.0`,
+  `Unlicense`, `BlueOak-1.0.0`, `Zlib`, and the `-only` and `-or-later` forms of `LGPL-2.1`, `LGPL-3.0`,
+  `GPL-3.0` and `AGPL-3.0`, plus `GPL-2.0-or-later` (all compatible with AGPL-3.0-or-later; `axe-core`, used by
+  the TEST-6 checks, is MPL-2.0).
+- **Dev-only packages** (`"dev": true` in the lockfile, never bundled or served) may also be `CC-BY-4.0`, the
+  licence of `caniuse-lite`'s browser data, which Vite's toolchain reads at build time.
+
+An SPDX expression with `OR` passes when one choice is allowed; `AND` needs every part. A licence joins the list
+only with a reason in the PR.
 
 ## 10. Test corpus
 
 - **Full corpus: private.** A private repository, `agtdarkshadow04/agt_screenshot_scanner_corpus`, created in
   step 3 of the delivery plan (§12) with the maintainer's survey. Every screenshot is renamed
   `<galaxy>/<system-id>/<screen-type>-<n>.<ext>`, with each system's `expected.json` (the values the app must read, per screen) and a `corpus.json` index (platform,
-  resolution, HUD scale, game version, contributor, the date and place their permission was given). CI checks it out
+  resolution, HUD scale, game version, contributor, the date and issue number of their permission). CI checks it out
   with a read-only token (a repository secret), at the commit named in `tests/corpus/corpus.lock`. The corpus is
   never published, never attached to issues or releases, and never committed to this repository.
 - **Public fixtures.** A few of the maintainer's own screenshots per screen type in `tests/fixtures/screens/`,
@@ -282,8 +299,10 @@ BlueOak-1.0.0, LGPL, GPL-3.0, AGPL-3.0).
   screenshots are used to test and train AGT Screenshot Scanner and never published. A member files the
   **Screenshot contribution** issue form (setup details and the permission checkboxes; no screenshots and no links
   in the public issue) and sends the files to the maintainer privately. Each contribution adds its setup to the
-  corpus and to the targets. A member can ask for their screenshots to be removed at any time; the next corpus
-  commit drops them.
+  corpus and to the targets. A member can ask for their screenshots to be removed at any time. Removal
+  means: dropped from the current corpus and from every model trained afterwards. It does not reach the private
+  corpus's past commits, which still hold the screenshots, or models already published, which still contain what
+  was learned from them.
 
 ## 11. Deviations to record in `AGENTS.md`
 
@@ -321,7 +340,8 @@ One issue per step, each one or more PRs (WF-3). Versions are pre-1.0 (VER-7).
 
 ## 13. Open questions
 
-1. **CSV neutralization default:** on (safe in spreadsheets, the plan above) or off (values exactly as read)?
+1. **CSV neutralization default:** on (the plan above: safe in spreadsheets, numbers left as numbers) or off
+   (every value exactly as read)?
 2. **Planet screens:** which ones to capture for planets (discoveries page entry, analysis visor on the planet,
    the planet's exploration page), when planets come up.
 3. **Game updates:** Hello Games changes the UI now and then. The plan is to detect a screen that matches no
