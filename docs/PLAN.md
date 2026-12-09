@@ -360,7 +360,10 @@ only with a reason in the PR.
   step 3 of the delivery plan (§12) with the maintainer's survey. Every screenshot is renamed
   `<galaxy>/<system-id>/<screen-type>-<n>.<ext>`, with each system's `expected.json` (the values the app must read,
   per screen) and a `corpus.json` index (platform, resolution, HUD scale, game version, contributor, the permission
-  and its date). Every contributor dedicates their own rights in their screenshots to the public domain (CC0 1.0);
+  and its date). A screenshot goes in only once its contributor has given the CC0 permission and `corpus.json`
+  records it; screenshots given under the earlier "never published" permission stay out until their contributor
+  gives the new one (all three contributors had by the time the corpus went public). Every contributor dedicates
+  their own rights in their screenshots to the public domain (CC0 1.0);
   the game's interface, artwork and text they show remain Hello Games' (No Man's Sky), and the corpus's `README.md`
   and this repository's `README.md` say so. Screenshots are committed only after their metadata is stripped
   (capture IDs, timestamps, comments, Exif, XMP; the corpus's `tools/strip_metadata.py`, which checks that the
