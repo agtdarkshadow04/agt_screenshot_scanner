@@ -253,9 +253,10 @@ The server has no member accounts, no AGT sign-in, no uploads, no anonymous writ
 Discord and no outbound requests.
 
 **Licence and source (AGPL §13).** The footer has a **Source code** link to the exact code the server runs. The
-build writes it into the bundle: the repository URL from `package.json` (`repository.url`) and the commit
-giving `<repository>/tree/<commit>`, so builds between releases and modified forks link to their own code. The
-build takes the commit from the `SOURCE_COMMIT` environment variable when set, otherwise from `git rev-parse HEAD`.
+build writes it into the bundle: the repository URL from `package.json` (`repository.url`) and the commit it
+was built from, giving `<repository>/tree/<commit>`, so builds between releases and modified forks link to their own
+code. The build takes the commit from the `SOURCE_COMMIT` environment variable when it is set and not empty (Compose
+passes an empty string when it is unset), otherwise from `git rev-parse HEAD`.
 The Docker build has no `.git` (DEP-1's `.dockerignore`), so the Dockerfile declares `ARG SOURCE_COMMIT`,
 `docker-compose.yml` passes `build.args: SOURCE_COMMIT: ${SOURCE_COMMIT:-}`, and the README's install steps run
 `SOURCE_COMMIT=$(git rev-parse HEAD) docker compose build`. With no commit known, the link points at the version's
