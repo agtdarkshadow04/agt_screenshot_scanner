@@ -389,11 +389,8 @@ only with a reason in the PR.
   screenshots are published in the corpus under CC0 1.0 and used to test and train AGT Screenshot Scanner. Members
   send their screenshots, setup details and permission directly to the maintainer, not through GitHub, so nothing
   is public before the metadata is stripped and the permission checked; the maintainer keeps the messages that gave
-  it. Contributors are asked to prefer systems they discovered themselves; a screen that shows another
-  player's name (a discoverer, a system named after them) may be left out, and is removed if that player asks. Each contribution adds its setup to the corpus and to the targets. A member can ask for their screenshots to
-  be removed at any time. Removal means: deleted from the current corpus and kept out of every model trained
-  afterwards. It does not reach the corpus's past commits, copies others made under CC0, or models already
-  published, which still contain what was learned from them.
+  it. Each contribution adds its setup to the corpus and to the targets. Screenshots are published as they are,
+  with any player names the game shows, and once added they are final: they are not removed.
 
 ## 11. Deviations to record in `AGENTS.md`
 

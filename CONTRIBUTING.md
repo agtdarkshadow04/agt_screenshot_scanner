@@ -46,15 +46,10 @@ file-sharing link; chat apps often compress images.
 - **Your gamertag** and in-game names appear in some screens, for example as the discoverer. They are published
   with the screenshots, because the app's tests check that it reads the discoverer's name. "Anonymous" only keeps
   your name out of the index.
-- **Other players' names:** prefer systems you discovered yourself. A screen can show another player's name (as
-  the discoverer, or in a system's name); those names are public in the game, but the maintainer may leave such
-  a screenshot out, and removes it if that player asks.
 - **Metadata** (capture IDs, timestamps, comments, Exif, XMP) is removed before publishing; the pixels are not
   changed.
 - **The trained model** is published with the app under AGPL-3.0-or-later.
-- **Removal:** you can ask for your screenshots to be removed at any time by messaging the maintainer. They are
-  deleted from the current corpus and kept out of every model trained afterwards. Because they were published under
-  CC0, the corpus's past versions, copies others made, and models already published can't be taken back.
+- **Final:** once added to the corpus, your screenshots stay. They are not removed later.
 - Only send screenshots you captured yourself.
 
 ### What the maintainer records
