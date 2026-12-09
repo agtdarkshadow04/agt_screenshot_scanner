@@ -178,8 +178,9 @@ decoders (`jpeg-js`, `pngjs`), dev dependencies only.
    joining of dotted letters), size each to a fixed box, and classify it with a **small neural network in plain
    TypeScript** (a few hundred KB of weights; inference is matrix arithmetic on `Float32Array`). Each character
    keeps its confidence.
-6. **Read glyphs.** Locate the 12 glyph cells in the strip and compare each with the 16 glyph templates
-   rendered from the bundled NMS Glyphs Mono font at the cell's size (normalized cross-correlation). Each glyph keeps its score and the margin to the runner-up.
+6. **Read glyphs.** Locate the 12 glyph cells in the strip, scale each to the templates' size, and compare it
+   with the 16 glyph templates (normalized cross-correlation, after the thickening and blur below). Each glyph
+   keeps its score and the margin to the runner-up.
 7. **Parse and validate** each field (§6), then merge the readings into the current record (§7).
 
 **Why no WebAssembly.** The spec's CSP (SEC-1) has no `'wasm-unsafe-eval'`, and most AGT apps never need it.
@@ -197,14 +198,21 @@ left out for the same reason (§8).
 - `tools/train/` cuts the characters out of the corpus's field crops, labels them from the expected text, adds
   variations (scale, blur, JPEG quality, contrast), trains the network and writes its weights to
   `src/lib/recognizer/model.bin` with a manifest (input size, character set, SHA-256).
-- The glyph templates are drawn in the browser from **NMS Glyphs Mono**, the font the app already bundles for
-  UI-14, so no glyph artwork is cut from screenshots or committed. Each of the 16 characters `0`–`F` is rendered
-  at the cell's size, then thickened and blurred to match the game's bolder, glowing strokes; the amounts are
-  tuned on the corpus. The font's order is the game's: decoding Almgaen's photo-mode strip with it gives
-  `1 0A1 F3 545 C3E`, the address in §3. If the corpus shows a glyph the font can't separate from another, the
-  fallback is templates cut from the maintainer's own screenshots.
-- The templates follow the font's licence (CC BY-NC-SA 4.0, non-commercial), like the rest of the app's NMS
-  assets: the app as bundled is for non-commercial use only (§1, §9).
+- The glyph templates come from **NMS Glyphs Mono**, the font the app already bundles for UI-14. `tools/glyphs/`
+  renders the 16 characters `0`–`F` once, in the Playwright Chromium the browser tests already use, at a fixed
+  size (64×64, grayscale), and writes `src/lib/glyphs/templates.json`, which is committed with the font's SHA-256.
+  Browsers, workers and the Node tests all use these same bitmaps, so no platform's font rendering changes the
+  scores, the worker never loads a font, and the tests can read glyphs. Rerun the tool only when the font
+  changes. The thickening and blur that match the game's bolder, glowing strokes are plain TypeScript applied
+  to the templates at load time, with amounts tuned on the corpus. The font's order is the game's: decoding
+  Almgaen's photo-mode strip with it gives `1 0A1 F3 545 C3E`, the address in §3.
+- The templates are an adaptation of the font, so they keep its licence (CC BY-NC-SA 4.0: non-commercial,
+  share-alike, crediting Hello Games and Stephan van der Feest) and are listed with it in `README.md`. That term
+  covers the font and the templates only; the app's code stays AGPL-3.0-or-later (§1, §9).
+- **Fallback:** if the corpus shows a glyph the font can't separate from another, templates are cut from the
+  maintainer's own screenshots instead. The portal glyph designs are Hello Games' (No Man's Sky): the
+  maintainer's CC0 1.0 dedication then covers only the maintainer's own rights in the crops, as for the fixtures
+  (§10), and `README.md` credits the designs to Hello Games.
 
 The weights, the training code, the data format and the public fixtures are all in the repository, so anyone can
 retrain or fine-tune the model on their own screenshots. The corpus itself stays private (§10): it holds members'
@@ -326,8 +334,9 @@ default branch otherwise, never at a tag that doesn't exist. `README.md` tells f
 to set `repository.url` to their own repository, since AGPL §13 makes the person running a modified version offer
 its source. `LICENSE` holds the AGPL text; `README.md` explains the licence and lists the fonts and the public
 fixtures under their own licences, and credits the game's content in them to Hello Games; the glyph templates
-come from NMS Glyphs Mono and follow its licence (UI-15: the fonts are bundled unmodified and keep their licences, NMS Glyphs Mono's CC BY-NC-SA 4.0
-included, which is not a free licence and allows non-commercial use only).
+come from NMS Glyphs Mono and keep its licence (UI-15: the fonts are bundled unmodified and keep their
+licences, NMS Glyphs Mono's CC BY-NC-SA 4.0 included, which is not a free licence and allows non-commercial use
+only).
 
 `scripts/check-licenses.mjs` runs in CI over every package in `package-lock.json` and fails on any licence outside
 its allowlist of SPDX IDs:
@@ -348,9 +357,11 @@ only with a reason in the PR.
   step 3 of the delivery plan (§12) with the maintainer's survey. Every screenshot is renamed
   `<galaxy>/<system-id>/<screen-type>-<n>.<ext>`, with each system's `expected.json` (the values the app must read, per screen) and a `corpus.json` index (platform,
   resolution, HUD scale, game version, contributor, the date their permission was given). CI checks it out
-  with a read-only token (the repository secret `CORPUS_TOKEN`, a fine-grained token with read access to the
-  corpus repository's contents only), at the commit named in `tests/corpus/corpus.lock`. The corpus is
-  never published, never attached to issues or releases, and never committed to this repository.
+  with a read-only **deploy key** of the corpus repository (its private key in this repository's secret
+  `CORPUS_DEPLOY_KEY`), at the commit named in `tests/corpus/corpus.lock`. The corpus is
+  never published, never attached to issues or releases, and never committed to this repository. A deploy key
+  belongs to the corpus repository rather than to a person and never expires; the maintainer replaces it only if
+  it may have leaked (a new key pair, the old one deleted from the corpus repository's Deploy keys).
 - **Public fixtures.** A few of the maintainer's own screenshots per screen type in `tests/fixtures/screens/`,
   gamertag included, with their expected values. The maintainer dedicates their own rights in them to the public
   domain (CC0 1.0); the game's interface, artwork and text they show remain Hello Games' (No Man's Sky), and
