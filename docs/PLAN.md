@@ -36,7 +36,7 @@ Decisions already taken with the maintainer:
 | Scanning | **One screenshot at a time.** Screen type **Auto** by default, or chosen in a dropdown. Only as many screenshots as the important data needs (§4) |
 | Priority | **Reliability over completeness.** An empty, flagged field is better than a wrong value (§6) |
 | Recognizer | **Plain JavaScript, no WebAssembly**, trained on real screenshots. No spec change and no CSP deviation (§5) |
-| Test data | The maintainer's 1,163 Hyades screenshots and members' contributions, published as **CC0** test data, including gamertags |
+| Test data | A **private corpus**: the maintainer's 1,163 Hyades screenshots and members' contributions, used only to test and train the app and never published. A **small public fixture set** from the maintainer's own screenshots (CC0, gamertag included) is committed for `npm test` (§10) |
 | Name | **AGT Screenshot Scanner** |
 
 ## 2. Identity (NAME-1, NAME-2, §2.1)
@@ -155,8 +155,9 @@ left out for the same reason (§8).
   `src/lib/recognizer/model.bin` with a manifest (input size, character set, SHA-256).
 - The glyph templates are cut from corpus screenshots once and committed.
 
-Both tools are the "preferred form for modification" of the model (AGPL §1): the weights, the training code and
-the CC0 corpus are all public.
+The weights, the training code, the data format and the public fixtures are all in the repository, so anyone can
+retrain or fine-tune the model on their own screenshots. The corpus itself stays private (§10): it holds members'
+screenshots that they agreed to let the app use, not to publish.
 
 **Risk.** If splitting into characters fails too often on a field (touching letters in small text), that field
 moves to a small sequence model (CTC) in the same plain-TypeScript style. The corpus harness (§10) shows which
@@ -250,7 +251,7 @@ Discord and no outbound requests.
 
 **Licence and source (AGPL §13).** The footer has a **Source code** link to the repository at the running
 version's tag, so every user can get the corresponding source of the code their browser runs. `LICENSE` holds the
-AGPL text; `README.md` explains the licence and lists the fonts and the corpus under their own licences (UI-15:
+AGPL text; `README.md` explains the licence and lists the fonts and the public fixtures under their own licences (UI-15:
 the fonts are bundled unmodified and keep their licences, NMS Glyphs Mono's CC BY-NC-SA 4.0 included).
 `scripts/check-licenses.mjs` runs in CI and fails when a package in `package-lock.json` has a licence outside an
 allowlist compatible with AGPL-3.0-or-later (MIT, ISC, BSD-2/3-Clause, Apache-2.0, 0BSD, CC0-1.0, Unlicense,
@@ -258,15 +259,18 @@ BlueOak-1.0.0, LGPL, GPL-3.0, AGPL-3.0).
 
 ## 10. Test corpus
 
-- **Full corpus.** The release asset `corpus-v1.zip` on this repository: every screenshot, renamed
-  `<galaxy>/<system-id>/<screen-type>-<n>.<ext>`, with each system's `expected.json` (the values the app must
-  read, per screen) and a `corpus.json` index (platform, resolution, HUD scale, game version, contributor). Its
-  SHA-256 is committed in `tests/corpus/corpus.lock`; CI downloads it, checks it and caches it. A new corpus
-  version is a new asset; old ones stay so old results can be reproduced.
-- **Committed fixtures.** One screenshot per screen type per setup in `tests/fixtures/screens/`, for a fast
-  `npm test`.
+- **Full corpus: private.** A private repository, `agtdarkshadow04/agt_screenshot_scanner_corpus`, created in
+  step 3 of the delivery plan (§12) with the maintainer's survey. Every screenshot is renamed
+  `<galaxy>/<system-id>/<screen-type>-<n>.<ext>`, with each system's `expected.json` (the values the app must read, per screen) and a `corpus.json` index (platform,
+  resolution, HUD scale, game version, contributor, the date and place their permission was given). CI checks it out
+  with a read-only token (a repository secret), at the commit named in `tests/corpus/corpus.lock`. The corpus is
+  never published, never attached to issues or releases, and never committed to this repository.
+- **Public fixtures.** A few of the maintainer's own screenshots per screen type in `tests/fixtures/screens/`,
+  dedicated to the public domain (CC0 1.0), gamertag included, with their expected values. `npm test` runs the
+  whole reading pipeline on them, so every PR, including a PR from a fork, tests it.
 - **`npm run test:corpus`** runs the whole pipeline over the corpus and reports, per screen type, field and
-  setup: correct, wrong, missing, and the detection accuracy. CI runs it on every PR and fails when:
+  setup: correct, wrong, missing, and the detection accuracy. CI runs it on every PR from a branch of
+  this repository (GitHub gives no secrets to PRs from forks, which run the fixtures only) and fails when:
   - a screenshot that was read correctly is now wrong, or
   - a rate falls below its target.
 - **Targets** (for the corpus's setups):
@@ -274,8 +278,12 @@ BlueOak-1.0.0, LGPL, GPL-3.0, AGPL-3.0).
   - Wrong values (confirmed or read, but not what the screen shows): **0** for confirmed fields, and at most
     **0.5%** of read fields.
   - Required fields filled: at least **98%** of required-screen scans.
-- **Contributions.** `CONTRIBUTING.md` holds the collection guide sent to members: the screens, original files
-  only, the setup note, the CC0 agreement. Each contribution adds its setup to the corpus and to the targets.
+- **Contributions.** `CONTRIBUTING.md` holds the collection guide and the permission members give: their
+  screenshots are used to test and train AGT Screenshot Scanner and never published. A member files the
+  **Screenshot contribution** issue form (setup details and the permission checkboxes; no screenshots and no links
+  in the public issue) and sends the files to the maintainer privately. Each contribution adds its setup to the
+  corpus and to the targets. A member can ask for their screenshots to be removed at any time; the next corpus
+  commit drops them.
 
 ## 11. Deviations to record in `AGENTS.md`
 
@@ -292,8 +300,9 @@ One issue per step, each one or more PRs (WF-3). Versions are pre-1.0 (VER-7).
    uploads or anonymous writes: server, Admin dashboard, settings, log store, backups, the UI-7 chrome with the
    Source code link, translations, Docker and systemd installs, CI with the licence check, `AGENTS.md`,
    `README.md`, `CHANGELOG.md`.
-3. **Corpus.** Repackage the Bevais survey, classify the screen types, bootstrap and review `expected.json`,
-   publish `corpus-v1.zip`, the fixtures and the corpus harness (recording the baseline).
+3. **Corpus.** Create the private corpus repository, repackage the Bevais survey into it, classify the screen
+   types, bootstrap and review `expected.json`; commit the public fixtures and the corpus harness (recording the
+   baseline).
 4. **Image core.** RGBA helpers, thresholding, connected components, landmarks, panel location, screen type
    detection with its thumbnail classifier.
 5. **Location.** Glyph reader, coordinates reader, the address conversion, the `photo-mode` and `signal-booster`
