@@ -8,13 +8,14 @@ scales, PCs, Steam Decks and consoles. If you play on a setup the corpus does no
 
 ### What to capture
 
-For each system, capture these five screens, with the game in **English**:
+For each system, capture these six screens, with the game in **English**:
 
-1. **Log → Exploration Guide**, with the system's objective ("Explore the … System") visible
+1. **Galaxy map**, with the system selected so its details panel shows
 2. **Photo mode**, with the portal glyph strip visible at the bottom left
 3. **Signal booster**, aimed so its coordinates show
 4. **Discoveries page**, with the system selected
 5. **Analysis visor in space**, pointed at the system
+6. **Log → Exploration Guide**, with the system's objective ("Explore the … System") visible
 
 Two or three systems per setup are plenty. Variety helps the most: different galaxies, unrenamed systems,
 uninhabited or abandoned systems, very long names, names with apostrophes or hyphens, and different star colours.

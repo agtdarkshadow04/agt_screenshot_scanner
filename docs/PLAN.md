@@ -36,7 +36,7 @@ Decisions already taken with the maintainer:
 | Scanning | **One screenshot at a time.** Screen type **Auto** by default, or chosen in a dropdown. Only as many screenshots as the important data needs (§4) |
 | Priority | **Reliability over completeness.** An empty, flagged field is better than a wrong value (§6) |
 | Recognizer | **Plain TypeScript compiled to JavaScript, no WebAssembly**, trained on real screenshots. No spec change and no CSP deviation (§5) |
-| Test data | A **private corpus**: the maintainer's 1,163 Hyades screenshots and members' contributions, used only to test and train the app and never published. A **small public fixture set** from the maintainer's own screenshots (CC0, gamertag included) is committed for `npm test` (§10) |
+| Test data | A **private corpus**: the maintainer's 875 Hyades screenshots and members' contributions (1,180 in all, §3), used only to test and train the app and never published. A **small public fixture set** from the maintainer's own screenshots (CC0, gamertag included) is committed for `npm test` (§10) |
 | Name | **AGT Screenshot Scanner** |
 
 ## 2. Identity (NAME-1, NAME-2, §2.1)
@@ -58,8 +58,15 @@ Decisions already taken with the maintainer:
 
 ## 3. What the corpus shows
 
-The maintainer's survey of the Bevais region (Hyades galaxy) has 99 systems (75 submitted, 24 not yet), **1,163 PC
-screenshots, all 2560×1440 JPEG**, about 12 per system:
+The private corpus (§10) holds **1,180 screenshots of 123 systems** in three galaxies, in four setups (all at the
+default HUD scale):
+
+| Setup | Contributor | Galaxy | Systems | Screenshots |
+| --- | --- | --- | ---: | ---: |
+| PC, 2560×1440 JPEG | the maintainer (Bevais region survey) | Hyades | 75 | 875 |
+| PC, 1920×1080 JPEG (28 of them cropped) | a member | Isdoraijung | 28 | 135 |
+| PC, 1920×1200 PNG | a member | Eissentam | 11 | 100 |
+| Xbox, 1920×1080 PNG | the same member | Eissentam | 9 | 70 |
 
 | Screen | What it shows |
 | --- | --- |
@@ -68,45 +75,76 @@ screenshots, all 2560×1440 JPEG**, about 12 per system:
 | Analysis visor, in space | Discovered By, date and time (`7/28/2026 (17:50)`), system name, Celestial Bodies (`6 Planets // 1 Moon`), Dominant Lifeform, Economy, Wealth, Conflict level |
 | Photo mode | The 12 portal glyphs and the galaxy name (`Hyades Galaxy`) at the bottom left |
 | Signal booster | Galactic coordinates (`LAGU:043D:0072:0D44:00A1`) |
-| Galaxy map, the system and 5–6 neighbours | Name, region, distance, star class, water, lifeform, economy with sell/buy %, conflict |
+| Galaxy map, the system and 5–6 neighbours | Name, region, distance, star class, water, lifeform, economy with sell/buy %, conflict; at the top left, the galaxy and the distance to its core (`Galactic Core (Hyades Galaxy)`, `662,868 LY`) |
+| Trade terminal, station system view | Not read (kept in the corpus for later) |
 
 What follows from it:
 
 - **The text is clean.** It's a sans-serif UI font, sharp at this resolution, on dark or semi-transparent panels at
   fixed places. Most values come from short closed lists.
+- **Not every value on a screen is reliable.** The maintainer's survey experience, which decides where each field
+  comes from (§4):
+  - The **discoveries page** is the only accurate planet and moon count. The visor counts moons as planets while
+    also listing them (Almgaen: 5 planets and 1 moon on the discoveries page, "6 Planets // 1 Moon" on the visor),
+    and the guide counts planets discovered.
+  - The **galaxy map** is the reliable source of a system's details; its text is sometimes overlapped by other
+    labels. Its distance to the galactic core moves by a few light-years between shots of one system (662,868 and
+    662,863 LY around Almgaen), so it is an approximate value.
+  - The **exploration guide** lags behind a rename, and its economy and conflict are too vague to use.
+  - The **analysis visor** is reliable only for who discovered the system and when.
+  - A **long name** may be cut off on the discoveries page and hidden on the galaxy map.
 - **The glyphs and the coordinates check each other.** Coordinates `XXXX:YYYY:ZZZZ:SSSS` convert exactly to the
   portal address `P SSS YY ZZZ XXX` with X = (x + 0x801) mod 0x1000, Y = (y + 0x81) mod 0x100,
   Z = (z + 0x801) mod 0x1000. Checked on Almgaen: `043D:0072:0D44:00A1` gives `0A1 F3 545 C3E`, and the photo
-  mode strip reads 1 · 0A1F3545C3E (planet index 1).
-- **The screens count bodies differently.** Almgaen's discoveries page says 5 planets and 1 moon, the visor
-  "6 Planets // 1 Moon", the guide "6 / 6". Counts are stored per meaning, never merged (§4).
+  mode strip reads 1 · 0A1F3545C3E (planet index 1). The first glyph is the planet index: in space it is usually
+  `0`, which no planet has (a system's planets are numbered from 1).
+- **The galaxy is named two ways:** "Hyades Galaxy" in Hyades, plain "Isdoraijung" and "Eissentam" elsewhere.
 - **The visor's date follows a date format** (`7/28/2026` is US order). The parser handles both orders and asks
   when a date is ambiguous (§6).
-- **The corpus has one resolution and one platform.** Other resolutions, aspect ratios, HUD scales, Steam Deck and
-  console captures are being collected from AGT members (§10). Planet screens are needed before planets (§12).
+- **Still to collect:** other HUD scales, aspect ratios, Steam Deck and PlayStation captures (§10). Planet screens
+  are needed before planets (§12).
 
 ## 4. Screens and fields (systems)
 
-Two screenshots make a reliable system record; up to five fill in the rest. The scan page shows a checklist of the
-screen types scanned and the fields still empty.
+Each field has its sources **in order of precedence**: the app fills it from the first source the player has
+scanned that shows it readably, and a lower source never replaces a higher one. A value that is cut off (an
+ellipsis, a clipped edge) or overlapped by other text counts as not read on that screen, so the next source fills
+it. The scan page shows a checklist of the screen types scanned and the fields still empty.
 
-| Screen type | Needed | Fields |
+| Field | Sources, in order | Notes |
 | --- | --- | --- |
-| `exploration-guide` | **Required** | name, stellar class, age, region, planets discovered / total, dominant lifeform, conflict, economy type, wealth |
-| `photo-mode` | **Required: this or `signal-booster`** | portal address (12 glyphs), galaxy |
-| `signal-booster` | **Required: this or `photo-mode`** | galactic coordinates |
-| `discoveries` | Optional | name, planet and moon names, planet count, moon count, discoverer |
-| `analysis-visor` | Optional | name, discoverer, discovered at, bodies (as the visor counts them), dominant lifeform, economy type, wealth, conflict |
-| `galaxy-map` | Optional | name, region, star class, water, dominant lifeform, economy type, wealth, sell %, buy %, conflict |
+| Name | `discoveries` > `galaxy-map` > `exploration-guide` | The guide may still show the name from before a rename |
+| Portal address | `photo-mode`, or converted from `signal-booster` | Either one; both confirm each other. The planet index is stored as captured and never used to match systems |
+| Galactic coordinates | `signal-booster`, or converted from `photo-mode` | The booster's letter prefix is not used (§6) |
+| Galaxy | `photo-mode` > `galaxy-map` | |
+| Region | `galaxy-map` > `exploration-guide` | |
+| Stellar class | `galaxy-map` > `exploration-guide` | |
+| Dominant lifeform | `galaxy-map` > `exploration-guide` | |
+| Economy type, wealth, sell %, buy % | `galaxy-map` | |
+| Conflict level | `galaxy-map` | |
+| Water, dissonance | `galaxy-map` | |
+| Distance to the galactic core | `galaxy-map` | Approximate: stored and shown as "about" |
+| Planet count, moon count, planet and moon names | `discoveries` | The only accurate counts; the visor's and the guide's are not read |
+| Discoverer, discovered at | `analysis-visor` | |
+
+So a system needs:
+
+| Screen type | Needed for |
+| --- | --- |
+| `photo-mode` or `signal-booster` | **Required:** the location |
+| `galaxy-map` | **Required:** the system's details (economy, conflict and the rest) |
+| `discoveries` | Recommended: the name and the counts |
+| `analysis-visor` | Recommended: the discoverer and the date |
+| `exploration-guide` | Fallback: name, region, stellar class and lifeform when the galaxy map does not show them readably |
 
 Rules:
 
 - **Important fields** (the record is "complete" when they are confirmed): name, galaxy, portal address or
   coordinates, region, stellar class, dominant lifeform, economy type, wealth, conflict.
 - The app stores the portal address and the coordinates whichever one it read, by converting it; reading both
-  confirms both. The planet index (first glyph) is stored as captured.
-- Counts keep their source: `planetsDiscovered`/`planetsTotal` (guide), `planetCount`/`moonCount` (discoveries
-  page, the authority for the split), `visorBodies` (as the visor shows it).
+  confirms both.
+- Every other value a screen shows (the guide's economy, conflict and planet count, the visor's bodies, economy and
+  conflict, the guide's age) is not read.
 - A galaxy map screenshot of a neighbour is simply a screenshot of that system: if its name differs from the
   current record's, the app offers to start a new record.
 - The UI shows portal addresses in NMS Glyphs Mono with the hex beside them (UI-14).
@@ -153,7 +191,8 @@ left out for the same reason (§8).
 - `tools/train/` cuts the characters out of the corpus's field crops, labels them from the expected text, adds
   variations (scale, blur, JPEG quality, contrast), trains the network and writes its weights to
   `src/lib/recognizer/model.bin` with a manifest (input size, character set, SHA-256).
-- The glyph templates are cut from corpus screenshots once and committed.
+- The glyph templates are cut once from the maintainer's own screenshots (dedicated to the public domain, CC0
+  1.0, like the fixtures, §10) and committed.
 
 The weights, the training code, the data format and the public fixtures are all in the repository, so anyone can
 retrain or fine-tune the model on their own screenshots. The corpus itself stays private (§10): it holds members'
@@ -325,16 +364,17 @@ One issue per step, each one or more PRs (WF-3). Versions are pre-1.0 (VER-7).
    uploads or anonymous writes: server, Admin dashboard, settings, log store, backups, the UI-7 chrome with the
    Source code link, translations, Docker and systemd installs, CI with the licence check, `AGENTS.md`,
    `README.md`, `CHANGELOG.md`.
-3. **Corpus.** Create the private corpus repository, repackage the Bevais survey into it, classify the screen
-   types, bootstrap and review `expected.json`; commit the public fixtures and the corpus harness (recording the
+3. **Corpus.** Create the private corpus repository, repackage the Bevais survey and the members' captures into
+   it, classify the screen types, bootstrap and review `expected.json` (only the fields each screen is a source
+   of, §4); commit the public fixtures and the corpus harness (recording the
    baseline).
 4. **Image core.** RGBA helpers, thresholding, connected components, landmarks, panel location, screen type
    detection with its thumbnail classifier.
 5. **Location.** Glyph reader, coordinates reader, the address conversion, the `photo-mode` and `signal-booster`
    screens.
 6. **Text recognizer.** The training tools, the model, the closed lists and the constrained decode, the
-   `exploration-guide` screen.
-7. **Optional screens.** `discoveries`, `analysis-visor`, `galaxy-map`.
+   `galaxy-map` screen.
+7. **Other screens.** `discoveries`, `analysis-visor`, `exploration-guide`, and the field precedence of §4.
 8. **Scan page.** Upload, Auto and the dropdown, the review form with statuses and crops, the checklist, merging,
    layout profiles.
 9. **Local database and export.** IndexedDB, persistence, the database file, merge on import, the records list,
