@@ -1,0 +1,355 @@
+# AGT Screenshot Scanner — development plan
+
+Status: draft for review. This plan is for the maintainer and for the agents that build the app. It follows the
+[AGT Web Application Specification](https://github.com/agtdarkshadow04/agt_webapp_specification) **v8.1.0**
+(8.1.1 once the registry PR is released); rule IDs below refer to that version.
+
+## 1. What we are building
+
+No Man's Sky players record discoveries by hand: they read the system's details off several game screens and type
+them into a sheet, a wiki page or a Discord post. **AGT Screenshot Scanner** reads that data from the player's
+screenshots instead.
+
+- The player opens the app and adds **one screenshot at a time**.
+- The app works out which game screen it shows (**Auto**, the default) or uses the type the player picks from a
+  dropdown, and **reads the text and portal glyphs** on it.
+- Each reading goes into the current discovery record. The player checks and corrects the fields, with the crop of
+  the screenshot each value came from shown beside it.
+- Records are kept **in the player's browser** if they want, and can be **copied** field by field or **exported**
+  in standard, portable formats.
+
+**Everything happens on the player's machine.** The server sends the page, the code and the recognizer's model
+files, and never receives a screenshot or a discovery. It needs as little compute as the other AGT apps.
+
+Decisions already taken with the maintainer:
+
+| Question | Decision |
+| --- | --- |
+| Licence | **AGPL-3.0-or-later**, completely free software. Every code dependency has an AGPL-compatible licence (§9). The one exception is the **NMS Glyphs Mono** font, which UI-14 requires: a separate work under CC BY-NC-SA 4.0 (not a free licence), bundled unmodified and used only non-commercially (UI-15) |
+| Where extraction runs | **In the browser.** The server never sees a screenshot |
+| What it reads | **Only the text and glyphs on the screenshot.** No group conventions (such as HTF's "AGT … HTF" names) are built in |
+| First discovery type | **Systems**, then **planets**. Creatures, flora and the rest come later |
+| Accounts | **None.** No login, no member accounts, no AGT sign-in |
+| Storage | **Local only:** an optional database in the player's browser, plus export and import of portable files. Screenshots are never stored, not even locally |
+| Input | **PC and console captures** (screenshots and the consoles' own captures). Photos of a screen are out of scope |
+| Game language | **English** first. Other game languages later. The app's UI itself is in all 10 AGT locales (§17) |
+| Scanning | **One screenshot at a time.** Screen type **Auto** by default, or chosen in a dropdown. Only as many screenshots as the important data needs (§4) |
+| Priority | **Reliability over completeness.** An empty, flagged field is better than a wrong value (§6) |
+| Recognizer | **Plain TypeScript compiled to JavaScript, no WebAssembly**, trained on real screenshots. No spec change and no CSP deviation (§5) |
+| Test data | A **private corpus**: the maintainer's 1,163 Hyades screenshots and members' contributions, used only to test and train the app and never published. A **small public fixture set** from the maintainer's own screenshots (CC0, gamertag included) is committed for `npm test` (§10) |
+| Name | **AGT Screenshot Scanner** |
+
+## 2. Identity (NAME-1, NAME-2, §2.1)
+
+| Item | Value |
+| --- | --- |
+| Slug | `screenshot-scanner` |
+| Display name (`site.title` default) | `AGT Screenshot Scanner` |
+| Repository | `agtdarkshadow04/agt_screenshot_scanner` |
+| npm package | `agt-screenshot-scanner`, `"license": "AGPL-3.0-or-later"` |
+| Environment variables | `AGT_SCREENSHOT_SCANNER_*` (setup password) |
+| Cookie | `agt_screenshot_scanner_session` (Admin only; no member cookie) |
+| `localStorage` | `agt_screenshot_scanner_settings` (preferences and layout profiles) |
+| IndexedDB database | `agt_screenshot_scanner` (the player's discoveries, §7) |
+| Compose service / volume / image | `screenshot-scanner` / `screenshot-scanner-data` / `agt-screenshot-scanner:latest` |
+| Local install | user `agt-screenshot-scanner`, `/opt/agt-screenshot-scanner`, `/etc/agt-screenshot-scanner/`, `/var/lib/agt-screenshot-scanner/`, `agt-screenshot-scanner.service` |
+| Default port | **8085** (registry PR: agtdarkshadow04/agt_webapp_specification#99) |
+| Database | **SQLite** (DATA-2): the server stores only the Admin, its sessions and the settings |
+
+## 3. What the corpus shows
+
+The maintainer's survey of the Bevais region (Hyades galaxy) has 99 systems (75 submitted, 24 not yet), **1,163 PC
+screenshots, all 2560×1440 JPEG**, about 12 per system:
+
+| Screen | What it shows |
+| --- | --- |
+| Discoveries page (before and after renaming) | System name, its planets and moons by name, "5 PLANETS / 1 MOON", "Discovered today by …" |
+| Log → Exploration Guide | "Explore the Almgaen System", Stellar Classification (`G5p`), Age (`3.7 billion years`), Stellar Region (`Bevais`), Planets Discovered (`6 / 6`), Dominant Lifeform, Conflict Level, Economy (type and wealth) |
+| Analysis visor, in space | Discovered By, date and time (`7/28/2026 (17:50)`), system name, Celestial Bodies (`6 Planets // 1 Moon`), Dominant Lifeform, Economy, Wealth, Conflict level |
+| Photo mode | The 12 portal glyphs and the galaxy name (`Hyades Galaxy`) at the bottom left |
+| Signal booster | Galactic coordinates (`LAGU:043D:0072:0D44:00A1`) |
+| Galaxy map, the system and 5–6 neighbours | Name, region, distance, star class, water, lifeform, economy with sell/buy %, conflict |
+
+What follows from it:
+
+- **The text is clean.** It's a sans-serif UI font, sharp at this resolution, on dark or semi-transparent panels at
+  fixed places. Most values come from short closed lists.
+- **The glyphs and the coordinates check each other.** Coordinates `XXXX:YYYY:ZZZZ:SSSS` convert exactly to the
+  portal address `P SSS YY ZZZ XXX` with X = (x + 0x801) mod 0x1000, Y = (y + 0x81) mod 0x100,
+  Z = (z + 0x801) mod 0x1000. Checked on Almgaen: `043D:0072:0D44:00A1` gives `0A1 F3 545 C3E`, and the photo
+  mode strip reads 1 · 0A1F3545C3E (planet index 1).
+- **The screens count bodies differently.** Almgaen's discoveries page says 5 planets and 1 moon, the visor
+  "6 Planets // 1 Moon", the guide "6 / 6". Counts are stored per meaning, never merged (§4).
+- **The visor's date follows a date format** (`7/28/2026` is US order). The parser handles both orders and asks
+  when a date is ambiguous (§6).
+- **The corpus has one resolution and one platform.** Other resolutions, aspect ratios, HUD scales, Steam Deck and
+  console captures are being collected from AGT members (§10). Planet screens are needed before planets (§12).
+
+## 4. Screens and fields (systems)
+
+Two screenshots make a reliable system record; up to five fill in the rest. The scan page shows a checklist of the
+screen types scanned and the fields still empty.
+
+| Screen type | Needed | Fields |
+| --- | --- | --- |
+| `exploration-guide` | **Required** | name, stellar class, age, region, planets discovered / total, dominant lifeform, conflict, economy type, wealth |
+| `photo-mode` | **Required: this or `signal-booster`** | portal address (12 glyphs), galaxy |
+| `signal-booster` | **Required: this or `photo-mode`** | galactic coordinates |
+| `discoveries` | Optional | name, planet and moon names, planet count, moon count, discoverer |
+| `analysis-visor` | Optional | name, discoverer, discovered at, bodies (as the visor counts them), dominant lifeform, economy type, wealth, conflict |
+| `galaxy-map` | Optional | name, region, star class, water, dominant lifeform, economy type, wealth, sell %, buy %, conflict |
+
+Rules:
+
+- **Important fields** (the record is "complete" when they are confirmed): name, galaxy, portal address or
+  coordinates, region, stellar class, dominant lifeform, economy type, wealth, conflict.
+- The app stores the portal address and the coordinates whichever one it read, by converting it; reading both
+  confirms both. The planet index (first glyph) is stored as captured.
+- Counts keep their source: `planetsDiscovered`/`planetsTotal` (guide), `planetCount`/`moonCount` (discoveries
+  page, the authority for the split), `visorBodies` (as the visor shows it).
+- A galaxy map screenshot of a neighbour is simply a screenshot of that system: if its name differs from the
+  current record's, the app offers to start a new record.
+- The UI shows portal addresses in NMS Glyphs Mono with the hex beside them (UI-14).
+
+## 5. How the app reads a screenshot
+
+Everything in this section is framework-free code in `src/lib/` (FE-8, REPO-3) that works on RGBA pixel arrays. It
+runs in a Web Worker in the browser (`worker-src 'self'`, bundled by Vite) and in plain Node in the tests (TEST-3).
+The browser decodes the image with `createImageBitmap()` and `OffscreenCanvas`. The tests decode it with pure-JS
+decoders (`jpeg-js`, `pngjs`), dev dependencies only.
+
+1. **Normalize.** Read the size, guess the UI scale from the resolution, and work in a copy scaled to a common
+   height.
+2. **Detect the screen type** (Auto). A small classifier on a 64×36 thumbnail picks the likely type, trained on
+   the corpus. Then the type is confirmed by its **landmarks**: the highlighted DISCOVERIES or LOG tab, the guide's
+   "OBJECTIVES" heading, the photo mode glyph strip, the booster's "Signal Booster" label, the visor frame, the
+   galaxy map's spiral icon. No confirmation means the app asks the player to choose the type. A type chosen in
+   the dropdown skips the classifier but still needs its landmarks.
+3. **Locate the panel.** Fields are cropped relative to the landmarks found, not at fixed pixel positions, so
+   other resolutions, aspect ratios and HUD scales work. A player whose layout is not recognized can drag the
+   crop boxes into place once; the app keeps that as a **layout profile** for that resolution in `localStorage`.
+4. **Clean each crop.** Grayscale with the colour channel that best separates text (values are white, orange, red,
+   green or yellow), upscale, adaptive threshold, invert light-on-dark text, drop specks.
+5. **Read text.** Split the line into characters (connected components, with splitting of touching pairs and
+   joining of dotted letters), size each to a fixed box, and classify it with a **small neural network in plain
+   TypeScript** (a few hundred KB of weights; inference is matrix arithmetic on `Float32Array`). Each character
+   keeps its confidence.
+6. **Read glyphs.** Locate the 12 glyph cells in the strip and compare each with the 16 glyph templates
+   (normalized cross-correlation). Each glyph keeps its score and the margin to the runner-up.
+7. **Parse and validate** each field (§6), then merge the readings into the current record (§7).
+
+**Why no WebAssembly.** The spec's CSP (SEC-1) has no `'wasm-unsafe-eval'`, and most AGT apps never need it.
+General OCR engines (Tesseract.js) need WebAssembly and download several MB. A recognizer trained for this game's
+UI font is smaller and faster, and on these screenshots should also be more accurate, so the app needs no spec
+change and no deviation. If one field type turns out too hard for it, the fallback is an app-level deviation row
+for `'wasm-unsafe-eval'` (like the other apps' rows), still without a spec change. SQLite export through sql.js is
+left out for the same reason (§8).
+
+**Training** (dev only, in `tools/`, never shipped):
+
+- `tools/label/` bootstraps the expected values of every corpus screenshot. Tesseract.js runs here in Node as a
+  dev dependency to propose text; the multi-screen consensus and the closed lists catch its mistakes; the
+  maintainer reviews the rest. The result is the corpus's `expected.json` files (§10).
+- `tools/train/` cuts the characters out of the corpus's field crops, labels them from the expected text, adds
+  variations (scale, blur, JPEG quality, contrast), trains the network and writes its weights to
+  `src/lib/recognizer/model.bin` with a manifest (input size, character set, SHA-256).
+- The glyph templates are cut from corpus screenshots once and committed.
+
+The weights, the training code, the data format and the public fixtures are all in the repository, so anyone can
+retrain or fine-tune the model on their own screenshots. The corpus itself stays private (§10): it holds members'
+screenshots that they agreed to let the app use, not to publish.
+
+**Risk.** If splitting into characters fails too often on a field (touching letters in small text), that field
+moves to a small sequence model (CTC) in the same plain-TypeScript style. The corpus harness (§10) shows which
+fields need it.
+
+## 6. Reliability
+
+Each field has a **status**, shown in the review form and kept in the record:
+
+| Status | Meaning |
+| --- | --- |
+| `confirmed` | Read and valid, and either from a closed list with high confidence or read the same on two screens |
+| `read` | Read and valid, but only once, and free text (names) or not high confidence |
+| `conflict` | Two screens disagree. Both readings are shown and the player picks |
+| `missing` | Not read yet, or read but rejected |
+| `edited` | Typed or corrected by the player |
+
+Rules:
+
+- **Closed lists:** dominant lifeform, economy type, wealth, conflict, water and galaxy must match a known value;
+  the stellar class must parse as a valid class (`G5p`: spectral class, number, optional peculiarity letters). The
+  match is a constrained decode: the recognizer's character probabilities are scored against each allowed value,
+  so a reading is either one of them with a margin or nothing.
+- **Formats:** the signal booster shows a letter prefix and four hex groups (`LAGU:043D:0072:0D44:00A1`). The
+  prefix is a label the game generates; the app stores it as read (`boosterPrefix`) and never uses it in the
+  conversion. The coordinates are the four groups `XXXX:YYYY:ZZZZ:SSSS`; SSSS must start with `0`, since the
+  portal address holds the system index in three digits (SSS), or the reading is rejected. A portal address is
+  exactly 12 glyphs; coordinates and address must agree when both exist. Age is a number with "million" or "billion years"; percentages are signed
+  numbers; dates are parsed in both orders and an ambiguous one (both parts ≤ 12 and different) asks the player, who can set
+  their date order once in Settings.
+- **Free text** (system, planet and discoverer names) is never confirmed by one reading: two screens showing the
+  same name confirm it.
+- **Never guess:** a character or glyph below its threshold leaves the field `missing` with the crop shown,
+  rather than a plausible wrong value. Thresholds are tuned on the corpus so that wrong values stay below the
+  target in §10.
+- **The crop beside every field.** The review form shows each value next to the part of the screenshot it came
+  from, with weak characters highlighted, so checking takes a glance.
+
+The closed lists (lifeforms, economies, wealth levels, conflict levels, galaxies, …) live in
+`src/lib/vocabulary.ts`. They are compiled from the corpus and from what members confirm, not copied from a wiki,
+so they carry no other licence.
+
+## 7. Records and the local database
+
+A **record** is a system (later a planet) with its fields, each field holding its value, status and **readings**:
+the screen type, the raw text, the confidence and when it was read. The screenshot is dropped as soon as the
+player moves to the next one; only these readings remain.
+
+- **Current record.** Scans go into the current record. A screenshot whose name or address differs from it asks:
+  add to this record, or start a new one.
+- **Saving is optional.** The player can work without saving (copy or export, then leave) or save records to the
+  browser database.
+- **The browser database** is IndexedDB (`agt_screenshot_scanner`), with one store per record type. It holds only
+  what the player created, never server data, so it meets FE-3 (which forbids caching *API* data on the client and
+  service workers; the app has neither). `AGENTS.md` will say so, so no one later mistakes it for a cache.
+- **Browser storage is not a backup.** The app asks for `navigator.storage.persist()`, shows whether the browser
+  granted it, and reminds the player to save a database file after changes.
+- **Database file.** *Save database* downloads one JSON file (§8) with every record; *Open database* reads one
+  back, either replacing the browser database or merging into it (same address or same name and galaxy → one
+  record, with conflicts shown).
+- **Records list.** Search by name, filter by galaxy and region, sort, open a record to review or delete it.
+
+## 8. Copy and export
+
+| Format | What | Notes |
+| --- | --- | --- |
+| Copy | One field, or a whole record as labelled text | Clipboard API, with a confirmation in a live region |
+| JSON | The database file, and any selection of records | Versioned (`format: "agt-screenshot-scanner"`, `version`), published as a JSON Schema in `docs/` and checked in the tests. Imports read every older version |
+| CSV | `systems.csv` (planets later), one row per record, RFC 4180, UTF-8 with BOM for Excel | Numeric fields are written as plain numbers (`-12.5`), never neutralized. Any other value starting with `=`, `+`, `-`, `@`, tab or CR is neutralized as LOG-22 does, so a name can't run as a formula; an option turns it off for tools other than spreadsheets |
+| TSV | The same rows, for pasting into a sheet | Also on the clipboard; the same neutralization rule as CSV, since it is pasted straight into sheets |
+| Markdown | A table of the selected records | For Discord and GitHub |
+
+Exports carry values only, not statuses or readings, except the JSON database file, which keeps everything. Later
+formats (a wiki infobox, SQLite) are possible; SQLite would need sql.js and WebAssembly (§5), so it waits for a
+reason.
+
+## 9. Architecture
+
+**Client** (React 19 + Vite, `index.html` → `src/`): the scan page (drop zone or file picker, screen type
+dropdown, the screenshot with its detected regions, the review form with statuses and crops, the checklist), the
+records list, a record's page, export, and the settings dialog (language, time zone, text size, date order,
+layout profiles). No router (`?page=records`, `?record=<id>`, FE-4). The recognizer's worker and model files load
+only on the scan page and are cached as hashed `/assets/` files (SRV-9).
+
+**Server** (Fastify 5, `server/`): the spec's skeleton and nothing more:
+
+- static files, `GET /api/health`, `GET /api/settings/public`;
+- the Admin: first-run setup, sign-in, password change, the dashboard (`admin.html` → `src/admin/`) with the
+  Settings, Server log, Audit log, Backup & restore and Account tabs;
+- SQLite with the Admin, its sessions and the settings; the log store; backups of that data (§12 of the spec).
+
+The server has no member accounts, no AGT sign-in, no uploads, no anonymous writes (so no ALTCHA, §11), no
+Discord and no outbound requests.
+
+**Licence and source (AGPL §13).** The footer has a **Source code** link to the exact code the server runs. The
+build writes it into the bundle: the repository URL from `package.json` (`repository.url`) and the commit it
+was built from, giving `<repository>/tree/<commit>`, so builds between releases and modified forks link to their own
+code. The build takes the commit from the `SOURCE_COMMIT` environment variable when it is set and not empty (Compose
+passes an empty string when it is unset), otherwise from `git rev-parse HEAD`.
+The Docker build has no `.git` (DEP-1's `.dockerignore`), so the Dockerfile declares `ARG SOURCE_COMMIT`,
+`docker-compose.yml` passes `build.args: SOURCE_COMMIT: ${SOURCE_COMMIT:-}`, and the README's install steps run
+`SOURCE_COMMIT=$(git rev-parse HEAD) docker compose build`. With no commit known, the link points at the version's
+tag when the version is released (no `-` suffix and no unreleased CHANGELOG heading), and at the repository's
+default branch otherwise, never at a tag that doesn't exist. `README.md` tells forks
+to set `repository.url` to their own repository, since AGPL §13 makes the person running a modified version offer
+its source. `LICENSE` holds the AGPL text; `README.md` explains the licence and lists the fonts and the public
+fixtures under their own licences (UI-15: the fonts are bundled unmodified and keep their licences, NMS Glyphs
+Mono's CC BY-NC-SA 4.0 included, which is not a free licence and allows non-commercial use only).
+
+`scripts/check-licenses.mjs` runs in CI over every package in `package-lock.json` and fails on any licence outside
+its allowlist of SPDX IDs:
+
+- **Every package:** `MIT`, `ISC`, `0BSD`, `BSD-2-Clause`, `BSD-3-Clause`, `Apache-2.0`, `MPL-2.0`, `CC0-1.0`,
+  `Unlicense`, `BlueOak-1.0.0`, `Zlib`, and the `-only` and `-or-later` forms of `LGPL-2.1`, `LGPL-3.0`,
+  `GPL-3.0` and `AGPL-3.0`, plus `GPL-2.0-or-later` (all compatible with AGPL-3.0-or-later; `axe-core`, used by
+  the TEST-6 checks, is MPL-2.0).
+- **Dev-only packages** (`"dev": true` in the lockfile, never bundled or served) may also be `CC-BY-4.0`, the
+  licence of `caniuse-lite`'s browser data, which Vite's toolchain reads at build time.
+
+An SPDX expression with `OR` passes when one choice is allowed; `AND` needs every part. A licence joins the list
+only with a reason in the PR.
+
+## 10. Test corpus
+
+- **Full corpus: private.** A private repository, `agtdarkshadow04/agt_screenshot_scanner_corpus`, created in
+  step 3 of the delivery plan (§12) with the maintainer's survey. Every screenshot is renamed
+  `<galaxy>/<system-id>/<screen-type>-<n>.<ext>`, with each system's `expected.json` (the values the app must read, per screen) and a `corpus.json` index (platform,
+  resolution, HUD scale, game version, contributor, the date and issue number of their permission). CI checks it out
+  with a read-only token (a repository secret), at the commit named in `tests/corpus/corpus.lock`. The corpus is
+  never published, never attached to issues or releases, and never committed to this repository.
+- **Public fixtures.** A few of the maintainer's own screenshots per screen type in `tests/fixtures/screens/`,
+  dedicated to the public domain (CC0 1.0), gamertag included, with their expected values. `npm test` runs the
+  whole reading pipeline on them, so every PR, including a PR from a fork, tests it.
+- **`npm run test:corpus`** runs the whole pipeline over the corpus and reports, per screen type, field and
+  setup: correct, wrong, missing, and the detection accuracy. CI runs it on every PR from a branch of
+  this repository (GitHub gives no secrets to PRs from forks, which run the fixtures only) and fails when:
+  - a screenshot that was read correctly is now wrong, or
+  - a rate falls below its target.
+- **Targets** (for the corpus's setups):
+  - Screen type detection: 100% correct or asked; never a wrong type.
+  - Wrong values (confirmed or read, but not what the screen shows): **0** for confirmed fields, and at most
+    **0.5%** of read fields.
+  - Required fields filled: at least **98%** of required-screen scans.
+- **Contributions.** `CONTRIBUTING.md` holds the collection guide and the permission members give: their
+  screenshots are used to test and train AGT Screenshot Scanner and never published. A member files the
+  **Screenshot contribution** issue form (setup details and the permission checkboxes; no screenshots and no links
+  in the public issue) and sends the files to the maintainer privately. Each contribution adds its setup to the
+  corpus and to the targets. A member can ask for their screenshots to be removed at any time. Removal
+  means: dropped from the current corpus and from every model trained afterwards. It does not reach the private
+  corpus's past commits, which still hold the screenshots, or models already published, which still contain what
+  was learned from them.
+
+## 11. Deviations to record in `AGENTS.md`
+
+None expected. The local database is in line with FE-3 (§7), and the recognizer needs no WebAssembly (§5). If a
+fallback to WebAssembly is ever needed, it is an app-level SEC-1 row, agreed with the maintainer first.
+
+## 12. Delivery plan
+
+One issue per step, each one or more PRs (WF-3). Versions are pre-1.0 (VER-7).
+
+1. **Registry.** agtdarkshadow04/agt_webapp_specification#99 (`screenshot-scanner`, port 8085). Merged before
+   code (NAME-1).
+2. **Skeleton.** Built from the reference implementation at the spec's Reference version, without members,
+   uploads or anonymous writes: server, Admin dashboard, settings, log store, backups, the UI-7 chrome with the
+   Source code link, translations, Docker and systemd installs, CI with the licence check, `AGENTS.md`,
+   `README.md`, `CHANGELOG.md`.
+3. **Corpus.** Create the private corpus repository, repackage the Bevais survey into it, classify the screen
+   types, bootstrap and review `expected.json`; commit the public fixtures and the corpus harness (recording the
+   baseline).
+4. **Image core.** RGBA helpers, thresholding, connected components, landmarks, panel location, screen type
+   detection with its thumbnail classifier.
+5. **Location.** Glyph reader, coordinates reader, the address conversion, the `photo-mode` and `signal-booster`
+   screens.
+6. **Text recognizer.** The training tools, the model, the closed lists and the constrained decode, the
+   `exploration-guide` screen.
+7. **Optional screens.** `discoveries`, `analysis-visor`, `galaxy-map`.
+8. **Scan page.** Upload, Auto and the dropdown, the review form with statuses and crops, the checklist, merging,
+   layout profiles.
+9. **Local database and export.** IndexedDB, persistence, the database file, merge on import, the records list,
+   copy, JSON, CSV, TSV, Markdown.
+10. **More setups.** Each set of member captures: add to the corpus, fix what it breaks, raise the targets.
+11. **1.0.0.** Systems complete, the TEST-6..TEST-9 release checks.
+12. **After 1.0:** planets (needs planet screenshots), then creatures, flora and the other survey types, then
+    other game languages.
+
+## 13. Open questions
+
+1. **CSV neutralization default:** on (the plan above: safe in spreadsheets, numbers left as numbers) or off
+   (every value exactly as read)?
+2. **Planet screens:** which ones to capture for planets (discoveries page entry, analysis visor on the planet,
+   the planet's exploration page), when planets come up.
+3. **Game updates:** Hello Games changes the UI now and then. The plan is to detect a screen that matches no
+   known layout and ask for the type and crops, and to add the new layout to the corpus. Is a version note per
+   contribution enough to track that?
