@@ -67,7 +67,7 @@ names the commit (TEST-8), on pull requests and pushes to `main`.
 | `docs/agt-webapp-spec.md` | Pinned copy of the AGT Web Application Specification v8.1.0. Never edit; `.gitattributes` keeps it byte-identical |
 | `docs/PLAN.md` | The development plan: decisions, screens and fields, the scanner's design, licensing, the test corpus, the steps |
 | `CHANGELOG.md` | Release notes (Keep a Changelog 1.1.0), newest first; `server/test/version.test.ts` checks it against `package.json` |
-| `CONTRIBUTING.md` | How members send screenshots for the private test corpus (directly to the maintainer, never through GitHub) |
+| `CONTRIBUTING.md` | How members send screenshots for the public CC0 test corpus (directly to the maintainer, who strips their metadata) |
 | `LICENSE` | The AGPL-3.0 text |
 | `config.example.yaml` | Every `config.yaml` key, commented out, with its default (CFG-4; `server/test/config.test.ts` checks it) |
 | `server/index.ts` | Entry point and the only file that reads `process.env`: `AGT_SCREENSHOT_SCANNER_CONFIG_FILE`, `_SETUP_PASSWORD`, `_SERVER_HOST` (passed to `loadConfig()`), `_STATIC_DIR`; opens the log store and the database, refuses to start with one line and exit 1 on a bad config, a failed restore, a database or log store it cannot open, or a failed `listen()` (SRV-8), listens, shuts down on SIGTERM/SIGINT |
@@ -107,8 +107,9 @@ names the commit (TEST-8), on pull requests and pushes to `main`.
 - **Licensing:** the app is AGPL-3.0-or-later. A new dependency must pass `npm run check:licenses`; a licence joins its
   allowlist only with a reason in the PR. Never remove or hide the footer's **Source code** link, and keep it built
   from `repository.url` and the commit. Bundled fonts stay unmodified under their own licences (UI-15).
-- **Test corpus:** members' screenshots are private (`docs/PLAN.md` §10). Never commit, attach or publish a
-  screenshot from the corpus; public test fixtures must be the maintainer's own or CC0.
+- **Test corpus:** the corpus is its own public repository under CC0 1.0 (`docs/PLAN.md` §10), read by CI with no
+  credentials. Fixtures in this repository come from it, metadata stripped; never commit a screenshot that is not
+  in the corpus.
 - **Versioning (§21):** the app is pre-1.0 (VER-7): a change that VER-3 calls major bumps the minor version, everything
   else the patch version. Each PR sets `package.json` with `npm version X.Y.Z --no-git-tag-version` relative to the
   last released tag and adds its entries under `## [X.Y.Z] - Unreleased` in `CHANGELOG.md`; if `main` already

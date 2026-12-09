@@ -36,7 +36,7 @@ Decisions already taken with the maintainer:
 | Scanning | **One screenshot at a time.** Screen type **Auto** by default, or chosen in a dropdown. Only as many screenshots as the important data needs (§4) |
 | Priority | **Reliability over completeness.** An empty, flagged field is better than a wrong value (§6) |
 | Recognizer | **Plain TypeScript compiled to JavaScript, no WebAssembly**, trained on real screenshots. No spec change and no CSP deviation (§5) |
-| Test data | A **private corpus**: the maintainer's 875 Hyades screenshots and members' contributions (1,180 in all, §3), used only to test and train the app and never published. A **small public fixture set** from the maintainer's own screenshots (the maintainer's rights dedicated CC0, gamertag included) is committed for `npm test` (§10) |
+| Test data | A **public corpus** under CC0 1.0: the maintainer's 875 Hyades screenshots and members' contributions (1,180 in all, §3), in its own repository. A **small fixture set** cut from it is committed for `npm test` (§10) |
 | Name | **AGT Screenshot Scanner** |
 
 ## 2. Identity (NAME-1, NAME-2, §2.1)
@@ -58,7 +58,7 @@ Decisions already taken with the maintainer:
 
 ## 3. What the corpus shows
 
-The private corpus (§10) holds **1,180 screenshots of 123 systems** in three galaxies, in four setups (all at the
+The corpus (§10) holds **1,180 screenshots of 123 systems** in three galaxies, in four setups (all at the
 default HUD scale). Each system is in one setup only: the Eissentam member's PC and Xbox systems are different
 systems.
 
@@ -211,12 +211,11 @@ left out for the same reason (§8).
   covers the font and the templates only; the app's code stays AGPL-3.0-or-later (§1, §9).
 - **Fallback:** if the corpus shows a glyph the font can't separate from another, templates are cut from the
   maintainer's own screenshots instead. The portal glyph designs are Hello Games' (No Man's Sky): the
-  maintainer's CC0 1.0 dedication then covers only the maintainer's own rights in the crops, as for the fixtures
+  maintainer's CC0 1.0 dedication then covers only the maintainer's own rights in the crops, as for the corpus
   (§10), and `README.md` credits the designs to Hello Games.
 
-The weights, the training code, the data format and the public fixtures are all in the repository, so anyone can
-retrain or fine-tune the model on their own screenshots. The corpus itself stays private (§10): it holds members'
-screenshots that they agreed to let the app use, not to publish.
+The weights, the training code, the data format and the fixtures are all in the repository, and the corpus is public
+(§10), so anyone can reproduce the model or retrain and fine-tune it on their own screenshots.
 
 **Risk.** If splitting into characters fails too often on a field (touching letters in small text), that field
 moves to a small sequence model (CTC) in the same plain-TypeScript style. The corpus harness (§10) shows which
@@ -332,7 +331,7 @@ The Docker build has no `.git` (DEP-1's `.dockerignore`), so the Dockerfile decl
 tag when the version is released (no `-` suffix and no unreleased CHANGELOG heading), and at the repository's
 default branch otherwise, never at a tag that doesn't exist. `README.md` tells forks
 to set `repository.url` to their own repository, since AGPL §13 makes the person running a modified version offer
-its source. `LICENSE` holds the AGPL text; `README.md` explains the licence and lists the fonts and the public
+its source. `LICENSE` holds the AGPL text; `README.md` explains the licence and lists the fonts and the
 fixtures under their own licences, and credits the game's content in them to Hello Games; the glyph templates
 come from NMS Glyphs Mono and keep its licence (UI-15: the fonts are bundled unmodified and keep their
 licences, NMS Glyphs Mono's CC BY-NC-SA 4.0 included, which is not a free licence and allows non-commercial use
@@ -353,23 +352,22 @@ only with a reason in the PR.
 
 ## 10. Test corpus
 
-- **Full corpus: private.** A private repository, `agtdarkshadow04/agt_screenshot_scanner_corpus`, created in
+- **Corpus: public, CC0 1.0.** The repository `agtdarkshadow04/agt_screenshot_scanner_corpus`, created in
   step 3 of the delivery plan (§12) with the maintainer's survey. Every screenshot is renamed
-  `<galaxy>/<system-id>/<screen-type>-<n>.<ext>`, with each system's `expected.json` (the values the app must read, per screen) and a `corpus.json` index (platform,
-  resolution, HUD scale, game version, contributor, the date their permission was given). CI checks it out
-  with a read-only **deploy key** of the corpus repository (its private key in this repository's secret
-  `CORPUS_DEPLOY_KEY`), at the commit named in `tests/corpus/corpus.lock`. The corpus is
-  never published, never attached to issues or releases, and never committed to this repository. A deploy key
-  belongs to the corpus repository rather than to a person and never expires; the maintainer replaces it only if
-  it may have leaked (a new key pair, the old one deleted from the corpus repository's Deploy keys).
-- **Public fixtures.** A few of the maintainer's own screenshots per screen type in `tests/fixtures/screens/`,
-  gamertag included, with their expected values. The maintainer dedicates their own rights in them to the public
-  domain (CC0 1.0); the game's interface, artwork and text they show remain Hello Games' (No Man's Sky), and
-  `README.md` says so. `npm test` runs the
-  whole reading pipeline on them, so every PR, including a PR from a fork, tests it.
+  `<galaxy>/<system-id>/<screen-type>-<n>.<ext>`, with each system's `expected.json` (the values the app must read,
+  per screen) and a `corpus.json` index (platform, resolution, HUD scale, game version, contributor, the permission
+  and its date). Every contributor dedicates their own rights in their screenshots to the public domain (CC0 1.0);
+  the game's interface, artwork and text they show remain Hello Games' (No Man's Sky), and the corpus's `README.md`
+  and this repository's `README.md` say so. Screenshots are committed only after their metadata is stripped
+  (capture IDs, timestamps, comments, Exif, XMP; the corpus's `tools/strip_metadata.py`, which checks that the
+  pixels are unchanged). CI checks the corpus out with no credentials, at the commit named in
+  `tests/corpus/corpus.lock`; no key or secret is involved.
+- **Fixtures.** A few screenshots per screen type and setup, copied from the corpus into `tests/fixtures/screens/`
+  with their expected values, gamertags included. `npm test` runs the whole reading pipeline on them without
+  fetching anything.
 - **`npm run test:corpus`** runs the whole pipeline over the corpus and reports, per screen type, field and
-  setup: correct, wrong, missing, and the detection accuracy. CI runs it on every PR from a branch of
-  this repository (GitHub gives no secrets to PRs from forks, which run the fixtures only) and fails when:
+  setup: correct, wrong, missing, and the detection accuracy. CI runs it on every PR, forks included, and
+  fails when:
   - a screenshot that was read correctly is now wrong, or
   - a rate falls below its target.
 - **Targets** (for the corpus's setups):
@@ -378,13 +376,13 @@ only with a reason in the PR.
     **0.5%** of read fields.
   - Required fields filled: at least **98%** of required-screen scans.
 - **Contributions.** `CONTRIBUTING.md` holds the collection guide and the permission members give: their
-  screenshots are used to test and train AGT Screenshot Scanner and never published. Members send
-  their screenshots, setup details and permission directly to the maintainer, never through GitHub; the
-  maintainer keeps the messages that gave the permission. Each contribution adds its setup to the
-  corpus and to the targets. A member can ask for their screenshots to be removed at any time. Removal
-  means: dropped from the current corpus and from every model trained afterwards. It does not reach the private
-  corpus's past commits, which still hold the screenshots, or models already published, which still contain what
-  was learned from them.
+  screenshots are published in the corpus under CC0 1.0 and used to test and train AGT Screenshot Scanner. Members
+  send their screenshots, setup details and permission directly to the maintainer, not through GitHub, so nothing
+  is public before the metadata is stripped and the permission checked; the maintainer keeps the messages that gave
+  it. Each contribution adds its setup to the corpus and to the targets. A member can ask for their screenshots to
+  be removed at any time. Removal means: deleted from the current corpus and kept out of every model trained
+  afterwards. It does not reach the corpus's past commits, copies others made under CC0, or models already
+  published, which still contain what was learned from them.
 
 ## 11. Deviations to record in `AGENTS.md`
 
@@ -401,9 +399,9 @@ One issue per step, each one or more PRs (WF-3). Versions are pre-1.0 (VER-7).
    uploads or anonymous writes: server, Admin dashboard, settings, log store, backups, the UI-7 chrome with the
    Source code link, translations, Docker and systemd installs, CI with the licence check, `AGENTS.md`,
    `README.md`, `CHANGELOG.md`.
-3. **Corpus.** Create the private corpus repository, repackage the Bevais survey and the members' captures into
+3. **Corpus.** Create the corpus repository, repackage the Bevais survey and the members' captures into
    it, classify the screen types, bootstrap and review `expected.json` (only the fields each screen is a source
-   of, §4); commit the public fixtures and the corpus harness (recording the
+   of, §4); publish the corpus (CC0 1.0), commit the fixtures and the corpus harness (recording the
    baseline).
 4. **Image core.** RGBA helpers, thresholding, connected components, landmarks, panel location, screen type
    detection with its thumbnail classifier.
