@@ -237,12 +237,6 @@ interface Sample { system: string; label: number; features: Float32Array }
 const byCode = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0); // Code units: the same order in every locale.
 interface Example { system: string; path: string; entry: Entry; lines: Record<string, Line | null> }
 
-if (isMainThread) await main();
-else {
-  const { data, charset } = workerData as { data: Sample[]; charset: string };
-  parentPort!.postMessage(train(data, charset));
-}
-
 async function main(): Promise<void> {
   const { values } = parseArgs({ options: { corpus: { type: 'string', default: 'corpus' } } });
   const dir = values.corpus!;
@@ -583,4 +577,11 @@ function train(data: Sample[], classes: string): Recognizer {
     }
   }
   return { charset: classes, layers };
+}
+
+// Last, so that every constant above is set before the main thread or a worker uses it.
+if (isMainThread) await main();
+else {
+  const { data, charset } = workerData as { data: Sample[]; charset: string };
+  parentPort!.postMessage(train(data, charset));
 }
