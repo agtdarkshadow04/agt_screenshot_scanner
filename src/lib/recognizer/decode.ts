@@ -148,13 +148,19 @@ export function chooseText<T>(line: ClassifiedLine, entries: readonly (readonly 
  * allowed character or, when that scores better, as two, leaving out `skip` marks at the start and the end. The
  * text has no spaces.
  */
-export function readChars(line: ClassifiedLine, allowed: string, skip: [number, number] = [0, 0]): { text: string; weakest: number } | null {
+export interface CharsReading {
+  text: string;
+  /** Each character's probability, in the order of `text`. */
+  probabilities: number[];
+}
+
+export function readChars(line: ClassifiedLine, allowed: string, skip: [number, number] = [0, 0]): CharsReading | null {
   const ids = [...allowed].map((c) => line.index.get(c)).filter((i): i is number => i !== undefined);
   if (!ids.length || skip[0] + skip[1] >= line.units.length) return null;
   const charset = [...line.index.keys()];
   const top = (p: Float32Array) => ids.reduce((best, i) => (p[i] > p[best] ? i : best), ids[0]);
   let text = '';
-  let weakest = 1;
+  const probabilities: number[] = [];
   for (const unit of line.units.slice(skip[0], line.units.length - skip[1])) {
     const one = top(unit.whole);
     const whole = unit.whole[one];
@@ -165,21 +171,21 @@ export function readChars(line: ClassifiedLine, allowed: string, skip: [number, 
       const pb = unit.halves[1][b];
       if (SPLIT_COST + Math.log(Math.max(FLOOR, pa)) + Math.log(Math.max(FLOOR, pb)) > Math.log(Math.max(FLOOR, whole))) {
         text += charset[a] + charset[b];
-        weakest = Math.min(weakest, pa, pb);
+        probabilities.push(pa, pb);
         continue;
       }
     }
     text += charset[one];
-    weakest = Math.min(weakest, whole);
+    probabilities.push(whole);
   }
-  return { text, weakest };
+  return { text, probabilities };
 }
 
 /**
  * The line read with `readChars()` as text matching `format`, leaving out as few end marks as it takes
  * (`skippable()`), or null when no reading matches.
  */
-export function readFormat(line: ClassifiedLine, allowed: string, format: RegExp): { text: string; weakest: number } | null {
+export function readFormat(line: ClassifiedLine, allowed: string, format: RegExp): CharsReading | null {
   const [start, end] = skippable(line.glyphs);
   const tries: [number, number][] = [];
   for (let s = 0; s <= start; s += 1) for (let e = 0; e <= end; e += 1) tries.push([s, e]);

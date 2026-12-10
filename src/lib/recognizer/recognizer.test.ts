@@ -93,7 +93,7 @@ describe('text recognizer', () => {
     assert.deepEqual(readDistance(classifyLine(model, lineOf('662,723LY'))), { value: 662723, status: 'confirmed' });
     assert.equal(readDistance(classifyLine(model, lineOf('662723LY'))), null);
     // A character outside the allowed ones is read as the likeliest allowed one, with its own (low) probability.
-    assert.ok(readFormat(classifyLine(model, lineOf('12a')), '0123456789', /^\d+$/)!.weakest < 0.01);
+    assert.ok(readFormat(classifyLine(model, lineOf('12a')), '0123456789', /^\d+$/)!.probabilities[2] < 0.01);
     assert.equal(readFormat(classifyLine(model, lineOf('12')), '0123456789', /^\d{3}$/), null);
     assert.equal(distanceText(1662723), '1,662,723 LY');
     assert.equal(distanceText(723), '723 LY');

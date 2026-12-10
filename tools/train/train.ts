@@ -54,6 +54,8 @@ interface Field {
   texts: (value: unknown) => string[] | null;
   /** The reader on a classified line. */
   read: (line: ReturnType<typeof classifyLine>) => TextReading<unknown> | null;
+  /** For a closed list: the reader with the expected value left out of the list, which must read nothing. */
+  readUnknown?: (line: ReturnType<typeof classifyLine>, value: unknown) => TextReading<unknown> | null;
 }
 
 const galaxyOf = (v: unknown) => (typeof v === 'string' ? v : null);
@@ -68,6 +70,7 @@ const FIELDS: Field[] = [
     },
     texts: (v) => (galaxyOf(v) ? photoGalaxyTexts(v as string) : null),
     read: (line) => readGalaxy(line, photoGalaxyTexts),
+    readUnknown: (line, value) => readGalaxy(line, photoGalaxyTexts, GALAXIES.filter((g) => g !== value)),
   },
   {
     name: 'galaxy-map galaxy',
@@ -79,6 +82,7 @@ const FIELDS: Field[] = [
     },
     texts: (v) => (galaxyOf(v) ? coreGalaxyTexts(v as string) : null),
     read: (line) => readGalaxy(line, coreGalaxyTexts),
+    readUnknown: (line, value) => readGalaxy(line, coreGalaxyTexts, GALAXIES.filter((g) => g !== value)),
   },
   {
     name: 'galaxy-map coreDistanceLy',
@@ -157,6 +161,7 @@ async function main(): Promise<void> {
   );
   const counts = new Map<string, { confirmed: number; read: number; missing: number; wrong: number }>();
   const wrongs: string[] = [];
+  let unknowns = 0;
   for (let f = 0; f < FOLDS; f += 1) {
     const model = models[f];
     for (const e of examples.filter((x) => fold.get(x.system) === f)) {
@@ -164,6 +169,11 @@ async function main(): Promise<void> {
       counts.set(e.field.name, c);
       const classified = e.line && classifyLine(model, e.line);
       const reading = classified && e.field.read(classified);
+    const unknown = classified && e.field.readUnknown?.(classified, e.value);
+    if (unknown) {
+      unknowns += 1;
+      wrongs.push(`  read without its value in the list: ${e.path} ${e.field.field} ${String(e.value)} read ${String(unknown.value)} (${unknown.status})`);
+    }
       if (process.env.TRAIN_DEBUG && !reading) {
         const texts = e.field.texts(e.value) ?? [];
         const why = !e.line ? 'no line' : texts.map((t) => {
@@ -187,6 +197,7 @@ async function main(): Promise<void> {
   for (const [name, c] of counts) {
     process.stdout.write(`${name} held out: ${c.confirmed} confirmed, ${c.read} read, ${c.missing} missing, ${c.wrong} wrong\n`);
   }
+  process.stdout.write(`closed lists without the expected value: ${unknowns} read (must be 0)\n`);
   if (wrongs.length) process.stdout.write(`${wrongs.join('\n')}\n`);
 
   // The model on every system.

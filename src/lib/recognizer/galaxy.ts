@@ -30,7 +30,7 @@ export interface TextReading<T> {
  * `l`), with a floor for every character so a name the list lacks is not read as a close one.
  */
 export const GALAXY_THRESHOLDS: TextThresholds = {
-  read: { weakest: 0.01, mean: Math.log(0.5), margin: 4 },
+  read: { weakest: 0, mean: Math.log(0.5), margin: 4 },
   confirmed: { weakest: 0.02, mean: Math.log(0.8), margin: 8 },
 };
 /** Light-years to the core (a format: each digit must be strong on its own). */
@@ -73,18 +73,23 @@ export const GALAXY_TEXT = 'min';
 /** The characters of a line box. */
 export const lineIn = (image: RgbaImage, box: Box | null): Line | null => box && segmentLine(image, box, uiScale(image), GALAXY_TEXT);
 
-/** The galaxy a line names, from `GALAXIES`, given the texts the line shows for each. */
-export function readGalaxy(line: ClassifiedLine, texts: (galaxy: string) => string[]): TextReading<string> | null {
-  const choice = chooseText(line, GALAXIES.flatMap((g) => texts(g).map((t) => [t, g] as const)));
+/** The galaxy a line names, from `galaxies` (the known ones), given the texts the line shows for each. */
+export function readGalaxy(
+  line: ClassifiedLine, texts: (galaxy: string) => string[], galaxies: readonly string[] = GALAXIES,
+): TextReading<string> | null {
+  const choice = chooseText(line, galaxies.flatMap((g) => texts(g).map((t) => [t, g] as const)));
   if (!choice) return null;
   const status = textStatus({ ...choice.match, margin: choice.margin }, GALAXY_THRESHOLDS);
   return status && { value: choice.value, status };
 }
 
-/** The light-years to the core: digits in groups of three, then "LY". */
+/**
+ * The light-years to the core: digits in groups of three, then "LY". Only the number's characters must be strong:
+ * the unit is the same on every map.
+ */
 export function readDistance(line: ClassifiedLine): TextReading<number> | null {
   const read = readFormat(line, '0123456789,LY', /^\d{1,3}(,\d{3})*LY$/);
   if (!read) return null;
-  const status = textStatus({ weakest: read.weakest }, DISTANCE_THRESHOLDS);
+  const status = textStatus({ weakest: Math.min(...read.probabilities.slice(0, -2)) }, DISTANCE_THRESHOLDS);
   return status && { value: Number(read.text.replace(/[^0-9]/g, '')), status };
 }
