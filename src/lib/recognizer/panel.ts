@@ -189,7 +189,7 @@ export const STELLAR_PATTERNS: (readonly [PatternPart[], Stellar])[] = (() => {
 })();
 
 /** The least probability of each character of a stellar class. */
-const CLASS_FLOOR = 0.3;
+const CLASS_FLOOR = 0.5;
 
 /** The class line: the stellar class, and whether the system has water and is dissonant. */
 export function readStellar(line: ClassifiedLine, patterns: readonly (readonly [PatternPart[], Stellar])[] = STELLAR_PATTERNS): {
