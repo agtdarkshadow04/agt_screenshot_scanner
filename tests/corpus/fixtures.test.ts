@@ -5,8 +5,8 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, it } from 'node:test';
-import type { ScreenType } from '../../src/lib/scanner';
-import { BASELINE_FILE, lockedCommit } from './corpus';
+import { scanScreenshot, type ScreenType } from '../../src/lib/scanner';
+import { BASELINE_FILE, loadTemplates, lockedCommit } from './corpus';
 import { decodeScreenshot } from './decode';
 import { checkResults, runCase, type Baseline, type Case, type ExpectedEntry } from './harness';
 
@@ -37,9 +37,10 @@ describe('screenshot fixtures', () => {
   });
 
   it('read as the baseline records, with no wrong type and no wrong value', () => {
+    const templates = loadTemplates();
     const results = fixtures.screenshots.map((shot) => {
       const testCase: Case = { path: shot.path, setup: shot.setup, screenType: shot.screenType, expected: shot.expected };
-      return runCase(testCase, decodeScreenshot(join(DIR, shot.path)));
+      return runCase(testCase, decodeScreenshot(join(DIR, shot.path)), templates);
     });
     for (const result of results) {
       assert.notEqual(result.type, 'wrong', result.path);
@@ -49,6 +50,18 @@ describe('screenshot fixtures', () => {
     assert.deepEqual(failures, []);
     assert.deepEqual(regressions, []);
     assert.deepEqual(changes, []);
+  });
+
+  it('read the portal address and the coordinates, and leave them missing without the templates', () => {
+    const templates = loadTemplates();
+    const located = fixtures.screenshots.filter((s) => s.screenType === 'photo-mode' || s.screenType === 'signal-booster');
+    assert.ok(located.length >= 4);
+    for (const shot of located) {
+      const image = decodeScreenshot(join(DIR, shot.path));
+      const field = shot.screenType === 'photo-mode' ? 'portalAddress' : 'coordinates';
+      assert.equal(scanScreenshot(image, { templates }).fields[field]?.value, shot.expected[field], shot.path);
+      assert.deepEqual(scanScreenshot(image).fields, {}, shot.path);
+    }
   });
 
   it('are the corpus files as recorded, listed once each', () => {

@@ -28,6 +28,7 @@
     "test:e2e": "npm run build && playwright test",
     "test:corpus": "esbuild tests/corpus/run.ts --bundle --platform=node --target=node26 --format=esm --packages=external --outfile=.test-build/corpus/run.mjs && node .test-build/corpus/run.mjs",
     "train:classifier": "esbuild tools/detect/train.ts --bundle --platform=node --target=node26 --format=esm --packages=external --outfile=.test-build/tools/train.mjs && node .test-build/tools/train.mjs",
+    "cut:templates": "esbuild tools/templates/cut.ts --bundle --platform=node --target=node26 --format=esm --packages=external --outfile=.test-build/tools/cut.mjs && node .test-build/tools/cut.mjs",
     "check:licenses": "node scripts/check-licenses.mjs"
   },
   "dependencies": {

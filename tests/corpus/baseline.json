@@ -1,10 +1,10 @@
 {
   "corpusCommit": "cdf9780a462166fad477ede608d3d12ae56e6d4a",
   "fillRate": {
-    "pc-1920x1080": 0,
-    "pc-1920x1200": 0,
-    "pc-2560x1440": 0,
-    "xbox-1920x1080": 0
+    "pc-1920x1080": 0.069652,
+    "pc-1920x1200": 0.059072,
+    "pc-2560x1440": 0.077685,
+    "xbox-1920x1080": 0.085859
   },
   "screenshots": {
     "eissentam/agt-osukagoy-etf/analysis-visor-1.png": {
@@ -24,8 +24,12 @@
     },
     "eissentam/agt-osukagoy-etf/photo-mode-1.png": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "eissentam/anonom-ahik-xiv/analysis-visor-1.png": {
       "type": "correct",
@@ -44,8 +48,12 @@
     },
     "eissentam/anonom-ahik-xiv/photo-mode-1.png": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "eissentam/derbent-mon/analysis-visor-1.png": {
       "type": "correct",
@@ -64,13 +72,21 @@
     },
     "eissentam/derbent-mon/photo-mode-1.png": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "eissentam/derbent-mon/photo-mode-2.png": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "eissentam/kazumio-wuh/analysis-visor-1.png": {
       "type": "correct",
@@ -89,8 +105,12 @@
     },
     "eissentam/kazumio-wuh/photo-mode-1.png": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "eissentam/ledaniv/analysis-visor-1.png": {
       "type": "correct",
@@ -109,13 +129,21 @@
     },
     "eissentam/ledaniv/photo-mode-1.png": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "eissentam/ledaniv/photo-mode-2.png": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "eissentam/libiro/analysis-visor-1.png": {
       "type": "correct",
@@ -134,13 +162,21 @@
     },
     "eissentam/libiro/photo-mode-1.png": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "eissentam/libiro/photo-mode-2.png": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "eissentam/liniation/analysis-visor-1.png": {
       "type": "correct",
@@ -159,13 +195,21 @@
     },
     "eissentam/liniation/photo-mode-1.png": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "eissentam/liniation/photo-mode-2.png": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "eissentam/medneu/analysis-visor-1.png": {
       "type": "correct",
@@ -184,13 +228,21 @@
     },
     "eissentam/medneu/photo-mode-1.png": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "eissentam/medneu/photo-mode-2.png": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "eissentam/michiz/analysis-visor-1.png": {
       "type": "correct",
@@ -209,8 +261,12 @@
     },
     "eissentam/michiz/photo-mode-1.png": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "eissentam/oakehar-jer/analysis-visor-1.png": {
       "type": "correct",
@@ -229,8 +285,12 @@
     },
     "eissentam/oakehar-jer/photo-mode-1.png": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "eissentam/rogozh-oku/analysis-visor-1.png": {
       "type": "correct",
@@ -249,13 +309,21 @@
     },
     "eissentam/rogozh-oku/photo-mode-1.png": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "eissentam/rogozh-oku/photo-mode-2.png": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "eissentam/satsus-ix/analysis-visor-1.png": {
       "type": "correct",
@@ -269,8 +337,12 @@
     },
     "eissentam/satsus-ix/photo-mode-1.png": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "eissentam/sukihamur-ii/analysis-visor-1.png": {
       "type": "correct",
@@ -289,8 +361,12 @@
     },
     "eissentam/sukihamur-ii/photo-mode-1.png": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "eissentam/tiemengc/analysis-visor-1.png": {
       "type": "correct",
@@ -309,13 +385,21 @@
     },
     "eissentam/tiemengc/photo-mode-1.png": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "eissentam/tiemengc/photo-mode-2.png": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "eissentam/toyevsk-detas/analysis-visor-1.png": {
       "type": "correct",
@@ -334,13 +418,21 @@
     },
     "eissentam/toyevsk-detas/photo-mode-1.png": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "eissentam/toyevsk-detas/photo-mode-2.png": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "eissentam/uefuku/analysis-visor-1.png": {
       "type": "correct",
@@ -359,13 +451,21 @@
     },
     "eissentam/uefuku/photo-mode-1.png": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "eissentam/uefuku/photo-mode-2.png": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "eissentam/ushino-ebig-vi/analysis-visor-1.png": {
       "type": "correct",
@@ -384,8 +484,12 @@
     },
     "eissentam/ushino-ebig-vi/photo-mode-1.png": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "eissentam/usmotr/analysis-visor-1.png": {
       "type": "correct",
@@ -404,13 +508,21 @@
     },
     "eissentam/usmotr/photo-mode-1.png": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "eissentam/usmotr/photo-mode-2.png": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "eissentam/vinymitas/analysis-visor-1.png": {
       "type": "correct",
@@ -429,8 +541,12 @@
     },
     "eissentam/vinymitas/photo-mode-1.png": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "eissentam/zumishima/analysis-visor-1.png": {
       "type": "correct",
@@ -449,13 +565,21 @@
     },
     "eissentam/zumishima/photo-mode-1.png": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "eissentam/zumishima/photo-mode-2.png": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "hyades/agt-admini-ogdon-htf/analysis-visor-1.jpg": {
       "type": "correct",
@@ -484,13 +608,21 @@
     },
     "hyades/agt-admini-ogdon-htf/photo-mode-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "hyades/agt-admini-ogdon-htf/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "hyades/agt-ahtima-xviii-htf/analysis-visor-1.jpg": {
       "type": "correct",
@@ -519,13 +651,21 @@
     },
     "hyades/agt-ahtima-xviii-htf/photo-mode-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "hyades/agt-ahtima-xviii-htf/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "hyades/agt-almgaen-htf/analysis-visor-1.jpg": {
       "type": "correct",
@@ -554,13 +694,21 @@
     },
     "hyades/agt-almgaen-htf/photo-mode-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "hyades/agt-almgaen-htf/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "hyades/agt-amramf-htf/analysis-visor-1.jpg": {
       "type": "correct",
@@ -589,13 +737,21 @@
     },
     "hyades/agt-amramf-htf/photo-mode-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "hyades/agt-amramf-htf/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "hyades/agt-ankanes-htf/analysis-visor-1.jpg": {
       "type": "correct",
@@ -624,13 +780,21 @@
     },
     "hyades/agt-ankanes-htf/photo-mode-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "hyades/agt-ankanes-htf/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "hyades/agt-ardveist-htf/analysis-visor-1.jpg": {
       "type": "correct",
@@ -649,13 +813,21 @@
     },
     "hyades/agt-ardveist-htf/photo-mode-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "hyades/agt-ardveist-htf/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "hyades/agt-aruppl-htf/analysis-visor-1.jpg": {
       "type": "correct",
@@ -684,13 +856,21 @@
     },
     "hyades/agt-aruppl-htf/photo-mode-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "hyades/agt-aruppl-htf/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "hyades/agt-bevais-phantom-i-htf/analysis-visor-1.jpg": {
       "type": "correct",
@@ -714,13 +894,21 @@
     },
     "hyades/agt-bevais-phantom-i-htf/photo-mode-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "hyades/agt-bevais-phantom-i-htf/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "hyades/agt-bevais-phantom-ii-htf/analysis-visor-1.jpg": {
       "type": "correct",
@@ -744,13 +932,21 @@
     },
     "hyades/agt-bevais-phantom-ii-htf/photo-mode-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "hyades/agt-bevais-phantom-ii-htf/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "hyades/agt-bevais-phantom-iii-htf/analysis-visor-1.jpg": {
       "type": "correct",
@@ -774,13 +970,21 @@
     },
     "hyades/agt-bevais-phantom-iii-htf/photo-mode-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "hyades/agt-bevais-phantom-iii-htf/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "hyades/agt-bevais-phantom-iv-htf/analysis-visor-1.jpg": {
       "type": "correct",
@@ -804,13 +1008,21 @@
     },
     "hyades/agt-bevais-phantom-iv-htf/photo-mode-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "hyades/agt-bevais-phantom-iv-htf/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "hyades/agt-biogra-idutg-xiv-htf/analysis-visor-1.jpg": {
       "type": "correct",
@@ -839,13 +1051,21 @@
     },
     "hyades/agt-biogra-idutg-xiv-htf/photo-mode-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "hyades/agt-biogra-idutg-xiv-htf/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "hyades/agt-brordu-htf/analysis-visor-1.jpg": {
       "type": "correct",
@@ -874,13 +1094,21 @@
     },
     "hyades/agt-brordu-htf/photo-mode-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "hyades/agt-brordu-htf/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "hyades/agt-cherle-htf/analysis-visor-1.jpg": {
       "type": "correct",
@@ -909,13 +1137,21 @@
     },
     "hyades/agt-cherle-htf/photo-mode-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "hyades/agt-cherle-htf/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "hyades/agt-dadrafh-hexam-htf/analysis-visor-1.jpg": {
       "type": "correct",
@@ -944,13 +1180,21 @@
     },
     "hyades/agt-dadrafh-hexam-htf/photo-mode-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "hyades/agt-dadrafh-hexam-htf/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "hyades/agt-depotk-htf/analysis-visor-1.jpg": {
       "type": "correct",
@@ -979,13 +1223,21 @@
     },
     "hyades/agt-depotk-htf/photo-mode-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "hyades/agt-depotk-htf/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "hyades/agt-detagitt-htf/analysis-visor-1.jpg": {
       "type": "correct",
@@ -1014,13 +1266,21 @@
     },
     "hyades/agt-detagitt-htf/photo-mode-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "hyades/agt-detagitt-htf/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "hyades/agt-efordse-viii-htf/analysis-visor-1.jpg": {
       "type": "correct",
@@ -1049,13 +1309,21 @@
     },
     "hyades/agt-efordse-viii-htf/photo-mode-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "hyades/agt-efordse-viii-htf/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "hyades/agt-eltjars-htf/analysis-visor-1.jpg": {
       "type": "correct",
@@ -1084,13 +1352,21 @@
     },
     "hyades/agt-eltjars-htf/photo-mode-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "hyades/agt-eltjars-htf/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "hyades/agt-emneska-htf/analysis-visor-1.jpg": {
       "type": "correct",
@@ -1119,13 +1395,21 @@
     },
     "hyades/agt-emneska-htf/photo-mode-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "hyades/agt-emneska-htf/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "hyades/agt-eoalve-htf/analysis-visor-1.jpg": {
       "type": "correct",
@@ -1154,13 +1438,21 @@
     },
     "hyades/agt-eoalve-htf/photo-mode-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "hyades/agt-eoalve-htf/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "hyades/agt-erjoit-ii-htf/analysis-visor-1.jpg": {
       "type": "correct",
@@ -1189,13 +1481,21 @@
     },
     "hyades/agt-erjoit-ii-htf/photo-mode-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "hyades/agt-erjoit-ii-htf/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "hyades/agt-etsfilm-lali-htf/analysis-visor-1.jpg": {
       "type": "correct",
@@ -1224,13 +1524,21 @@
     },
     "hyades/agt-etsfilm-lali-htf/photo-mode-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "hyades/agt-etsfilm-lali-htf/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "hyades/agt-eyrinegsba-htf/analysis-visor-1.jpg": {
       "type": "correct",
@@ -1259,13 +1567,21 @@
     },
     "hyades/agt-eyrinegsba-htf/photo-mode-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "hyades/agt-eyrinegsba-htf/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "hyades/agt-fugtni-cuoma-htf/analysis-visor-1.jpg": {
       "type": "correct",
@@ -1294,13 +1610,21 @@
     },
     "hyades/agt-fugtni-cuoma-htf/photo-mode-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "hyades/agt-fugtni-cuoma-htf/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "hyades/agt-gafjarm-qita-xvi-htf/analysis-visor-1.jpg": {
       "type": "correct",
@@ -1329,13 +1653,21 @@
     },
     "hyades/agt-gafjarm-qita-xvi-htf/photo-mode-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "hyades/agt-gafjarm-qita-xvi-htf/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "hyades/agt-geyrafhe-vii-htf/analysis-visor-1.jpg": {
       "type": "correct",
@@ -1364,13 +1696,21 @@
     },
     "hyades/agt-geyrafhe-vii-htf/photo-mode-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "hyades/agt-geyrafhe-vii-htf/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "hyades/agt-griptu-ino-htf/analysis-visor-1.jpg": {
       "type": "correct",
@@ -1399,13 +1739,21 @@
     },
     "hyades/agt-griptu-ino-htf/photo-mode-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "hyades/agt-griptu-ino-htf/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "hyades/agt-ifiche-htf/analysis-visor-1.jpg": {
       "type": "correct",
@@ -1434,13 +1782,21 @@
     },
     "hyades/agt-ifiche-htf/photo-mode-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "hyades/agt-ifiche-htf/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "hyades/agt-invenina-htf/analysis-visor-1.jpg": {
       "type": "correct",
@@ -1469,13 +1825,21 @@
     },
     "hyades/agt-invenina-htf/photo-mode-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "hyades/agt-invenina-htf/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "hyades/agt-irbunike-htf/analysis-visor-1.jpg": {
       "type": "correct",
@@ -1504,13 +1868,21 @@
     },
     "hyades/agt-irbunike-htf/photo-mode-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "hyades/agt-irbunike-htf/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "hyades/agt-isuellion-htf/analysis-visor-1.jpg": {
       "type": "correct",
@@ -1539,13 +1911,21 @@
     },
     "hyades/agt-isuellion-htf/photo-mode-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "hyades/agt-isuellion-htf/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "hyades/agt-iuskopi-htf/analysis-visor-1.jpg": {
       "type": "correct",
@@ -1574,13 +1954,21 @@
     },
     "hyades/agt-iuskopi-htf/photo-mode-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "hyades/agt-iuskopi-htf/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "hyades/agt-ivelis-htf/analysis-visor-1.jpg": {
       "type": "correct",
@@ -1609,13 +1997,21 @@
     },
     "hyades/agt-ivelis-htf/photo-mode-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "hyades/agt-ivelis-htf/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "hyades/agt-ivredsfij-htf/analysis-visor-1.jpg": {
       "type": "correct",
@@ -1644,13 +2040,21 @@
     },
     "hyades/agt-ivredsfij-htf/photo-mode-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "hyades/agt-ivredsfij-htf/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "hyades/agt-kojumig-htf/analysis-visor-1.jpg": {
       "type": "correct",
@@ -1679,13 +2083,21 @@
     },
     "hyades/agt-kojumig-htf/photo-mode-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "hyades/agt-kojumig-htf/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "hyades/agt-kukopiol-htf/analysis-visor-1.jpg": {
       "type": "correct",
@@ -1714,13 +2126,21 @@
     },
     "hyades/agt-kukopiol-htf/photo-mode-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "hyades/agt-kukopiol-htf/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "hyades/agt-lelinnvo-v-htf/analysis-visor-1.jpg": {
       "type": "correct",
@@ -1749,13 +2169,21 @@
     },
     "hyades/agt-lelinnvo-v-htf/photo-mode-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "hyades/agt-lelinnvo-v-htf/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "hyades/agt-lofalds-anka-htf/analysis-visor-1.jpg": {
       "type": "correct",
@@ -1784,13 +2212,21 @@
     },
     "hyades/agt-lofalds-anka-htf/photo-mode-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "hyades/agt-lofalds-anka-htf/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "hyades/agt-lufossif-htf/analysis-visor-1.jpg": {
       "type": "correct",
@@ -1819,13 +2255,21 @@
     },
     "hyades/agt-lufossif-htf/photo-mode-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "hyades/agt-lufossif-htf/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "hyades/agt-lukert-uktya-htf/analysis-visor-1.jpg": {
       "type": "correct",
@@ -1854,13 +2298,21 @@
     },
     "hyades/agt-lukert-uktya-htf/photo-mode-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "hyades/agt-lukert-uktya-htf/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "hyades/agt-lurodod-vi-htf/analysis-visor-1.jpg": {
       "type": "correct",
@@ -1889,13 +2341,21 @@
     },
     "hyades/agt-lurodod-vi-htf/photo-mode-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "hyades/agt-lurodod-vi-htf/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "hyades/agt-marcus-htf/analysis-visor-1.jpg": {
       "type": "correct",
@@ -1924,13 +2384,21 @@
     },
     "hyades/agt-marcus-htf/photo-mode-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "hyades/agt-marcus-htf/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "hyades/agt-namoin-htf/analysis-visor-1.jpg": {
       "type": "correct",
@@ -1959,13 +2427,21 @@
     },
     "hyades/agt-namoin-htf/photo-mode-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "hyades/agt-namoin-htf/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "hyades/agt-nedbind-iii-htf/analysis-visor-1.jpg": {
       "type": "correct",
@@ -1994,13 +2470,21 @@
     },
     "hyades/agt-nedbind-iii-htf/photo-mode-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "hyades/agt-nedbind-iii-htf/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "hyades/agt-nensep-syott-htf/analysis-visor-1.jpg": {
       "type": "correct",
@@ -2029,13 +2513,21 @@
     },
     "hyades/agt-nensep-syott-htf/photo-mode-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "hyades/agt-nensep-syott-htf/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "hyades/agt-nivolsky-i-htf/analysis-visor-1.jpg": {
       "type": "correct",
@@ -2064,13 +2556,21 @@
     },
     "hyades/agt-nivolsky-i-htf/photo-mode-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "hyades/agt-nivolsky-i-htf/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "hyades/agt-oknuts-htf/analysis-visor-1.jpg": {
       "type": "correct",
@@ -2099,13 +2599,21 @@
     },
     "hyades/agt-oknuts-htf/photo-mode-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "hyades/agt-oknuts-htf/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "hyades/agt-olduda-mozh-htf/analysis-visor-1.jpg": {
       "type": "correct",
@@ -2134,13 +2642,21 @@
     },
     "hyades/agt-olduda-mozh-htf/photo-mode-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "hyades/agt-olduda-mozh-htf/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "hyades/agt-oncept-ikeu-xv-htf/analysis-visor-1.jpg": {
       "type": "correct",
@@ -2169,13 +2685,21 @@
     },
     "hyades/agt-oncept-ikeu-xv-htf/photo-mode-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "hyades/agt-oncept-ikeu-xv-htf/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "hyades/agt-onomgor-gahong-xv-htf/analysis-visor-1.jpg": {
       "type": "correct",
@@ -2204,13 +2728,21 @@
     },
     "hyades/agt-onomgor-gahong-xv-htf/photo-mode-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "hyades/agt-onomgor-gahong-xv-htf/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "hyades/agt-opstusk-ureyr-iii-htf/analysis-visor-1.jpg": {
       "type": "correct",
@@ -2239,13 +2771,21 @@
     },
     "hyades/agt-opstusk-ureyr-iii-htf/photo-mode-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "hyades/agt-opstusk-ureyr-iii-htf/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "hyades/agt-ordnetaar-htf/analysis-visor-1.jpg": {
       "type": "correct",
@@ -2274,13 +2814,21 @@
     },
     "hyades/agt-ordnetaar-htf/photo-mode-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "hyades/agt-ordnetaar-htf/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "hyades/agt-peltofn-xviii-htf/analysis-visor-1.jpg": {
       "type": "correct",
@@ -2309,13 +2857,21 @@
     },
     "hyades/agt-peltofn-xviii-htf/photo-mode-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "hyades/agt-peltofn-xviii-htf/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "hyades/agt-poppes-deyru-htf/analysis-visor-1.jpg": {
       "type": "correct",
@@ -2344,13 +2900,21 @@
     },
     "hyades/agt-poppes-deyru-htf/photo-mode-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "hyades/agt-poppes-deyru-htf/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "hyades/agt-prundu-res-htf/analysis-visor-1.jpg": {
       "type": "correct",
@@ -2379,13 +2943,21 @@
     },
     "hyades/agt-prundu-res-htf/photo-mode-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "hyades/agt-prundu-res-htf/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "hyades/agt-radlagfre-htf/analysis-visor-1.jpg": {
       "type": "correct",
@@ -2414,13 +2986,21 @@
     },
     "hyades/agt-radlagfre-htf/photo-mode-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "hyades/agt-radlagfre-htf/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "hyades/agt-ragkvisni-htf/analysis-visor-1.jpg": {
       "type": "correct",
@@ -2449,13 +3029,21 @@
     },
     "hyades/agt-ragkvisni-htf/photo-mode-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "hyades/agt-ragkvisni-htf/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "hyades/agt-raymmer-xii-htf/analysis-visor-1.jpg": {
       "type": "correct",
@@ -2484,13 +3072,21 @@
     },
     "hyades/agt-raymmer-xii-htf/photo-mode-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "hyades/agt-raymmer-xii-htf/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "hyades/agt-renumme-akk-htf/analysis-visor-1.jpg": {
       "type": "correct",
@@ -2519,13 +3115,21 @@
     },
     "hyades/agt-renumme-akk-htf/photo-mode-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "hyades/agt-renumme-akk-htf/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "hyades/agt-ridjac-htf/analysis-visor-1.jpg": {
       "type": "correct",
@@ -2554,13 +3158,21 @@
     },
     "hyades/agt-ridjac-htf/photo-mode-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "hyades/agt-ridjac-htf/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "hyades/agt-rucussion-htf/analysis-visor-1.jpg": {
       "type": "correct",
@@ -2589,13 +3201,21 @@
     },
     "hyades/agt-rucussion-htf/photo-mode-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "hyades/agt-rucussion-htf/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "hyades/agt-sasedde-htf/analysis-visor-1.jpg": {
       "type": "correct",
@@ -2624,13 +3244,21 @@
     },
     "hyades/agt-sasedde-htf/photo-mode-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "hyades/agt-sasedde-htf/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "hyades/agt-skranin-rosa-htf/analysis-visor-1.jpg": {
       "type": "correct",
@@ -2659,13 +3287,21 @@
     },
     "hyades/agt-skranin-rosa-htf/photo-mode-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "hyades/agt-skranin-rosa-htf/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "hyades/agt-soguma-tok-htf/analysis-visor-1.jpg": {
       "type": "correct",
@@ -2699,13 +3335,21 @@
     },
     "hyades/agt-soguma-tok-htf/photo-mode-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "hyades/agt-soguma-tok-htf/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "hyades/agt-sosuelt-htf/analysis-visor-1.jpg": {
       "type": "correct",
@@ -2734,13 +3378,21 @@
     },
     "hyades/agt-sosuelt-htf/photo-mode-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "hyades/agt-sosuelt-htf/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "hyades/agt-sugaare-helek-htf/analysis-visor-1.jpg": {
       "type": "correct",
@@ -2769,13 +3421,21 @@
     },
     "hyades/agt-sugaare-helek-htf/photo-mode-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "hyades/agt-sugaare-helek-htf/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "hyades/agt-supprun-htf/analysis-visor-1.jpg": {
       "type": "correct",
@@ -2804,13 +3464,21 @@
     },
     "hyades/agt-supprun-htf/photo-mode-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "hyades/agt-supprun-htf/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "hyades/agt-tamask-htf/analysis-visor-1.jpg": {
       "type": "correct",
@@ -2839,13 +3507,21 @@
     },
     "hyades/agt-tamask-htf/photo-mode-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "hyades/agt-tamask-htf/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "hyades/agt-uobraal-htf/analysis-visor-1.jpg": {
       "type": "correct",
@@ -2874,13 +3550,21 @@
     },
     "hyades/agt-uobraal-htf/photo-mode-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "hyades/agt-uobraal-htf/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "hyades/agt-vejeon-nako-ii-htf/analysis-visor-1.jpg": {
       "type": "correct",
@@ -2909,13 +3593,21 @@
     },
     "hyades/agt-vejeon-nako-ii-htf/photo-mode-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "hyades/agt-vejeon-nako-ii-htf/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "hyades/agt-vofaldu-dim-vi-htf/analysis-visor-1.jpg": {
       "type": "correct",
@@ -2944,13 +3636,21 @@
     },
     "hyades/agt-vofaldu-dim-vi-htf/photo-mode-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "hyades/agt-vofaldu-dim-vi-htf/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "hyades/agt-vudokum-ribh-htf/analysis-visor-1.jpg": {
       "type": "correct",
@@ -2979,8 +3679,12 @@
     },
     "hyades/agt-vudokum-ribh-htf/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "hyades/agt-yappipo-htf/analysis-visor-1.jpg": {
       "type": "correct",
@@ -3009,13 +3713,21 @@
     },
     "hyades/agt-yappipo-htf/photo-mode-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "hyades/agt-yappipo-htf/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "hyades/agt-yolkinn-eakso-htf/analysis-visor-1.jpg": {
       "type": "correct",
@@ -3044,13 +3756,21 @@
     },
     "hyades/agt-yolkinn-eakso-htf/photo-mode-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "portalAddress"
+      ],
+      "filled": [
+        "portalAddress"
+      ]
     },
     "hyades/agt-yolkinn-eakso-htf/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "isdoraijung/agelemat-x/analysis-visor-1.jpg": {
       "type": "correct",
@@ -3064,8 +3784,12 @@
     },
     "isdoraijung/agelemat-x/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "isdoraijung/artissaa/analysis-visor-1.jpg": {
       "type": "correct",
@@ -3079,8 +3803,12 @@
     },
     "isdoraijung/artissaa/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "isdoraijung/atverd-fush-x/analysis-visor-1.jpg": {
       "type": "correct",
@@ -3094,8 +3822,12 @@
     },
     "isdoraijung/atverd-fush-x/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "isdoraijung/ciktossi/analysis-visor-1.jpg": {
       "type": "correct",
@@ -3109,8 +3841,12 @@
     },
     "isdoraijung/ciktossi/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "isdoraijung/duplanesj/analysis-visor-1.jpg": {
       "type": "correct",
@@ -3124,8 +3860,12 @@
     },
     "isdoraijung/duplanesj/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "isdoraijung/gavelses/analysis-visor-1.jpg": {
       "type": "correct",
@@ -3139,8 +3879,12 @@
     },
     "isdoraijung/gavelses/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "isdoraijung/gissokjah/analysis-visor-1.jpg": {
       "type": "correct",
@@ -3154,8 +3898,12 @@
     },
     "isdoraijung/gissokjah/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "isdoraijung/iorerins/analysis-visor-1.jpg": {
       "type": "correct",
@@ -3169,8 +3917,12 @@
     },
     "isdoraijung/iorerins/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "isdoraijung/kabindbi/analysis-visor-1.jpg": {
       "type": "correct",
@@ -3184,8 +3936,12 @@
     },
     "isdoraijung/kabindbi/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "isdoraijung/krifik-viii/analysis-visor-1.jpg": {
       "type": "correct",
@@ -3199,8 +3955,12 @@
     },
     "isdoraijung/krifik-viii/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "isdoraijung/leysan-i/analysis-visor-1.jpg": {
       "type": "correct",
@@ -3214,8 +3974,12 @@
     },
     "isdoraijung/leysan-i/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "isdoraijung/liarver-uyi/analysis-visor-1.jpg": {
       "type": "correct",
@@ -3229,8 +3993,12 @@
     },
     "isdoraijung/liarver-uyi/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "isdoraijung/malaste-etsu-xviii/analysis-visor-1.jpg": {
       "type": "correct",
@@ -3244,8 +4012,12 @@
     },
     "isdoraijung/malaste-etsu-xviii/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "isdoraijung/miqviste/analysis-visor-1.jpg": {
       "type": "correct",
@@ -3259,8 +4031,12 @@
     },
     "isdoraijung/miqviste/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "isdoraijung/nalagdursk/analysis-visor-1.jpg": {
       "type": "correct",
@@ -3274,8 +4050,12 @@
     },
     "isdoraijung/nalagdursk/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "isdoraijung/niminna/analysis-visor-1.jpg": {
       "type": "correct",
@@ -3289,8 +4069,12 @@
     },
     "isdoraijung/niminna/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "isdoraijung/ofastr/analysis-visor-1.jpg": {
       "type": "correct",
@@ -3304,8 +4088,12 @@
     },
     "isdoraijung/ofastr/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "isdoraijung/puoleis-aiki-xvi/analysis-visor-1.jpg": {
       "type": "correct",
@@ -3319,8 +4107,12 @@
     },
     "isdoraijung/puoleis-aiki-xvi/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "isdoraijung/rosmhova/analysis-visor-1.jpg": {
       "type": "correct",
@@ -3334,8 +4126,12 @@
     },
     "isdoraijung/rosmhova/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "isdoraijung/rumerka-vi/analysis-visor-1.jpg": {
       "type": "correct",
@@ -3349,8 +4145,12 @@
     },
     "isdoraijung/rumerka-vi/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "isdoraijung/ruosfe-ussa-xiv/analysis-visor-1.jpg": {
       "type": "correct",
@@ -3364,8 +4164,12 @@
     },
     "isdoraijung/ruosfe-ussa-xiv/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "isdoraijung/tuyperg-ichiu/analysis-visor-1.jpg": {
       "type": "correct",
@@ -3379,8 +4183,12 @@
     },
     "isdoraijung/tuyperg-ichiu/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "isdoraijung/uellee-x/analysis-visor-1.jpg": {
       "type": "correct",
@@ -3394,8 +4202,12 @@
     },
     "isdoraijung/uellee-x/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "isdoraijung/veaush/analysis-visor-1.jpg": {
       "type": "correct",
@@ -3409,8 +4221,12 @@
     },
     "isdoraijung/veaush/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "isdoraijung/yebrinn-obos/analysis-visor-1.jpg": {
       "type": "correct",
@@ -3424,8 +4240,12 @@
     },
     "isdoraijung/yebrinn-obos/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "isdoraijung/yeklusa-gobor-xvi/analysis-visor-1.jpg": {
       "type": "correct",
@@ -3439,8 +4259,12 @@
     },
     "isdoraijung/yeklusa-gobor-xvi/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "isdoraijung/yosigognu/analysis-visor-1.jpg": {
       "type": "correct",
@@ -3454,8 +4278,12 @@
     },
     "isdoraijung/yosigognu/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     },
     "odyalutai/ohlsusk/analysis-visor-1.jpg": {
       "type": "correct",
@@ -3469,8 +4297,12 @@
     },
     "odyalutai/ohlsusk/signal-booster-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coordinates"
+      ],
+      "filled": [
+        "coordinates"
+      ]
     }
   }
 }
