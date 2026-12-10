@@ -188,16 +188,21 @@ export const STELLAR_PATTERNS: (readonly [PatternPart[], Stellar])[] = (() => {
   return out;
 })();
 
+/** The least probability of each character of a stellar class. */
+const CLASS_FLOOR = 0.3;
+
 /** The class line: the stellar class, and whether the system has water and is dissonant. */
 export function readStellar(line: ClassifiedLine, patterns: readonly (readonly [PatternPart[], Stellar])[] = STELLAR_PATTERNS): {
   stellarClass?: TextReading<string>; water?: TextReading<boolean>; dissonant?: TextReading<boolean>;
 } {
-  // No speck is left out: a minus sign is one.
-  const choice = choosePattern(line, patterns, { specks: false });
+  const choice = choosePattern(line, patterns);
   if (!choice) return {};
   const pattern = patterns.find(([, v]) => v === choice.value)![0];
   const out: ReturnType<typeof readStellar> = {};
+  // The class's own characters must each be likely: its margin can come from one character against many near ones.
+  const classCharacters = choice.match.parts[pattern.length - 1].probabilities.slice(0, choice.value.stellarClass.length);
   for (const key of ['stellarClass', 'water', 'dissonant'] as const) {
+    if (key === 'stellarClass' && Math.min(...classCharacters) < CLASS_FLOOR) continue;
     const reading = fieldOf(choice, pattern, key);
     if (reading) (out as Record<string, TextReading<unknown>>)[key] = reading;
   }

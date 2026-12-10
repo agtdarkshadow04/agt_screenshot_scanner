@@ -142,6 +142,13 @@ describe('text recognizer', () => {
     const noColon = readTrade(classifyLine(model, lineOf('Mercantile//Sell66.3%Buy:-29.7%//Comfortable')));
     assert.equal(noColon.sellPercent, undefined);
     assert.deepEqual(noColon.buyPercent, { value: -29.7, status: 'confirmed' });
+    // A class whose own character is unlikely, even with a wide margin over the others, is not read.
+    const weak = lineOf('G5//Water');
+    weak.glyphs[1].features[CHARSET.indexOf('5')] = 0.4;
+    weak.glyphs[1].features[CHARSET.indexOf('x')] = 0.6;
+    const weakRead = readStellar(classifyLine(model, weak));
+    assert.equal(weakRead.stellarClass, undefined);
+    assert.deepEqual(weakRead.water?.value, true);
     // A wealth level outside the list reads no wealth.
     const noComfort = tradePatterns(['Mercantile', null], ['Balanced', null]);
     assert.equal(readTrade(classifyLine(model, lineOf('Mercantile//Sell:53.9%Buy:-29.7%//Comfortable')), noComfort).wealth, undefined);
@@ -204,5 +211,15 @@ describe('text recognizer', () => {
     assert.deepEqual(line.glyphs[1].box, { x0: 12, y0: 10, x1: 15, y1: 20 });
     assert.equal(line.glyphs[0].gapBefore, Infinity);
     assert.equal(line.glyphs[1].gapBefore, 0.4);
+    // Touching characters are offered in halves; a bar wider than two characters is not.
+    const bars: RgbaImage = { width: 80, height: 30, data: new Uint8ClampedArray(80 * 30 * 4) };
+    for (let i = 3; i < bars.data.length; i += 4) bars.data[i] = 255;
+    const bar = (x0: number, x1: number) => {
+      for (let y = 10; y < 20; y += 1) for (let x = x0; x < x1; x += 1) bars.data.set([255, 255, 255, 255], (y * 80 + x) * 4);
+    };
+    bar(2, 18);
+    bar(25, 75);
+    const split = segmentLine(bars, { x0: 0, y0: 0, x1: 80, y1: 30 }, 1)!;
+    assert.deepEqual(split.glyphs.map((g) => !!g.halves), [true, false]);
   });
 });
