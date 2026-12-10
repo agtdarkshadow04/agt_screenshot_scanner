@@ -186,9 +186,12 @@ decoders (`jpeg-js`, `pngjs`), dev dependencies only.
    joining of dotted letters), size each to a fixed box, and classify it with a **small neural network in plain
    TypeScript** (a few hundred KB of weights; inference is matrix arithmetic on `Float32Array`). Each character
    keeps its confidence.
-6. **Read glyphs.** Locate the 12 glyph cells in the strip, scale each to the templates' size, and compare it
-   with the 16 glyph templates (normalized cross-correlation, after the thickening and blur below). Each glyph
-   keeps its score and the margin to the runner-up.
+6. **Read glyphs.** Fit the 12 glyph cells to the strip's ink (an even grid whose borders cross the least ink, on
+   the rows the glyphs fill), sample a fixed window around each cell's centre at one pixel per HUD unit, and
+   compare it with the 16 glyph templates (normalized cross-correlation, each template at its best offset within
+   3 units). Each glyph keeps its score and the margin to the runner-up. The booster's coordinates are read the
+   same way: the line splits into characters at its empty columns, the colons are found by their two dots, and the
+   16 characters after the prefix are matched against 16 hex character templates (`src/lib/location/`).
 7. **Parse and validate** each field (§6), then merge the readings into the current record (§7).
 
 **Why no WebAssembly.** The spec's CSP (SEC-1) has no `'wasm-unsafe-eval'`, and most AGT apps never need it.
@@ -206,25 +209,24 @@ left out for the same reason (§8).
 - `tools/train/` cuts the characters out of the corpus's field crops, labels them from the expected text, adds
   variations (scale, blur, JPEG quality, contrast), trains the network and writes its weights to
   `src/lib/recognizer/model.bin` with a manifest (input size, character set, SHA-256).
-- The glyph templates come from **NMS Glyphs Mono**, the font the app already bundles for UI-14. `tools/glyphs/`
-  renders the 16 characters `0`–`F` once, in the Playwright Chromium the browser tests already use, at a fixed
-  size (64×64, grayscale), and writes `public/glyphs/templates.json`, which is committed with the font's SHA-256.
-  It is never imported or bundled: the server serves it at `/glyphs/templates.json` like the font files, the
-  worker fetches it (`connect-src 'self'`), and the Node tests read it from disk. Browsers, workers and the Node
-  tests all use these same bitmaps, so no platform's font rendering changes the
-  scores, the worker never loads a font, and the tests can read glyphs. Rerun the tool only when the font
-  changes. The thickening and blur that match the game's bolder, glowing strokes are plain TypeScript applied
-  to the templates at load time, with amounts tuned on the corpus. The font's order is the game's: decoding
-  Almgaen's photo-mode strip with it gives `1 0A1 F3 545 C3E`, the address in §3.
-- The templates are an adaptation of the font, so they keep its licence (CC BY-NC-SA 4.0: non-commercial,
-  share-alike, crediting Hello Games and Stephan van der Feest) and are listed with it in `README.md`, with
-  `public/glyphs/LICENSE` beside them. Kept a separate file, they never share a file with AGPL code: that term
-  covers the font and the templates only, and the app's code and its JavaScript bundles stay
-  AGPL-3.0-or-later (§1, §9).
-- **Fallback:** if the corpus shows a glyph the font can't separate from another, templates are cut from the
-  maintainer's own screenshots instead. The portal glyph designs are Hello Games' (No Man's Sky): the
-  maintainer's CC0 1.0 dedication then covers only the maintainer's own rights in the crops, as for the corpus
-  (§10), and `README.md` credits the designs to Hello Games.
+- The glyph templates were planned from **NMS Glyphs Mono**, rendered once in Playwright Chromium. Measured on
+  the corpus in step 5, the font's glyphs are outlines where the game draws filled shapes: with its best scale,
+  thickening and blur it read 99.2% of the 1,260 corpus glyphs, but it barely told `C` from `F` (91 right `C`
+  readings with a margin under 0.05, which a threshold would leave missing). That is the fallback this plan
+  set, so the templates are **cut from the corpus's screenshots** instead (all from the maintainer's survey and
+  the members' captures, §10). `tools/templates/` (`npm run cut:templates`) cuts every photo mode glyph and every
+  booster coordinate character, labels them from `expected.json`, and averages each character's crops (each
+  aligned to the average of the round before) into `public/glyphs/templates.json`: 30 × 30 units for the glyphs
+  and 12 × 16 for the coordinate characters. It first reports the templates' accuracy with each system held out
+  (5 folds by system); at corpus commit `cdf9780`: every one of the 1,260 glyphs and 1,648 characters right, the
+  smallest margin of a right glyph 0.07 (99.5% above 0.12), of a right character 0.006 (99.5% above 0.07). Rerun
+  it when the corpus lock moves. Almgaen's strip reads `1 0A1 F3 545 C3E`, the address in §3.
+- The file is never imported or bundled: the server serves it at `/glyphs/templates.json` like the font files,
+  the worker fetches it (`connect-src 'self'`), and the Node tests read it from disk. The portal glyph designs
+  and the game's typeface are Hello Games' (No Man's Sky): the contributors' CC0 1.0 dedication covers only
+  their own rights in the crops, as for the corpus (§10); `public/glyphs/LICENSE` says so and `README.md`
+  credits the designs to Hello Games. Kept a separate file, the game's designs never share a file with AGPL
+  code (§1, §9).
 
 The weights, the training code, the data format and the fixtures are all in the repository, and the corpus is public
 (§10), so anyone can reproduce the model or retrain and fine-tune it on their own screenshots.
@@ -254,7 +256,8 @@ Rules:
 - **Formats:** the signal booster shows a letter prefix and four hex groups (`LAGU:043D:0072:0D44:00A1`). The
   prefix is a label the game generates; the app stores it as read (`boosterPrefix`) and never uses it in the
   conversion. The coordinates are the four groups `XXXX:YYYY:ZZZZ:SSSS`; SSSS must start with `0`, since the
-  portal address holds the system index in three digits (SSS), or the reading is rejected. A portal address is
+  portal address holds the system index in three digits (SSS), and X and Z with `0`, Y with `00`, since the
+  region is 12 bits by 8 by 12, or the reading is rejected. A portal address is
   exactly 12 glyphs; coordinates and address must agree when both exist. Percentages are signed
   numbers; dates are parsed in both orders and an ambiguous one (both parts ≤ 12 and different) asks the player, who can set
   their date order once in Settings.
@@ -344,10 +347,9 @@ tag when the version is released (no `-` suffix and no unreleased CHANGELOG head
 default branch otherwise, never at a tag that doesn't exist. `README.md` tells forks
 to set `repository.url` to their own repository, since AGPL §13 makes the person running a modified version offer
 its source. `LICENSE` holds the AGPL text; `README.md` explains the licence and lists the fonts and the
-fixtures under their own licences, and credits the game's content in them to Hello Games; the glyph templates
-come from NMS Glyphs Mono and keep its licence (UI-15: the fonts are bundled unmodified and keep their
-licences, NMS Glyphs Mono's CC BY-NC-SA 4.0 included, which is not a free licence and allows non-commercial use
-only).
+fixtures and the glyph templates under their own licences, and credits the game's content in them to Hello Games
+(§5). The fonts are bundled unmodified and keep their licences (UI-15), NMS Glyphs Mono's CC BY-NC-SA 4.0
+included, which is not a free licence and allows non-commercial use only.
 
 `scripts/check-licenses.mjs` runs in CI over every package in `package-lock.json` and fails on any licence outside
 its allowlist of SPDX IDs:

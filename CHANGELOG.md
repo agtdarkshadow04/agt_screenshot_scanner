@@ -25,3 +25,12 @@ minor version, and everything else the patch version (VER-7).
   screenshot is never given the wrong type: without a confirmation the player will be asked. A type the player
   chooses is kept, marked as unconfirmed when its landmarks are not found. On the test corpus it confirms 693 of 696
   screenshots and names no wrong type.
+- **Location** (not yet on the page): the portal address in photo mode and the coordinates on a signal booster.
+  Each glyph and character is matched against templates cut from the test corpus, and a field is read only when
+  every one of them clears its threshold, otherwise it stays missing rather than guessed; coordinates whose region or
+  system index cannot convert into a portal address are rejected. Portal addresses and coordinates convert into each
+  other. With each system's screenshots held out of the templates (5 folds), it reads 105 portal addresses of 105
+  located strips (104 confirmed) and 102 of 103 coordinates (97 confirmed), none wrong; the corpus run, whose
+  screenshots the templates are cut from, reads 105 of 107 and all 103. The templates
+  are a separate file (`public/glyphs/templates.json`, CC0 1.0 for the contributors' rights; the glyph designs are
+  Hello Games'), fetched at run time.

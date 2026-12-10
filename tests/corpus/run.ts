@@ -7,7 +7,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
-import { BASELINE_FILE, checkoutCommit, loadCases, lockedCommit } from './corpus';
+import { BASELINE_FILE, checkoutCommit, loadCases, loadTemplates, lockedCommit } from './corpus';
 import { decodeScreenshot } from './decode';
 import { checkResults, formatReport, makeBaseline, runCase, type Baseline, type CaseResult } from './harness';
 
@@ -29,7 +29,8 @@ if (at !== lock) {
 
 const cases = loadCases(dir);
 const started = Date.now();
-const results: CaseResult[] = cases.map((testCase) => runCase(testCase, decodeScreenshot(join(dir, testCase.path))));
+const templates = loadTemplates();
+const results: CaseResult[] = cases.map((testCase) => runCase(testCase, decodeScreenshot(join(dir, testCase.path)), templates));
 process.stdout.write(`${formatReport(results)}\n\n${results.length} screenshots in ${((Date.now() - started) / 1000).toFixed(0)} s\n`);
 
 const baseline = JSON.parse(readFileSync(BASELINE_FILE, 'utf8')) as Baseline;
