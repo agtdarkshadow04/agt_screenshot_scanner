@@ -14,3 +14,7 @@ config.yaml
 test-results
 playwright-report
 tests/e2e/.auth
+
+# The corpus checkout and the screenshot fixtures (tests only)
+corpus
+tests/fixtures
