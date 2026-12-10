@@ -78,20 +78,20 @@ export function findPanelRule(image: RgbaImage): PanelRule | null {
 
 /** The panel's lines: where each is, in HUD units from the rule's left end and its row, and its text's colour. */
 export const PANEL_LINES = {
-  /** "AGT Name HTF (Current Location)" or "(Visited)". */
-  title: { x0: 0, y0: -50, y1: -24, mode: 'max' },
+  /** "AGT Name HTF (Current Location)" or "(Visited)", after the system's icon. */
+  title: { x0: 22, y0: -50, y1: -24, mode: 'max' },
   /** "F3f // Water", "B9", "25 LY // E6p// Dissonant" (orange). */
-  stellar: { x0: 18, y0: 3, y1: 29, mode: 'max' },
-  /** The Race row's value: "Korvax", "Korvax (Abandoned)" (red). */
-  race: { x0: 66, y0: 49, y1: 77, mode: 'max' },
+  stellar: { x0: 4, y0: 3, y1: 29, mode: 'max' },
+  /** The Race row's value, after its icon: "Korvax", "Korvax (Abandoned)" (red). */
+  race: { x0: 44, y0: 49, y1: 77, mode: 'max' },
   /** The Economy row's value. */
-  economy: { x0: 66, y0: 93, y1: 118, mode: 'min' },
+  economy: { x0: 44, y0: 93, y1: 118, mode: 'min' },
   /** The trade line in its rounded box, under the Economy row. */
-  trade: { x0: 2, y0: 118, y1: 142, mode: 'min' },
+  trade: { x0: 44, y0: 118, y1: 142, mode: 'min' },
   /** The trade line of an uncharted system, right under the class line. */
-  tradeHigh: { x0: 2, y0: 35, y1: 59, mode: 'min' },
+  tradeHigh: { x0: 44, y0: 35, y1: 59, mode: 'min' },
   /** The Conflict row's value. */
-  conflict: { x0: 66, y0: 157, y1: 184, mode: 'min' },
+  conflict: { x0: 44, y0: 157, y1: 184, mode: 'min' },
 } as const satisfies Record<string, { x0: number; y0: number; y1: number; mode: GrayMode }>;
 
 export type PanelLine = keyof typeof PANEL_LINES;

@@ -154,21 +154,37 @@ export interface CharsReading {
   probabilities: number[];
 }
 
+/** Below this total probability, a mark is not one of a slot's characters at all, and keeps its own probability. */
+const SHARE_MASS = 0.2;
+
+/**
+ * A character's probability among the characters a format or slot allows: only they can be there, so a look-alike
+ * outside them (`l` for `1`, `O` for `0`) takes nothing from it. A mark that is none of them (a `-` where a digit
+ * should be) keeps its own, low probability.
+ */
+function shareOf(p: Float32Array, i: number, ids: readonly number[]): number {
+  if (ids.length === 1) return p[i];
+  let sum = 0;
+  for (const c of ids) sum += p[c];
+  return sum >= SHARE_MASS ? p[i] / sum : p[i];
+}
+
 export function readChars(line: ClassifiedLine, allowed: string, skip: [number, number] = [0, 0]): CharsReading | null {
   const ids = [...allowed].map((c) => line.index.get(c)).filter((i): i is number => i !== undefined);
   if (!ids.length || skip[0] + skip[1] >= line.units.length) return null;
   const charset = [...line.index.keys()];
   const top = (p: Float32Array) => ids.reduce((best, i) => (p[i] > p[best] ? i : best), ids[0]);
+  const share = (p: Float32Array, i: number) => shareOf(p, i, ids);
   let text = '';
   const probabilities: number[] = [];
   for (const unit of line.units.slice(skip[0], line.units.length - skip[1])) {
     const one = top(unit.whole);
-    const whole = unit.whole[one];
+    const whole = share(unit.whole, one);
     if (unit.halves) {
       const a = top(unit.halves[0]);
       const b = top(unit.halves[1]);
-      const pa = unit.halves[0][a];
-      const pb = unit.halves[1][b];
+      const pa = share(unit.halves[0], a);
+      const pb = share(unit.halves[1], b);
       if (SPLIT_COST + Math.log(Math.max(FLOOR, pa)) + Math.log(Math.max(FLOOR, pb)) > Math.log(Math.max(FLOOR, whole))) {
         text += charset[a] + charset[b];
         probabilities.push(pa, pb);
@@ -211,7 +227,8 @@ export interface PatternMatch extends Match {
 /**
  * How well the line fits a pattern: `matchText()` for a sequence of literal texts and character slots (a number
  * between fixed words), with the same splits, end skips and specks, and each slot's characters chosen on the best
- * alignment. Null when no alignment reads the whole pattern, or a literal has a character the model does not know.
+ * alignment, its probability taken among the slot's characters. Null when no alignment reads the whole pattern, or a
+ * literal has a character the model does not know.
  */
 export function matchPattern(line: ClassifiedLine, pattern: readonly PatternPart[]): PatternMatch | null {
   // The pattern as positions: each takes one character from its allowed ones, then moves to one of its successors.
@@ -274,14 +291,15 @@ export function matchPattern(line: ClassifiedLine, pattern: readonly PatternPart
       if (isSpeck && q > 0) offer(i + 1, q, q, s + SKIP_COST, []);
       if (q === end) continue;
       const c = best(unit.whole, allowed[q]);
-      for (const r of next[q]) offer(i + 1, r, q, s + log(unit.whole[c]), [[c, q, unit.whole[c]]]);
+      const pc = shareOf(unit.whole, c, allowed[q]);
+      for (const r of next[q]) offer(i + 1, r, q, s + log(pc), [[c, q, pc]]);
       if (!unit.halves) continue;
       const a = best(unit.halves[0], allowed[q]);
       for (const r of next[q]) {
         if (r === end) continue;
         const b = best(unit.halves[1], allowed[r]);
-        const pa = unit.halves[0][a];
-        const pb = unit.halves[1][b];
+        const pa = shareOf(unit.halves[0], a, allowed[q]);
+        const pb = shareOf(unit.halves[1], b, allowed[r]);
         for (const t of next[r]) offer(i + 1, t, q, s + SPLIT_COST + log(pa) + log(pb), [[a, q, pa], [b, r, pb]]);
       }
     }

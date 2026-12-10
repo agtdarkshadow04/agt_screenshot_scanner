@@ -51,7 +51,7 @@ import { decodeScreenshot } from '../../tests/corpus/decode';
 
 const OUT_DIR = 'public/recognizer';
 const FOLDS = 5;
-const HIDDEN = [96, 64];
+const HIDDEN = [128, 96];
 const EPOCHS = 30;
 const BATCH = 32;
 const RATE = 0.002;

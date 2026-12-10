@@ -143,6 +143,13 @@ describe('text recognizer', () => {
     assert.equal(readDistance(classifyLine(model, lineOf('662723LY'))), null);
     // A character outside the allowed ones is read as the likeliest allowed one, with its own (low) probability.
     assert.ok(readFormat(classifyLine(model, lineOf('12a')), '0123456789', /^\d+$/)!.probabilities[2] < 0.01);
+    // A look-alike outside the allowed ones takes nothing from a character's share.
+    const ell = classifyLine(model, lineOf('1'));
+    ell.units[0].whole.fill(0);
+    ell.units[0].whole[CHARSET.indexOf('l')] = 0.6;
+    ell.units[0].whole[CHARSET.indexOf('1')] = 0.38;
+    ell.units[0].whole[CHARSET.indexOf('7')] = 0.02;
+    assert.ok(Math.abs(readFormat(ell, '0123456789', /^\d$/)!.probabilities[0] - 0.95) < 1e-6);
     assert.equal(readFormat(classifyLine(model, lineOf('12')), '0123456789', /^\d{3}$/), null);
     assert.equal(distanceText(1662723), '1,662,723 LY');
     assert.equal(distanceText(723), '723 LY');
