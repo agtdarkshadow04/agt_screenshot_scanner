@@ -29,6 +29,8 @@ minor version, and everything else the patch version (VER-7).
   Each glyph and character is matched against templates cut from the test corpus, and a field is read only when
   every one of them clears its threshold, otherwise it stays missing rather than guessed; coordinates whose region or
   system index cannot convert into a portal address are rejected. Portal addresses and coordinates convert into each
-  other. On the test corpus it reads 105 of 107 portal addresses and all 103 coordinates, none wrong. The templates
+  other. With each system's screenshots held out of the templates (5 folds), it reads 105 portal addresses of 105
+  located strips (104 confirmed) and 102 of 103 coordinates (97 confirmed), none wrong; the corpus run, whose
+  screenshots the templates are cut from, reads 105 of 107 and all 103. The templates
   are a separate file (`public/glyphs/templates.json`, CC0 1.0 for the contributors' rights; the glyph designs are
   Hello Games'), fetched at run time.

@@ -4,10 +4,10 @@
 // compared whole and in place (the glyphs are drawn in a monospaced em box, not cropped to their ink).
 import { adaptiveThreshold, columnCounts, rowCounts } from '../image/mask';
 import { clampBox, toGray, uiScale, type Box, type RgbaImage } from '../image/rgba';
-import { fieldStatus, matchWindow, sampleWindow, type CharMatch, type LocationTemplates, type Thresholds } from './templates';
+import { fieldStatus, matchWindow, PORTAL_WINDOW, sampleWindow, type CharMatch, type LocationTemplates, type Thresholds } from './templates';
 
-/** The window each glyph is read in, in units (the portal templates plus their shift on each side). */
-export const PORTAL_WINDOW = { width: 30, height: 30, shift: 3 } as const;
+export { PORTAL_WINDOW };
+
 
 /**
  * Tuned on the corpus with `npm run cut:templates`, systems held out: every right glyph scored at least 0.83, and

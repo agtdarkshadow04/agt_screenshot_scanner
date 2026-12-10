@@ -5,10 +5,10 @@
 import { columnCounts, otsuLevel, threshold, type BinaryImage } from '../image/mask';
 import { clampBox, toGray, uiScale, type Box, type RgbaImage } from '../image/rgba';
 import { isCoordinates } from './address';
-import { fieldStatus, matchWindow, sampleWindow, type CharMatch, type LocationTemplates, type Thresholds } from './templates';
+import { fieldStatus, HEX_WINDOW, matchWindow, sampleWindow, type CharMatch, type LocationTemplates, type Thresholds } from './templates';
 
-/** The window each character is read in, in units (the hex templates plus their shift on each side). */
-export const HEX_WINDOW = { width: 12, height: 16, shift: 2 } as const;
+export { HEX_WINDOW };
+
 
 /**
  * Tuned on the corpus with `npm run cut:templates`, systems held out: every right character scored at least 0.77,

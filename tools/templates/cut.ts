@@ -31,7 +31,7 @@ const OUT = 'public/glyphs/templates.json';
 const FOLDS = 5;
 const ROUNDS = 3;
 const LICENCE =
-  'CC0 1.0 for the maintainer\'s rights in the crops (public/glyphs/LICENSE). The portal glyph designs and the game ' +
+  'CC0 1.0 for the contributors\' rights in the crops (public/glyphs/LICENSE). The portal glyph designs and the game ' +
   'font are Hello Games\' (No Man\'s Sky). Cut from the agt_screenshot_scanner_corpus screenshots by tools/templates/.';
 
 interface Sample { system: string; path: string; index: number; label: number; window: Float32Array }

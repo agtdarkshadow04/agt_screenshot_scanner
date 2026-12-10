@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "licence": "CC0 1.0 for the maintainer's rights in the crops (public/glyphs/LICENSE). The portal glyph designs and the game font are Hello Games' (No Man's Sky). Cut from the agt_screenshot_scanner_corpus screenshots by tools/templates/.",
+  "licence": "CC0 1.0 for the contributors' rights in the crops (public/glyphs/LICENSE). The portal glyph designs and the game font are Hello Games' (No Man's Sky). Cut from the agt_screenshot_scanner_corpus screenshots by tools/templates/.",
   "portal": {
     "width": 30,
     "height": 30,

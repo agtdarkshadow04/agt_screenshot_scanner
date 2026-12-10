@@ -39,6 +39,11 @@ export interface TemplateSetFile {
 
 export const HEX_CHARS = '0123456789ABCDEF';
 
+/** The window each portal glyph is read in, in units (the templates' size plus their shift on each side). */
+export const PORTAL_WINDOW = { width: 30, height: 30, shift: 3 } as const;
+/** The window each coordinate character is read in, in units. */
+export const HEX_WINDOW = { width: 12, height: 16, shift: 2 } as const;
+
 /** The vector a matcher compares: the values minus their mean, scaled to length 1 (all zeros when flat). */
 export function unitVector(values: ArrayLike<number>): Float32Array {
   const out = new Float32Array(values.length);
@@ -62,9 +67,14 @@ function decodeBase64(text: string): Uint8Array {
   return bytes;
 }
 
-function parseSet(name: string, set: TemplateSetFile | undefined): TemplateSet {
-  if (!set || !Number.isInteger(set.width) || !Number.isInteger(set.height) || !Number.isInteger(set.shift) || set.shift < 0) {
+function parseSet(name: string, set: TemplateSetFile | undefined, size: { width: number; height: number; shift: number }): TemplateSet {
+  const positive = (n: unknown) => Number.isInteger(n) && (n as number) > 0;
+  if (!set || !positive(set.width) || !positive(set.height) || !Number.isInteger(set.shift) || set.shift < 0) {
     throw new Error(`templates.json: ${name} has no valid size`);
+  }
+  // The readers sample windows of their own size: a set of another size would only ever score as noise.
+  if (set.width !== size.width || set.height !== size.height || set.shift !== size.shift) {
+    throw new Error(`templates.json: ${name} is ${set.width} × ${set.height} ± ${set.shift}, not the reader's ${size.width} × ${size.height} ± ${size.shift}`);
   }
   const vectors = [...HEX_CHARS].map((char) => {
     const text = set.templates?.[char];
@@ -80,7 +90,7 @@ function parseSet(name: string, set: TemplateSetFile | undefined): TemplateSet {
 export function parseTemplates(file: unknown): LocationTemplates {
   const f = file as Partial<TemplateFile> | null;
   if (!f || f.version !== 1) throw new Error('templates.json: unknown version');
-  return { portal: parseSet('portal', f.portal), hex: parseSet('hex', f.hex) };
+  return { portal: parseSet('portal', f.portal, PORTAL_WINDOW), hex: parseSet('hex', f.hex, HEX_WINDOW) };
 }
 
 /**

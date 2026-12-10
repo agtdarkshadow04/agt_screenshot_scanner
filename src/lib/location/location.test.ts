@@ -118,15 +118,37 @@ describe('templates.json', () => {
     assert.throws(() => parseTemplates(null), /version/);
     assert.throws(() => parseTemplates({ ...file, version: 2 }), /version/);
     assert.throws(() => parseTemplates({ ...file, hex: { ...file.hex, templates: { ...file.hex.templates, F: undefined } } }), /template for F/);
-    assert.throws(() => parseTemplates({ ...file, portal: { ...file.portal, width: 29 } }), /wrong size/);
+    assert.throws(() => parseTemplates({ ...file, portal: { ...file.portal, templates: { ...file.portal.templates, '7': Buffer.alloc(29 * 30).toString('base64') } } }), /7 has the wrong size/);
     assert.throws(() => parseTemplates({ ...file, portal: { ...file.portal, shift: -1 } }), /valid size/);
+    assert.throws(() => parseTemplates({ ...file, hex: { ...file.hex, width: 0 } }), /valid size/);
+    // A set of another size than the reader's window parses as bitmaps but could never score: it is refused.
+    const wider = Buffer.alloc(14 * 16).toString('base64');
+    const resized = Object.fromEntries(HEX_CHARS.split('').map((c) => [c, wider]));
+    assert.throws(() => parseTemplates({ ...file, hex: { ...file.hex, width: 14, templates: resized } }), /not the reader's 12 × 16/);
+    assert.throws(() => parseTemplates({ ...file, hex: { ...file.hex, shift: 3 } }), /not the reader's/);
+  });
+
+  const IMPORTS_TEMPLATES = /(\bfrom|\bimport\s*\(?|\brequire\s*\()\s*['"][^'"]*templates\.json(\?[^'"]*)?['"]/;
+
+  it('recognizes every way of importing it', () => {
+    for (const line of [
+      "import t from '../../../public/glyphs/templates.json';",
+      "import t from '../../../public/glyphs/templates.json?raw';",
+      "import url from '/glyphs/templates.json?url';",
+      "const t = await import('../../public/glyphs/templates.json');",
+      "import '../../public/glyphs/templates.json?inline';",
+      "const t = require('../../public/glyphs/templates.json');",
+    ]) assert.match(line, IMPORTS_TEMPLATES, line);
+    assert.doesNotMatch("const response = await fetch('/glyphs/templates.json');", IMPORTS_TEMPLATES);
   });
 
   it('is never imported into src/ (AGENTS.md, Licensing)', () => {
     const files = (dir: string): string[] =>
       readdirSync(dir).flatMap((name) => (statSync(join(dir, name)).isDirectory() ? files(join(dir, name)) : [join(dir, name)]));
     for (const path of files('src').filter((p) => /\.(ts|tsx)$/.test(p) && !p.endsWith('.test.ts'))) {
-      assert.doesNotMatch(readFileSync(path, 'utf8'), /templates\.json['"]/, path);
+      // Any import of the file (static, dynamic or require, with or without a Vite query such as ?raw or ?url);
+      // fetching it at run time is how the app loads it.
+      assert.doesNotMatch(readFileSync(path, 'utf8'), IMPORTS_TEMPLATES, path);
     }
   });
 });
