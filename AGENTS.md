@@ -117,8 +117,9 @@ per commit, no credentials), on pull requests and pushes to `main`.
 - **Test corpus:** the corpus is its own public repository under CC0 1.0 (`docs/PLAN.md` §10), read by CI with no
   credentials. Fixtures in this repository come from it, metadata stripped; never commit a screenshot that is not
   in the corpus. A change that reads more correctly records `tests/corpus/baseline.json` with
-  `npm run test:corpus -- --update` in the same PR; never edit the baseline by hand to make a run pass (TEST-5). A
-  lock move is a PR of its own that updates `corpus.lock`, the fixtures (`fixtures.json`) and the baseline.
+  `npm run test:corpus -- --update` in the same PR (it refuses a missed target or a regression); never edit the
+  baseline by hand to make a run pass (TEST-5). A lock move is a PR of its own that updates `corpus.lock`, the fixtures
+  (`fixtures.json`) and the baseline; `--accept-regressions` is only for its changed expected values.
 - **Versioning (§21):** the app is pre-1.0 (VER-7): a change that VER-3 calls major bumps the minor version, everything
   else the patch version. Each PR sets `package.json` with `npm version X.Y.Z --no-git-tag-version` relative to the
   last released tag and adds its entries under `## [X.Y.Z] - Unreleased` in `CHANGELOG.md`; if `main` already

@@ -25,6 +25,8 @@ export interface FieldOutcome {
   /** `wrong` also covers a value read for a field the screenshot hides (`unreadable`): the scanner must not guess. */
   outcome: 'correct' | 'wrong' | 'missing';
   confirmed: boolean;
+  /** A field the screenshot hides: it counts as read (and wrong) but never towards the fill rate. */
+  hidden?: boolean;
 }
 
 export interface CaseResult {
@@ -77,7 +79,7 @@ export function runCase(testCase: Case, image: RgbaImage): CaseResult {
   }
   for (const field of testCase.expected.unreadable ?? []) {
     const reading = result.fields[field];
-    if (reading) fields[field] = { outcome: 'wrong', confirmed: reading.status === 'confirmed' };
+    if (reading) fields[field] = { outcome: 'wrong', confirmed: reading.status === 'confirmed', hidden: true };
   }
   return { path: testCase.path, setup: testCase.setup, screenType: testCase.screenType, type, fields };
 }
@@ -120,7 +122,7 @@ export function summarize(results: CaseResult[]): SetupSummary[] {
     s.detection[result.type] += 1;
     const byField = (s.fields[result.screenType] ??= {});
     const required = REQUIRED_SCREENS.includes(result.screenType);
-    for (const [field, { outcome, confirmed }] of Object.entries(result.fields)) {
+    for (const [field, { outcome, confirmed, hidden }] of Object.entries(result.fields)) {
       const counts = (byField[field] ??= zeroCounts());
       counts[outcome] += 1;
       if (outcome !== 'missing') s.read += 1;
@@ -128,7 +130,7 @@ export function summarize(results: CaseResult[]): SetupSummary[] {
         s.wrong += 1;
         if (confirmed) { counts.confirmedWrong += 1; s.confirmedWrong += 1; }
       }
-      if (required) {
+      if (required && !hidden) {
         s.requiredExpected += 1;
         if (outcome !== 'missing') s.requiredFilled += 1;
       }
@@ -182,25 +184,29 @@ const ASKED: BaselineEntry = { type: 'asked', correct: [], filled: [] };
 const TYPE_RANK: Record<TypeOutcome, number> = { wrong: 0, asked: 1, correct: 2 };
 
 export interface Findings {
-  /** Failures: a target missed, or something the baseline read correctly that is now worse. */
+  /** Targets missed: a wrong type, a wrong confirmed value, too many wrong values, a fill rate fallen below target. */
   failures: string[];
+  /** Screenshots worse than the baseline: a type no longer detected, or a field it read correctly no longer is. */
+  regressions: string[];
   /** Other differences from the baseline (better results, or a wrong value now left empty): they must be recorded (`npm run test:corpus -- --update`). */
   changes: string[];
 }
 
 /**
- * Compares results with the targets and the baseline. Detection must never pick a wrong type, no confirmed value
- * may be wrong, and at most `TARGETS.wrongRate` of the read values; a fill rate fails once it falls below its target
- * (a setup the baseline already had at or above it). Every screenshot must keep the baseline's detection and its
- * correct fields; any other difference is a change to record. A subset of the corpus (the fixtures) passes
- * `rates: false`: its rates say nothing about the corpus's.
+ * Compares results with the targets and the baseline. Detection must never pick a wrong type and no confirmed value
+ * may be wrong; at most `TARGETS.wrongRate` of the read values may be wrong, and a fill rate fails once it falls below
+ * its target (a setup the baseline already had at or above it). Every screenshot must keep the baseline's detection
+ * and its correct fields; any other difference is a change to record. A subset of the corpus (the fixtures) passes
+ * `rates: false`: its rates say nothing about the corpus's, and baseline entries it does not cover are not changes.
  */
 export function checkResults(results: CaseResult[], baseline: Baseline, { rates = true } = {}): Findings {
   const failures: string[] = [];
+  const regressions: string[] = [];
   const changes: string[] = [];
-  for (const s of rates ? summarize(results) : []) {
+  for (const s of summarize(results)) {
     if (s.detection.wrong) failures.push(`${s.setup}: ${s.detection.wrong} screenshot(s) detected as the wrong type`);
     if (s.confirmedWrong) failures.push(`${s.setup}: ${s.confirmedWrong} confirmed value(s) wrong`);
+    if (!rates) continue;
     if (wrongRate(s) > TARGETS.wrongRate) {
       failures.push(`${s.setup}: ${s.wrong} of ${s.read} read values wrong, above ${TARGETS.wrongRate * 100}%`);
     }
@@ -213,11 +219,11 @@ export function checkResults(results: CaseResult[], baseline: Baseline, { rates 
   for (const result of results) {
     const was = baseline.screenshots[result.path] ?? ASKED;
     const now = baselineEntry(result);
-    if (TYPE_RANK[now.type] < TYPE_RANK[was.type]) failures.push(`${result.path}: type ${was.type} → ${now.type}`);
+    if (TYPE_RANK[now.type] < TYPE_RANK[was.type]) regressions.push(`${result.path}: type ${was.type} → ${now.type}`);
     else if (TYPE_RANK[now.type] > TYPE_RANK[was.type]) changes.push(`${result.path}: type ${was.type} → ${now.type}`);
     for (const field of was.correct) {
       if (!now.correct.includes(field)) {
-        failures.push(`${result.path}: ${field} was read correctly, now ${result.fields[field]?.outcome ?? 'missing'}`);
+        regressions.push(`${result.path}: ${field} was read correctly, now ${result.fields[field]?.outcome ?? 'missing'}`);
       }
     }
     for (const field of now.correct) if (!was.correct.includes(field)) changes.push(`${result.path}: ${field} now correct`);
@@ -228,7 +234,13 @@ export function checkResults(results: CaseResult[], baseline: Baseline, { rates 
       if (!now.filled.includes(field) && !was.correct.includes(field)) changes.push(`${result.path}: ${field} no longer filled`);
     }
   }
-  return { failures, changes };
+  if (rates) {
+    const paths = new Set(results.map((r) => r.path));
+    for (const path of Object.keys(baseline.screenshots)) {
+      if (!paths.has(path)) changes.push(`${path}: in the baseline but no longer a test screenshot`);
+    }
+  }
+  return { failures, regressions, changes };
 }
 
 /** The report: per setup, detection, then each screen type's fields as correct / wrong / missing. */

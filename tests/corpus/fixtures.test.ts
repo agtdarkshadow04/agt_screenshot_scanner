@@ -45,8 +45,9 @@ describe('screenshot fixtures', () => {
       assert.notEqual(result.type, 'wrong', result.path);
       for (const [field, outcome] of Object.entries(result.fields)) assert.notEqual(outcome.outcome, 'wrong', `${result.path} ${field}`);
     }
-    const { failures, changes } = checkResults(results, baseline, { rates: false });
+    const { failures, regressions, changes } = checkResults(results, baseline, { rates: false });
     assert.deepEqual(failures, []);
+    assert.deepEqual(regressions, []);
     assert.deepEqual(changes, []);
   });
 

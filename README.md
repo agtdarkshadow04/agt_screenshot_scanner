@@ -403,7 +403,7 @@ The app follows the [AGT Web Application Specification](docs/agt-webapp-spec.md)
 | `npm test` | Client tests (`src/lib/*.test.ts`, and `tests/corpus/*.test.ts`: the corpus harness and the reading pipeline on the screenshot fixtures in `tests/fixtures/screens/`) and server tests (`server/test/*.test.ts`, Fastify `inject()` with `node:test`). |
 | `npm run build` | Builds the app (`dist/`) and the server bundle (`dist-server/`). |
 | `npm run test:e2e` | Builds, then runs the Playwright browser tests (`tests/e2e/`) against the built server with a fresh data directory: first-run setup and sign-in, every dialog with the keyboard, axe WCAG 2.2 AA checks, no horizontal scroll from 300 px to 1180 px and at the 2× font scale. Not part of `check`, because it needs a browser. |
-| `npm run test:corpus` | Runs the reading pipeline over every test screenshot of the [corpus](#test-corpus) and prints, per setup, screen type and field, how many were read correctly, wrongly or not at all. Fails on a missed target or a regression against `tests/corpus/baseline.json`; `npm run test:corpus -- --update` records new results. |
+| `npm run test:corpus` | Runs the reading pipeline over every test screenshot of the [corpus](#test-corpus) and prints, per setup, screen type and field, how many were read correctly, wrongly or not at all. Fails on a missed target or a regression against `tests/corpus/baseline.json`; `npm run test:corpus -- --update` records new results, but never over a missed target or a regression. |
 | `npm run check:licenses` | Checks that every package in `package-lock.json` has an AGPL-compatible licence. |
 | `npm start` | Runs the built server. |
 
@@ -426,8 +426,10 @@ git -C corpus checkout "$(cat tests/corpus/corpus.lock)"
 `npm run test:corpus -- --corpus <dir>` reads a checkout elsewhere; it must be at the locked commit. CI checks the
 corpus out the same way, with no credentials, and caches it per commit. A few screenshots per screen type and setup
 are copied into `tests/fixtures/screens/` with their expected values, so `npm test` needs no checkout. A change that
-reads more fields correctly records them with `npm run test:corpus -- --update`, in the same PR; moving the lock to a
-newer corpus commit records the baseline again.
+reads more fields correctly records them with `npm run test:corpus -- --update`, in the same PR. `--update` compares
+with the baseline it replaces first and records nothing when a target is missed or a screenshot reads worse; moving
+the lock to a newer corpus commit records the baseline again, with `--accept-regressions` only where the corpus's
+expected values changed.
 
 ## Troubleshooting
 
