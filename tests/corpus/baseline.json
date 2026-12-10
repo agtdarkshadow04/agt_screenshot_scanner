@@ -1,10 +1,10 @@
 {
   "corpusCommit": "cdf9780a462166fad477ede608d3d12ae56e6d4a",
   "fillRate": {
-    "pc-1920x1080": 0.186567,
-    "pc-1920x1200": 0.198312,
-    "pc-2560x1440": 0.183525,
-    "xbox-1920x1080": 0.217172
+    "pc-1920x1080": 0.669154,
+    "pc-1920x1200": 0.548523,
+    "pc-2560x1440": 0.408238,
+    "xbox-1920x1080": 0.494949
   },
   "screenshots": {
     "eissentam/agt-osukagoy-etf/analysis-visor-1.png": {
@@ -20,12 +20,30 @@
     "eissentam/agt-osukagoy-etf/galaxy-map-1.png": {
       "type": "correct",
       "correct": [
+        "buyPercent",
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "selected",
+        "sellPercent",
+        "water",
+        "wealth"
       ],
       "filled": [
+        "buyPercent",
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "selected",
+        "sellPercent",
+        "water",
+        "wealth"
       ]
     },
     "eissentam/agt-osukagoy-etf/photo-mode-1.png": {
@@ -52,12 +70,28 @@
     "eissentam/anonom-ahik-xiv/galaxy-map-1.png": {
       "type": "correct",
       "correct": [
+        "buyPercent",
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "sellPercent",
+        "water",
+        "wealth"
       ],
       "filled": [
+        "buyPercent",
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "sellPercent",
+        "water",
+        "wealth"
       ]
     },
     "eissentam/anonom-ahik-xiv/photo-mode-1.png": {
@@ -84,10 +118,18 @@
     "eissentam/derbent-mon/galaxy-map-1.png": {
       "type": "correct",
       "correct": [
-        "coreDistanceLy"
+        "conflict",
+        "coreDistanceLy",
+        "dominantLifeform",
+        "economy",
+        "selected"
       ],
       "filled": [
-        "coreDistanceLy"
+        "conflict",
+        "coreDistanceLy",
+        "dominantLifeform",
+        "economy",
+        "selected"
       ]
     },
     "eissentam/derbent-mon/photo-mode-1.png": {
@@ -125,12 +167,26 @@
     "eissentam/kazumio-wuh/galaxy-map-1.png": {
       "type": "correct",
       "correct": [
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "selected",
+        "water",
+        "wealth"
       ],
       "filled": [
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "selected",
+        "water",
+        "wealth"
       ]
     },
     "eissentam/kazumio-wuh/photo-mode-1.png": {
@@ -157,12 +213,24 @@
     "eissentam/ledaniv/galaxy-map-1.png": {
       "type": "correct",
       "correct": [
+        "buyPercent",
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "economy",
+        "galaxy",
+        "selected",
+        "sellPercent",
+        "wealth"
       ],
       "filled": [
+        "buyPercent",
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "economy",
+        "galaxy",
+        "selected",
+        "sellPercent",
+        "wealth"
       ]
     },
     "eissentam/ledaniv/photo-mode-1.png": {
@@ -200,10 +268,26 @@
     "eissentam/libiro/galaxy-map-1.png": {
       "type": "correct",
       "correct": [
-        "coreDistanceLy"
+        "buyPercent",
+        "coreDistanceLy",
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "selected",
+        "sellPercent",
+        "water",
+        "wealth"
       ],
       "filled": [
-        "coreDistanceLy"
+        "buyPercent",
+        "coreDistanceLy",
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "selected",
+        "sellPercent",
+        "water",
+        "wealth"
       ]
     },
     "eissentam/libiro/photo-mode-1.png": {
@@ -241,10 +325,18 @@
     "eissentam/liniation/galaxy-map-1.png": {
       "type": "correct",
       "correct": [
-        "coreDistanceLy"
+        "coreDistanceLy",
+        "dissonant",
+        "dominantLifeform",
+        "selected",
+        "water"
       ],
       "filled": [
-        "coreDistanceLy"
+        "coreDistanceLy",
+        "dissonant",
+        "dominantLifeform",
+        "selected",
+        "water"
       ]
     },
     "eissentam/liniation/photo-mode-1.png": {
@@ -282,10 +374,28 @@
     "eissentam/medneu/galaxy-map-1.png": {
       "type": "correct",
       "correct": [
-        "coreDistanceLy"
+        "buyPercent",
+        "conflict",
+        "coreDistanceLy",
+        "dissonant",
+        "economy",
+        "selected",
+        "sellPercent",
+        "stellarClass",
+        "water",
+        "wealth"
       ],
       "filled": [
-        "coreDistanceLy"
+        "buyPercent",
+        "conflict",
+        "coreDistanceLy",
+        "dissonant",
+        "economy",
+        "selected",
+        "sellPercent",
+        "stellarClass",
+        "water",
+        "wealth"
       ]
     },
     "eissentam/medneu/photo-mode-1.png": {
@@ -323,12 +433,24 @@
     "eissentam/michiz/galaxy-map-1.png": {
       "type": "correct",
       "correct": [
+        "buyPercent",
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "economy",
+        "galaxy",
+        "selected",
+        "sellPercent",
+        "wealth"
       ],
       "filled": [
+        "buyPercent",
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "economy",
+        "galaxy",
+        "selected",
+        "sellPercent",
+        "wealth"
       ]
     },
     "eissentam/michiz/photo-mode-1.png": {
@@ -355,12 +477,32 @@
     "eissentam/oakehar-jer/galaxy-map-1.png": {
       "type": "correct",
       "correct": [
+        "buyPercent",
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "selected",
+        "sellPercent",
+        "stellarClass",
+        "water",
+        "wealth"
       ],
       "filled": [
+        "buyPercent",
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "selected",
+        "sellPercent",
+        "stellarClass",
+        "water",
+        "wealth"
       ]
     },
     "eissentam/oakehar-jer/photo-mode-1.png": {
@@ -387,10 +529,22 @@
     "eissentam/rogozh-oku/galaxy-map-1.png": {
       "type": "correct",
       "correct": [
-        "coreDistanceLy"
+        "buyPercent",
+        "conflict",
+        "coreDistanceLy",
+        "dominantLifeform",
+        "economy",
+        "selected",
+        "wealth"
       ],
       "filled": [
-        "coreDistanceLy"
+        "buyPercent",
+        "conflict",
+        "coreDistanceLy",
+        "dominantLifeform",
+        "economy",
+        "selected",
+        "wealth"
       ]
     },
     "eissentam/rogozh-oku/photo-mode-1.png": {
@@ -449,12 +603,28 @@
     "eissentam/sukihamur-ii/galaxy-map-1.png": {
       "type": "correct",
       "correct": [
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "selected",
+        "stellarClass",
+        "water",
+        "wealth"
       ],
       "filled": [
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "selected",
+        "stellarClass",
+        "water",
+        "wealth"
       ]
     },
     "eissentam/sukihamur-ii/photo-mode-1.png": {
@@ -481,10 +651,30 @@
     "eissentam/tiemengc/galaxy-map-1.png": {
       "type": "correct",
       "correct": [
-        "coreDistanceLy"
+        "buyPercent",
+        "conflict",
+        "coreDistanceLy",
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "selected",
+        "sellPercent",
+        "stellarClass",
+        "water",
+        "wealth"
       ],
       "filled": [
-        "coreDistanceLy"
+        "buyPercent",
+        "conflict",
+        "coreDistanceLy",
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "selected",
+        "sellPercent",
+        "stellarClass",
+        "water",
+        "wealth"
       ]
     },
     "eissentam/tiemengc/photo-mode-1.png": {
@@ -522,10 +712,16 @@
     "eissentam/toyevsk-detas/galaxy-map-1.png": {
       "type": "correct",
       "correct": [
-        "coreDistanceLy"
+        "conflict",
+        "coreDistanceLy",
+        "dominantLifeform",
+        "economy"
       ],
       "filled": [
-        "coreDistanceLy"
+        "conflict",
+        "coreDistanceLy",
+        "dominantLifeform",
+        "economy"
       ]
     },
     "eissentam/toyevsk-detas/photo-mode-1.png": {
@@ -563,12 +759,30 @@
     "eissentam/uefuku/galaxy-map-1.png": {
       "type": "correct",
       "correct": [
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "selected",
+        "sellPercent",
+        "stellarClass",
+        "water",
+        "wealth"
       ],
       "filled": [
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "selected",
+        "sellPercent",
+        "stellarClass",
+        "water",
+        "wealth"
       ]
     },
     "eissentam/uefuku/photo-mode-1.png": {
@@ -606,12 +820,30 @@
     "eissentam/ushino-ebig-vi/galaxy-map-1.png": {
       "type": "correct",
       "correct": [
+        "buyPercent",
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "selected",
+        "sellPercent",
+        "water",
+        "wealth"
       ],
       "filled": [
+        "buyPercent",
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "selected",
+        "sellPercent",
+        "water",
+        "wealth"
       ]
     },
     "eissentam/ushino-ebig-vi/photo-mode-1.png": {
@@ -638,10 +870,26 @@
     "eissentam/usmotr/galaxy-map-1.png": {
       "type": "correct",
       "correct": [
-        "coreDistanceLy"
+        "conflict",
+        "coreDistanceLy",
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "selected",
+        "sellPercent",
+        "water",
+        "wealth"
       ],
       "filled": [
-        "coreDistanceLy"
+        "conflict",
+        "coreDistanceLy",
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "selected",
+        "sellPercent",
+        "water",
+        "wealth"
       ]
     },
     "eissentam/usmotr/photo-mode-1.png": {
@@ -679,10 +927,16 @@
     "eissentam/vinymitas/galaxy-map-1.png": {
       "type": "correct",
       "correct": [
-        "coreDistanceLy"
+        "coreDistanceLy",
+        "dissonant",
+        "selected",
+        "water"
       ],
       "filled": [
-        "coreDistanceLy"
+        "coreDistanceLy",
+        "dissonant",
+        "selected",
+        "water"
       ]
     },
     "eissentam/vinymitas/photo-mode-1.png": {
@@ -709,10 +963,32 @@
     "eissentam/zumishima/galaxy-map-1.png": {
       "type": "correct",
       "correct": [
-        "galaxy"
+        "buyPercent",
+        "conflict",
+        "coreDistanceLy",
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "selected",
+        "sellPercent",
+        "stellarClass",
+        "water",
+        "wealth"
       ],
       "filled": [
-        "galaxy"
+        "buyPercent",
+        "conflict",
+        "coreDistanceLy",
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "selected",
+        "sellPercent",
+        "stellarClass",
+        "water",
+        "wealth"
       ]
     },
     "eissentam/zumishima/photo-mode-1.png": {
@@ -760,12 +1036,24 @@
     "hyades/agt-admini-ogdon-htf/galaxy-map-6.jpg": {
       "type": "correct",
       "correct": [
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "selected",
+        "sellPercent",
+        "wealth"
       ],
       "filled": [
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "selected",
+        "sellPercent",
+        "wealth"
       ]
     },
     "hyades/agt-admini-ogdon-htf/photo-mode-1.jpg": {
@@ -811,12 +1099,28 @@
     "hyades/agt-ahtima-xviii-htf/galaxy-map-1.jpg": {
       "type": "correct",
       "correct": [
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "selected",
+        "sellPercent",
+        "water",
+        "wealth"
       ],
       "filled": [
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "selected",
+        "sellPercent",
+        "water",
+        "wealth"
       ]
     },
     "hyades/agt-ahtima-xviii-htf/photo-mode-1.jpg": {
@@ -863,11 +1167,15 @@
       "type": "correct",
       "correct": [
         "coreDistanceLy",
-        "galaxy"
+        "economy",
+        "galaxy",
+        "selected"
       ],
       "filled": [
         "coreDistanceLy",
-        "galaxy"
+        "economy",
+        "galaxy",
+        "selected"
       ]
     },
     "hyades/agt-almgaen-htf/photo-mode-1.jpg": {
@@ -913,12 +1221,22 @@
     "hyades/agt-amramf-htf/galaxy-map-6.jpg": {
       "type": "correct",
       "correct": [
+        "buyPercent",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "galaxy",
+        "selected",
+        "sellPercent",
+        "water"
       ],
       "filled": [
+        "buyPercent",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "galaxy",
+        "selected",
+        "sellPercent",
+        "water"
       ]
     },
     "hyades/agt-amramf-htf/photo-mode-1.jpg": {
@@ -964,12 +1282,28 @@
     "hyades/agt-ankanes-htf/galaxy-map-1.jpg": {
       "type": "correct",
       "correct": [
+        "buyPercent",
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "selected",
+        "water",
+        "wealth"
       ],
       "filled": [
+        "buyPercent",
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "selected",
+        "water",
+        "wealth"
       ]
     },
     "hyades/agt-ankanes-htf/photo-mode-1.jpg": {
@@ -1056,12 +1390,26 @@
     "hyades/agt-aruppl-htf/galaxy-map-6.jpg": {
       "type": "correct",
       "correct": [
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "economy",
+        "galaxy",
+        "selected",
+        "sellPercent",
+        "water",
+        "wealth"
       ],
       "filled": [
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "economy",
+        "galaxy",
+        "selected",
+        "sellPercent",
+        "water",
+        "wealth"
       ]
     },
     "hyades/agt-aruppl-htf/photo-mode-1.jpg": {
@@ -1267,12 +1615,26 @@
     "hyades/agt-biogra-idutg-xiv-htf/galaxy-map-6.jpg": {
       "type": "correct",
       "correct": [
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "sellPercent",
+        "water",
+        "wealth"
       ],
       "filled": [
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "sellPercent",
+        "water",
+        "wealth"
       ]
     },
     "hyades/agt-biogra-idutg-xiv-htf/photo-mode-1.jpg": {
@@ -1318,12 +1680,26 @@
     "hyades/agt-brordu-htf/galaxy-map-1.jpg": {
       "type": "correct",
       "correct": [
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "economy",
+        "galaxy",
+        "selected",
+        "sellPercent",
+        "water",
+        "wealth"
       ],
       "filled": [
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "economy",
+        "galaxy",
+        "selected",
+        "sellPercent",
+        "water",
+        "wealth"
       ]
     },
     "hyades/agt-brordu-htf/photo-mode-1.jpg": {
@@ -1369,12 +1745,26 @@
     "hyades/agt-cherle-htf/galaxy-map-1.jpg": {
       "type": "correct",
       "correct": [
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "selected",
+        "water",
+        "wealth"
       ],
       "filled": [
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "selected",
+        "water",
+        "wealth"
       ]
     },
     "hyades/agt-cherle-htf/photo-mode-1.jpg": {
@@ -1419,8 +1809,26 @@
     },
     "hyades/agt-dadrafh-hexam-htf/galaxy-map-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "conflict",
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "sellPercent",
+        "stellarClass",
+        "water",
+        "wealth"
+      ],
+      "filled": [
+        "conflict",
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "sellPercent",
+        "stellarClass",
+        "water",
+        "wealth"
+      ]
     },
     "hyades/agt-dadrafh-hexam-htf/photo-mode-1.jpg": {
       "type": "correct",
@@ -1465,12 +1873,22 @@
     "hyades/agt-depotk-htf/galaxy-map-1.jpg": {
       "type": "correct",
       "correct": [
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "economy",
+        "galaxy",
+        "selected",
+        "water"
       ],
       "filled": [
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "economy",
+        "galaxy",
+        "selected",
+        "water"
       ]
     },
     "hyades/agt-depotk-htf/photo-mode-1.jpg": {
@@ -1517,11 +1935,15 @@
       "type": "correct",
       "correct": [
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "galaxy",
+        "water"
       ],
       "filled": [
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "galaxy",
+        "water"
       ]
     },
     "hyades/agt-detagitt-htf/photo-mode-1.jpg": {
@@ -1567,12 +1989,20 @@
     "hyades/agt-efordse-viii-htf/galaxy-map-1.jpg": {
       "type": "correct",
       "correct": [
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "economy",
+        "galaxy",
+        "water"
       ],
       "filled": [
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "economy",
+        "galaxy",
+        "water"
       ]
     },
     "hyades/agt-efordse-viii-htf/photo-mode-1.jpg": {
@@ -1618,12 +2048,24 @@
     "hyades/agt-eltjars-htf/galaxy-map-1.jpg": {
       "type": "correct",
       "correct": [
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "economy",
+        "galaxy",
+        "selected",
+        "stellarClass",
+        "water"
       ],
       "filled": [
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "economy",
+        "galaxy",
+        "selected",
+        "stellarClass",
+        "water"
       ]
     },
     "hyades/agt-eltjars-htf/photo-mode-1.jpg": {
@@ -1669,12 +2111,26 @@
     "hyades/agt-emneska-htf/galaxy-map-6.jpg": {
       "type": "correct",
       "correct": [
+        "buyPercent",
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "economy",
+        "galaxy",
+        "selected",
+        "water",
+        "wealth"
       ],
       "filled": [
+        "buyPercent",
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "economy",
+        "galaxy",
+        "selected",
+        "water",
+        "wealth"
       ]
     },
     "hyades/agt-emneska-htf/photo-mode-1.jpg": {
@@ -1719,8 +2175,18 @@
     },
     "hyades/agt-eoalve-htf/galaxy-map-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "dominantLifeform",
+        "economy",
+        "selected",
+        "wealth"
+      ],
+      "filled": [
+        "dominantLifeform",
+        "economy",
+        "selected",
+        "wealth"
+      ]
     },
     "hyades/agt-eoalve-htf/photo-mode-1.jpg": {
       "type": "correct",
@@ -1765,12 +2231,24 @@
     "hyades/agt-erjoit-ii-htf/galaxy-map-1.jpg": {
       "type": "correct",
       "correct": [
+        "buyPercent",
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "economy",
+        "galaxy",
+        "water",
+        "wealth"
       ],
       "filled": [
+        "buyPercent",
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "economy",
+        "galaxy",
+        "water",
+        "wealth"
       ]
     },
     "hyades/agt-erjoit-ii-htf/photo-mode-1.jpg": {
@@ -1816,12 +2294,24 @@
     "hyades/agt-etsfilm-lali-htf/galaxy-map-1.jpg": {
       "type": "correct",
       "correct": [
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "selected",
+        "water"
       ],
       "filled": [
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "selected",
+        "water"
       ]
     },
     "hyades/agt-etsfilm-lali-htf/photo-mode-1.jpg": {
@@ -1867,12 +2357,20 @@
     "hyades/agt-eyrinegsba-htf/galaxy-map-1.jpg": {
       "type": "correct",
       "correct": [
+        "buyPercent",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "galaxy",
+        "water"
       ],
       "filled": [
+        "buyPercent",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "galaxy",
+        "water"
       ]
     },
     "hyades/agt-eyrinegsba-htf/photo-mode-1.jpg": {
@@ -1918,12 +2416,22 @@
     "hyades/agt-fugtni-cuoma-htf/galaxy-map-1.jpg": {
       "type": "correct",
       "correct": [
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "economy",
+        "galaxy",
+        "selected",
+        "sellPercent",
+        "wealth"
       ],
       "filled": [
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "economy",
+        "galaxy",
+        "selected",
+        "sellPercent",
+        "wealth"
       ]
     },
     "hyades/agt-fugtni-cuoma-htf/photo-mode-1.jpg": {
@@ -1969,12 +2477,26 @@
     "hyades/agt-gafjarm-qita-xvi-htf/galaxy-map-1.jpg": {
       "type": "correct",
       "correct": [
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "sellPercent",
+        "water",
+        "wealth"
       ],
       "filled": [
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "sellPercent",
+        "water",
+        "wealth"
       ]
     },
     "hyades/agt-gafjarm-qita-xvi-htf/photo-mode-1.jpg": {
@@ -2020,10 +2542,28 @@
     "hyades/agt-geyrafhe-vii-htf/galaxy-map-1.jpg": {
       "type": "correct",
       "correct": [
-        "coreDistanceLy"
+        "buyPercent",
+        "conflict",
+        "coreDistanceLy",
+        "dissonant",
+        "economy",
+        "selected",
+        "sellPercent",
+        "stellarClass",
+        "water",
+        "wealth"
       ],
       "filled": [
-        "coreDistanceLy"
+        "buyPercent",
+        "conflict",
+        "coreDistanceLy",
+        "dissonant",
+        "economy",
+        "selected",
+        "sellPercent",
+        "stellarClass",
+        "water",
+        "wealth"
       ]
     },
     "hyades/agt-geyrafhe-vii-htf/photo-mode-1.jpg": {
@@ -2069,12 +2609,28 @@
     "hyades/agt-griptu-ino-htf/galaxy-map-1.jpg": {
       "type": "correct",
       "correct": [
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "economy",
+        "galaxy",
+        "selected",
+        "sellPercent",
+        "stellarClass",
+        "water",
+        "wealth"
       ],
       "filled": [
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "economy",
+        "galaxy",
+        "selected",
+        "sellPercent",
+        "stellarClass",
+        "water",
+        "wealth"
       ]
     },
     "hyades/agt-griptu-ino-htf/photo-mode-1.jpg": {
@@ -2120,10 +2676,20 @@
     "hyades/agt-ifiche-htf/galaxy-map-1.jpg": {
       "type": "correct",
       "correct": [
-        "coreDistanceLy"
+        "buyPercent",
+        "coreDistanceLy",
+        "dissonant",
+        "selected",
+        "stellarClass",
+        "water"
       ],
       "filled": [
-        "coreDistanceLy"
+        "buyPercent",
+        "coreDistanceLy",
+        "dissonant",
+        "selected",
+        "stellarClass",
+        "water"
       ]
     },
     "hyades/agt-ifiche-htf/photo-mode-1.jpg": {
@@ -2168,8 +2734,20 @@
     },
     "hyades/agt-invenina-htf/galaxy-map-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "buyPercent",
+        "dissonant",
+        "dominantLifeform",
+        "selected",
+        "water"
+      ],
+      "filled": [
+        "buyPercent",
+        "dissonant",
+        "dominantLifeform",
+        "selected",
+        "water"
+      ]
     },
     "hyades/agt-invenina-htf/photo-mode-1.jpg": {
       "type": "correct",
@@ -2214,12 +2792,26 @@
     "hyades/agt-irbunike-htf/galaxy-map-1.jpg": {
       "type": "correct",
       "correct": [
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "stellarClass",
+        "water",
+        "wealth"
       ],
       "filled": [
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "stellarClass",
+        "water",
+        "wealth"
       ]
     },
     "hyades/agt-irbunike-htf/photo-mode-1.jpg": {
@@ -2264,8 +2856,26 @@
     },
     "hyades/agt-isuellion-htf/galaxy-map-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "buyPercent",
+        "conflict",
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "selected",
+        "water",
+        "wealth"
+      ],
+      "filled": [
+        "buyPercent",
+        "conflict",
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "selected",
+        "water",
+        "wealth"
+      ]
     },
     "hyades/agt-isuellion-htf/photo-mode-1.jpg": {
       "type": "correct",
@@ -2310,12 +2920,26 @@
     "hyades/agt-iuskopi-htf/galaxy-map-1.jpg": {
       "type": "correct",
       "correct": [
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "sellPercent",
+        "water",
+        "wealth"
       ],
       "filled": [
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "sellPercent",
+        "water",
+        "wealth"
       ]
     },
     "hyades/agt-iuskopi-htf/photo-mode-1.jpg": {
@@ -2362,11 +2986,19 @@
       "type": "correct",
       "correct": [
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "galaxy",
+        "selected",
+        "sellPercent",
+        "water"
       ],
       "filled": [
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "galaxy",
+        "selected",
+        "sellPercent",
+        "water"
       ]
     },
     "hyades/agt-ivelis-htf/photo-mode-1.jpg": {
@@ -2412,12 +3044,26 @@
     "hyades/agt-ivredsfij-htf/galaxy-map-6.jpg": {
       "type": "correct",
       "correct": [
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "selected",
+        "stellarClass",
+        "water"
       ],
       "filled": [
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "selected",
+        "stellarClass",
+        "water"
       ]
     },
     "hyades/agt-ivredsfij-htf/photo-mode-1.jpg": {
@@ -2463,12 +3109,22 @@
     "hyades/agt-kojumig-htf/galaxy-map-1.jpg": {
       "type": "correct",
       "correct": [
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "galaxy",
+        "selected",
+        "water"
       ],
       "filled": [
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "galaxy",
+        "selected",
+        "water"
       ]
     },
     "hyades/agt-kojumig-htf/photo-mode-1.jpg": {
@@ -2514,12 +3170,24 @@
     "hyades/agt-kukopiol-htf/galaxy-map-1.jpg": {
       "type": "correct",
       "correct": [
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "selected",
+        "sellPercent",
+        "wealth"
       ],
       "filled": [
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "selected",
+        "sellPercent",
+        "wealth"
       ]
     },
     "hyades/agt-kukopiol-htf/photo-mode-1.jpg": {
@@ -2565,12 +3233,28 @@
     "hyades/agt-lelinnvo-v-htf/galaxy-map-1.jpg": {
       "type": "correct",
       "correct": [
+        "buyPercent",
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "selected",
+        "water",
+        "wealth"
       ],
       "filled": [
+        "buyPercent",
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "selected",
+        "water",
+        "wealth"
       ]
     },
     "hyades/agt-lelinnvo-v-htf/photo-mode-1.jpg": {
@@ -2616,12 +3300,26 @@
     "hyades/agt-lofalds-anka-htf/galaxy-map-1.jpg": {
       "type": "correct",
       "correct": [
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "selected",
+        "water",
+        "wealth"
       ],
       "filled": [
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "selected",
+        "water",
+        "wealth"
       ]
     },
     "hyades/agt-lofalds-anka-htf/photo-mode-1.jpg": {
@@ -2667,12 +3365,26 @@
     "hyades/agt-lufossif-htf/galaxy-map-1.jpg": {
       "type": "correct",
       "correct": [
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "sellPercent",
+        "water",
+        "wealth"
       ],
       "filled": [
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "sellPercent",
+        "water",
+        "wealth"
       ]
     },
     "hyades/agt-lufossif-htf/photo-mode-1.jpg": {
@@ -2718,12 +3430,32 @@
     "hyades/agt-lukert-uktya-htf/galaxy-map-1.jpg": {
       "type": "correct",
       "correct": [
+        "buyPercent",
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "selected",
+        "sellPercent",
+        "stellarClass",
+        "water",
+        "wealth"
       ],
       "filled": [
+        "buyPercent",
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "selected",
+        "sellPercent",
+        "stellarClass",
+        "water",
+        "wealth"
       ]
     },
     "hyades/agt-lukert-uktya-htf/photo-mode-1.jpg": {
@@ -2769,10 +3501,22 @@
     "hyades/agt-lurodod-vi-htf/galaxy-map-1.jpg": {
       "type": "correct",
       "correct": [
-        "coreDistanceLy"
+        "buyPercent",
+        "conflict",
+        "coreDistanceLy",
+        "dominantLifeform",
+        "economy",
+        "selected",
+        "wealth"
       ],
       "filled": [
-        "coreDistanceLy"
+        "buyPercent",
+        "conflict",
+        "coreDistanceLy",
+        "dominantLifeform",
+        "economy",
+        "selected",
+        "wealth"
       ]
     },
     "hyades/agt-lurodod-vi-htf/photo-mode-1.jpg": {
@@ -2818,12 +3562,26 @@
     "hyades/agt-marcus-htf/galaxy-map-1.jpg": {
       "type": "correct",
       "correct": [
+        "buyPercent",
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "economy",
+        "galaxy",
+        "sellPercent",
+        "water",
+        "wealth"
       ],
       "filled": [
+        "buyPercent",
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "economy",
+        "galaxy",
+        "sellPercent",
+        "water",
+        "wealth"
       ]
     },
     "hyades/agt-marcus-htf/photo-mode-1.jpg": {
@@ -2869,10 +3627,20 @@
     "hyades/agt-namoin-htf/galaxy-map-1.jpg": {
       "type": "correct",
       "correct": [
-        "galaxy"
+        "conflict",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "selected",
+        "wealth"
       ],
       "filled": [
-        "galaxy"
+        "conflict",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "selected",
+        "wealth"
       ]
     },
     "hyades/agt-namoin-htf/photo-mode-1.jpg": {
@@ -2918,12 +3686,26 @@
     "hyades/agt-nedbind-iii-htf/galaxy-map-1.jpg": {
       "type": "correct",
       "correct": [
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "economy",
+        "galaxy",
+        "selected",
+        "stellarClass",
+        "water",
+        "wealth"
       ],
       "filled": [
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "economy",
+        "galaxy",
+        "selected",
+        "stellarClass",
+        "water",
+        "wealth"
       ]
     },
     "hyades/agt-nedbind-iii-htf/photo-mode-1.jpg": {
@@ -2969,12 +3751,28 @@
     "hyades/agt-nensep-syott-htf/galaxy-map-1.jpg": {
       "type": "correct",
       "correct": [
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "selected",
+        "sellPercent",
+        "water",
+        "wealth"
       ],
       "filled": [
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "selected",
+        "sellPercent",
+        "water",
+        "wealth"
       ]
     },
     "hyades/agt-nensep-syott-htf/photo-mode-1.jpg": {
@@ -3021,11 +3819,25 @@
       "type": "correct",
       "correct": [
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "selected",
+        "sellPercent",
+        "water",
+        "wealth"
       ],
       "filled": [
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "selected",
+        "sellPercent",
+        "water",
+        "wealth"
       ]
     },
     "hyades/agt-nivolsky-i-htf/photo-mode-1.jpg": {
@@ -3071,11 +3883,15 @@
     "hyades/agt-oknuts-htf/galaxy-map-1.jpg": {
       "type": "correct",
       "correct": [
+        "conflict",
         "coreDistanceLy",
+        "economy",
         "galaxy"
       ],
       "filled": [
+        "conflict",
         "coreDistanceLy",
+        "economy",
         "galaxy"
       ]
     },
@@ -3122,12 +3938,30 @@
     "hyades/agt-olduda-mozh-htf/galaxy-map-1.jpg": {
       "type": "correct",
       "correct": [
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "selected",
+        "sellPercent",
+        "stellarClass",
+        "water",
+        "wealth"
       ],
       "filled": [
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "selected",
+        "sellPercent",
+        "stellarClass",
+        "water",
+        "wealth"
       ]
     },
     "hyades/agt-olduda-mozh-htf/photo-mode-1.jpg": {
@@ -3174,11 +4008,25 @@
       "type": "correct",
       "correct": [
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "sellPercent",
+        "stellarClass",
+        "water",
+        "wealth"
       ],
       "filled": [
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "sellPercent",
+        "stellarClass",
+        "water",
+        "wealth"
       ]
     },
     "hyades/agt-oncept-ikeu-xv-htf/photo-mode-1.jpg": {
@@ -3224,12 +4072,24 @@
     "hyades/agt-onomgor-gahong-xv-htf/galaxy-map-1.jpg": {
       "type": "correct",
       "correct": [
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "water",
+        "wealth"
       ],
       "filled": [
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "water",
+        "wealth"
       ]
     },
     "hyades/agt-onomgor-gahong-xv-htf/photo-mode-1.jpg": {
@@ -3275,12 +4135,26 @@
     "hyades/agt-opstusk-ureyr-iii-htf/galaxy-map-1.jpg": {
       "type": "correct",
       "correct": [
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "sellPercent",
+        "water",
+        "wealth"
       ],
       "filled": [
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "sellPercent",
+        "water",
+        "wealth"
       ]
     },
     "hyades/agt-opstusk-ureyr-iii-htf/photo-mode-1.jpg": {
@@ -3326,12 +4200,28 @@
     "hyades/agt-ordnetaar-htf/galaxy-map-1.jpg": {
       "type": "correct",
       "correct": [
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "selected",
+        "sellPercent",
+        "water",
+        "wealth"
       ],
       "filled": [
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "selected",
+        "sellPercent",
+        "water",
+        "wealth"
       ]
     },
     "hyades/agt-ordnetaar-htf/photo-mode-1.jpg": {
@@ -3377,12 +4267,24 @@
     "hyades/agt-peltofn-xviii-htf/galaxy-map-1.jpg": {
       "type": "correct",
       "correct": [
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "selected",
+        "sellPercent",
+        "wealth"
       ],
       "filled": [
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "selected",
+        "sellPercent",
+        "wealth"
       ]
     },
     "hyades/agt-peltofn-xviii-htf/photo-mode-1.jpg": {
@@ -3428,12 +4330,24 @@
     "hyades/agt-poppes-deyru-htf/galaxy-map-1.jpg": {
       "type": "correct",
       "correct": [
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "economy",
+        "galaxy",
+        "selected",
+        "water",
+        "wealth"
       ],
       "filled": [
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "economy",
+        "galaxy",
+        "selected",
+        "water",
+        "wealth"
       ]
     },
     "hyades/agt-poppes-deyru-htf/photo-mode-1.jpg": {
@@ -3480,11 +4394,25 @@
       "type": "correct",
       "correct": [
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "selected",
+        "sellPercent",
+        "water",
+        "wealth"
       ],
       "filled": [
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "selected",
+        "sellPercent",
+        "water",
+        "wealth"
       ]
     },
     "hyades/agt-prundu-res-htf/photo-mode-1.jpg": {
@@ -3530,12 +4458,26 @@
     "hyades/agt-radlagfre-htf/galaxy-map-1.jpg": {
       "type": "correct",
       "correct": [
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "selected",
+        "water",
+        "wealth"
       ],
       "filled": [
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "selected",
+        "water",
+        "wealth"
       ]
     },
     "hyades/agt-radlagfre-htf/photo-mode-1.jpg": {
@@ -3581,12 +4523,28 @@
     "hyades/agt-ragkvisni-htf/galaxy-map-1.jpg": {
       "type": "correct",
       "correct": [
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "selected",
+        "sellPercent",
+        "water",
+        "wealth"
       ],
       "filled": [
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "selected",
+        "sellPercent",
+        "water",
+        "wealth"
       ]
     },
     "hyades/agt-ragkvisni-htf/photo-mode-1.jpg": {
@@ -3632,10 +4590,26 @@
     "hyades/agt-raymmer-xii-htf/galaxy-map-1.jpg": {
       "type": "correct",
       "correct": [
-        "coreDistanceLy"
+        "buyPercent",
+        "conflict",
+        "coreDistanceLy",
+        "dissonant",
+        "economy",
+        "selected",
+        "stellarClass",
+        "water",
+        "wealth"
       ],
       "filled": [
-        "coreDistanceLy"
+        "buyPercent",
+        "conflict",
+        "coreDistanceLy",
+        "dissonant",
+        "economy",
+        "selected",
+        "stellarClass",
+        "water",
+        "wealth"
       ]
     },
     "hyades/agt-raymmer-xii-htf/photo-mode-1.jpg": {
@@ -3681,11 +4655,17 @@
     "hyades/agt-renumme-akk-htf/galaxy-map-1.jpg": {
       "type": "correct",
       "correct": [
+        "conflict",
         "coreDistanceLy",
+        "dominantLifeform",
+        "economy",
         "galaxy"
       ],
       "filled": [
+        "conflict",
         "coreDistanceLy",
+        "dominantLifeform",
+        "economy",
         "galaxy"
       ]
     },
@@ -3732,12 +4712,24 @@
     "hyades/agt-ridjac-htf/galaxy-map-1.jpg": {
       "type": "correct",
       "correct": [
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "selected",
+        "water"
       ],
       "filled": [
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "selected",
+        "water"
       ]
     },
     "hyades/agt-ridjac-htf/photo-mode-1.jpg": {
@@ -3783,12 +4775,28 @@
     "hyades/agt-rucussion-htf/galaxy-map-1.jpg": {
       "type": "correct",
       "correct": [
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "selected",
+        "sellPercent",
+        "stellarClass",
+        "water",
+        "wealth"
       ],
       "filled": [
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "selected",
+        "sellPercent",
+        "stellarClass",
+        "water",
+        "wealth"
       ]
     },
     "hyades/agt-rucussion-htf/photo-mode-1.jpg": {
@@ -3835,11 +4843,25 @@
       "type": "correct",
       "correct": [
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "selected",
+        "sellPercent",
+        "water",
+        "wealth"
       ],
       "filled": [
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "selected",
+        "sellPercent",
+        "water",
+        "wealth"
       ]
     },
     "hyades/agt-sasedde-htf/photo-mode-1.jpg": {
@@ -3885,12 +4907,30 @@
     "hyades/agt-skranin-rosa-htf/galaxy-map-1.jpg": {
       "type": "correct",
       "correct": [
-        "coreDistanceLy",
-        "galaxy"
+        "buyPercent",
+        "conflict",
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "selected",
+        "sellPercent",
+        "stellarClass",
+        "water",
+        "wealth"
       ],
       "filled": [
-        "coreDistanceLy",
-        "galaxy"
+        "buyPercent",
+        "conflict",
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "selected",
+        "sellPercent",
+        "stellarClass",
+        "water",
+        "wealth"
       ]
     },
     "hyades/agt-skranin-rosa-htf/photo-mode-1.jpg": {
@@ -3941,12 +4981,22 @@
     "hyades/agt-soguma-tok-htf/galaxy-map-1.jpg": {
       "type": "correct",
       "correct": [
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "economy",
+        "galaxy",
+        "selected",
+        "sellPercent",
+        "wealth"
       ],
       "filled": [
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "economy",
+        "galaxy",
+        "selected",
+        "sellPercent",
+        "wealth"
       ]
     },
     "hyades/agt-soguma-tok-htf/photo-mode-1.jpg": {
@@ -3993,11 +5043,21 @@
       "type": "correct",
       "correct": [
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "economy",
+        "galaxy",
+        "sellPercent",
+        "water",
+        "wealth"
       ],
       "filled": [
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "economy",
+        "galaxy",
+        "sellPercent",
+        "water",
+        "wealth"
       ]
     },
     "hyades/agt-sosuelt-htf/photo-mode-1.jpg": {
@@ -4043,12 +5103,22 @@
     "hyades/agt-sugaare-helek-htf/galaxy-map-1.jpg": {
       "type": "correct",
       "correct": [
-        "coreDistanceLy",
-        "galaxy"
+        "conflict",
+        "dissonant",
+        "economy",
+        "galaxy",
+        "selected",
+        "stellarClass",
+        "water"
       ],
       "filled": [
-        "coreDistanceLy",
-        "galaxy"
+        "conflict",
+        "dissonant",
+        "economy",
+        "galaxy",
+        "selected",
+        "stellarClass",
+        "water"
       ]
     },
     "hyades/agt-sugaare-helek-htf/photo-mode-1.jpg": {
@@ -4094,12 +5164,20 @@
     "hyades/agt-supprun-htf/galaxy-map-1.jpg": {
       "type": "correct",
       "correct": [
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "selected"
       ],
       "filled": [
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "selected"
       ]
     },
     "hyades/agt-supprun-htf/photo-mode-1.jpg": {
@@ -4146,11 +5224,13 @@
       "type": "correct",
       "correct": [
         "coreDistanceLy",
-        "galaxy"
+        "galaxy",
+        "selected"
       ],
       "filled": [
         "coreDistanceLy",
-        "galaxy"
+        "galaxy",
+        "selected"
       ]
     },
     "hyades/agt-tamask-htf/photo-mode-1.jpg": {
@@ -4196,12 +5276,26 @@
     "hyades/agt-uobraal-htf/galaxy-map-1.jpg": {
       "type": "correct",
       "correct": [
+        "buyPercent",
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "economy",
+        "galaxy",
+        "selected",
+        "water",
+        "wealth"
       ],
       "filled": [
+        "buyPercent",
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "economy",
+        "galaxy",
+        "selected",
+        "water",
+        "wealth"
       ]
     },
     "hyades/agt-uobraal-htf/photo-mode-1.jpg": {
@@ -4247,12 +5341,26 @@
     "hyades/agt-vejeon-nako-ii-htf/galaxy-map-1.jpg": {
       "type": "correct",
       "correct": [
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "sellPercent",
+        "water",
+        "wealth"
       ],
       "filled": [
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "sellPercent",
+        "water",
+        "wealth"
       ]
     },
     "hyades/agt-vejeon-nako-ii-htf/photo-mode-1.jpg": {
@@ -4298,12 +5406,24 @@
     "hyades/agt-vofaldu-dim-vi-htf/galaxy-map-1.jpg": {
       "type": "correct",
       "correct": [
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "economy",
+        "galaxy",
+        "sellPercent",
+        "water",
+        "wealth"
       ],
       "filled": [
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "economy",
+        "galaxy",
+        "sellPercent",
+        "water",
+        "wealth"
       ]
     },
     "hyades/agt-vofaldu-dim-vi-htf/photo-mode-1.jpg": {
@@ -4350,11 +5470,15 @@
       "type": "correct",
       "correct": [
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "galaxy",
+        "water"
       ],
       "filled": [
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "galaxy",
+        "water"
       ]
     },
     "hyades/agt-vudokum-ribh-htf/signal-booster-1.jpg": {
@@ -4389,12 +5513,16 @@
     "hyades/agt-yappipo-htf/galaxy-map-1.jpg": {
       "type": "correct",
       "correct": [
+        "buyPercent",
         "coreDistanceLy",
-        "galaxy"
+        "galaxy",
+        "selected"
       ],
       "filled": [
+        "buyPercent",
         "coreDistanceLy",
-        "galaxy"
+        "galaxy",
+        "selected"
       ]
     },
     "hyades/agt-yappipo-htf/photo-mode-1.jpg": {
@@ -4440,12 +5568,30 @@
     "hyades/agt-yolkinn-eakso-htf/galaxy-map-1.jpg": {
       "type": "correct",
       "correct": [
+        "buyPercent",
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "selected",
+        "stellarClass",
+        "water",
+        "wealth"
       ],
       "filled": [
+        "buyPercent",
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "selected",
+        "stellarClass",
+        "water",
+        "wealth"
       ]
     },
     "hyades/agt-yolkinn-eakso-htf/photo-mode-1.jpg": {
@@ -4476,12 +5622,26 @@
     "isdoraijung/agelemat-x/galaxy-map-1.jpg": {
       "type": "correct",
       "correct": [
+        "buyPercent",
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "selected",
+        "sellPercent",
+        "wealth"
       ],
       "filled": [
+        "buyPercent",
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "selected",
+        "sellPercent",
+        "wealth"
       ]
     },
     "isdoraijung/agelemat-x/signal-booster-1.jpg": {
@@ -4501,12 +5661,30 @@
     "isdoraijung/artissaa/galaxy-map-1.jpg": {
       "type": "correct",
       "correct": [
+        "buyPercent",
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "selected",
+        "sellPercent",
+        "water",
+        "wealth"
       ],
       "filled": [
+        "buyPercent",
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "selected",
+        "sellPercent",
+        "water",
+        "wealth"
       ]
     },
     "isdoraijung/artissaa/signal-booster-1.jpg": {
@@ -4526,12 +5704,26 @@
     "isdoraijung/atverd-fush-x/galaxy-map-1.jpg": {
       "type": "correct",
       "correct": [
+        "buyPercent",
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "selected",
+        "sellPercent",
+        "wealth"
       ],
       "filled": [
+        "buyPercent",
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "selected",
+        "sellPercent",
+        "wealth"
       ]
     },
     "isdoraijung/atverd-fush-x/signal-booster-1.jpg": {
@@ -4550,8 +5742,24 @@
     },
     "isdoraijung/ciktossi/galaxy-map-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "buyPercent",
+        "dissonant",
+        "dominantLifeform",
+        "selected",
+        "sellPercent",
+        "stellarClass",
+        "water"
+      ],
+      "filled": [
+        "buyPercent",
+        "dissonant",
+        "dominantLifeform",
+        "selected",
+        "sellPercent",
+        "stellarClass",
+        "water"
+      ]
     },
     "isdoraijung/ciktossi/signal-booster-1.jpg": {
       "type": "correct",
@@ -4570,12 +5778,28 @@
     "isdoraijung/duplanesj/galaxy-map-1.jpg": {
       "type": "correct",
       "correct": [
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "selected",
+        "sellPercent",
+        "water",
+        "wealth"
       ],
       "filled": [
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "selected",
+        "sellPercent",
+        "water",
+        "wealth"
       ]
     },
     "isdoraijung/duplanesj/signal-booster-1.jpg": {
@@ -4595,12 +5819,28 @@
     "isdoraijung/gavelses/galaxy-map-1.jpg": {
       "type": "correct",
       "correct": [
+        "buyPercent",
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "economy",
+        "galaxy",
+        "sellPercent",
+        "stellarClass",
+        "water",
+        "wealth"
       ],
       "filled": [
+        "buyPercent",
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "economy",
+        "galaxy",
+        "sellPercent",
+        "stellarClass",
+        "water",
+        "wealth"
       ]
     },
     "isdoraijung/gavelses/signal-booster-1.jpg": {
@@ -4620,10 +5860,18 @@
     "isdoraijung/gissokjah/galaxy-map-1.jpg": {
       "type": "correct",
       "correct": [
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "galaxy",
+        "selected",
+        "water"
       ],
       "filled": [
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "galaxy",
+        "selected",
+        "water"
       ]
     },
     "isdoraijung/gissokjah/signal-booster-1.jpg": {
@@ -4642,8 +5890,20 @@
     },
     "isdoraijung/iorerins/galaxy-map-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "buyPercent",
+        "dissonant",
+        "selected",
+        "sellPercent",
+        "water"
+      ],
+      "filled": [
+        "buyPercent",
+        "dissonant",
+        "selected",
+        "sellPercent",
+        "water"
+      ]
     },
     "isdoraijung/iorerins/signal-booster-1.jpg": {
       "type": "correct",
@@ -4662,12 +5922,32 @@
     "isdoraijung/kabindbi/galaxy-map-1.jpg": {
       "type": "correct",
       "correct": [
+        "buyPercent",
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "selected",
+        "sellPercent",
+        "stellarClass",
+        "water",
+        "wealth"
       ],
       "filled": [
+        "buyPercent",
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "selected",
+        "sellPercent",
+        "stellarClass",
+        "water",
+        "wealth"
       ]
     },
     "isdoraijung/kabindbi/signal-booster-1.jpg": {
@@ -4687,12 +5967,28 @@
     "isdoraijung/krifik-viii/galaxy-map-1.jpg": {
       "type": "correct",
       "correct": [
+        "buyPercent",
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "selected",
+        "water",
+        "wealth"
       ],
       "filled": [
+        "buyPercent",
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "selected",
+        "water",
+        "wealth"
       ]
     },
     "isdoraijung/krifik-viii/signal-booster-1.jpg": {
@@ -4712,12 +6008,18 @@
     "isdoraijung/leysan-i/galaxy-map-1.jpg": {
       "type": "correct",
       "correct": [
+        "buyPercent",
         "coreDistanceLy",
-        "galaxy"
+        "galaxy",
+        "selected",
+        "sellPercent"
       ],
       "filled": [
+        "buyPercent",
         "coreDistanceLy",
-        "galaxy"
+        "galaxy",
+        "selected",
+        "sellPercent"
       ]
     },
     "isdoraijung/leysan-i/signal-booster-1.jpg": {
@@ -4737,12 +6039,30 @@
     "isdoraijung/liarver-uyi/galaxy-map-1.jpg": {
       "type": "correct",
       "correct": [
+        "buyPercent",
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "selected",
+        "sellPercent",
+        "water",
+        "wealth"
       ],
       "filled": [
+        "buyPercent",
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "selected",
+        "sellPercent",
+        "water",
+        "wealth"
       ]
     },
     "isdoraijung/liarver-uyi/signal-booster-1.jpg": {
@@ -4762,12 +6082,22 @@
     "isdoraijung/malaste-etsu-xviii/galaxy-map-1.jpg": {
       "type": "correct",
       "correct": [
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "water"
       ],
       "filled": [
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "water"
       ]
     },
     "isdoraijung/malaste-etsu-xviii/signal-booster-1.jpg": {
@@ -4788,11 +6118,25 @@
       "type": "correct",
       "correct": [
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "economy",
+        "galaxy",
+        "selected",
+        "sellPercent",
+        "stellarClass",
+        "water",
+        "wealth"
       ],
       "filled": [
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "economy",
+        "galaxy",
+        "selected",
+        "sellPercent",
+        "stellarClass",
+        "water",
+        "wealth"
       ]
     },
     "isdoraijung/miqviste/signal-booster-1.jpg": {
@@ -4812,12 +6156,24 @@
     "isdoraijung/nalagdursk/galaxy-map-1.jpg": {
       "type": "correct",
       "correct": [
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "selected",
+        "sellPercent",
+        "wealth"
       ],
       "filled": [
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "selected",
+        "sellPercent",
+        "wealth"
       ]
     },
     "isdoraijung/nalagdursk/signal-booster-1.jpg": {
@@ -4837,12 +6193,30 @@
     "isdoraijung/niminna/galaxy-map-1.jpg": {
       "type": "correct",
       "correct": [
+        "buyPercent",
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "economy",
+        "galaxy",
+        "selected",
+        "sellPercent",
+        "stellarClass",
+        "water",
+        "wealth"
       ],
       "filled": [
+        "buyPercent",
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "economy",
+        "galaxy",
+        "selected",
+        "sellPercent",
+        "stellarClass",
+        "water",
+        "wealth"
       ]
     },
     "isdoraijung/niminna/signal-booster-1.jpg": {
@@ -4862,12 +6236,32 @@
     "isdoraijung/ofastr/galaxy-map-1.jpg": {
       "type": "correct",
       "correct": [
+        "buyPercent",
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "selected",
+        "sellPercent",
+        "stellarClass",
+        "water",
+        "wealth"
       ],
       "filled": [
+        "buyPercent",
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "selected",
+        "sellPercent",
+        "stellarClass",
+        "water",
+        "wealth"
       ]
     },
     "isdoraijung/ofastr/signal-booster-1.jpg": {
@@ -4887,12 +6281,30 @@
     "isdoraijung/puoleis-aiki-xvi/galaxy-map-1.jpg": {
       "type": "correct",
       "correct": [
+        "buyPercent",
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "sellPercent",
+        "stellarClass",
+        "water",
+        "wealth"
       ],
       "filled": [
+        "buyPercent",
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "sellPercent",
+        "stellarClass",
+        "water",
+        "wealth"
       ]
     },
     "isdoraijung/puoleis-aiki-xvi/signal-booster-1.jpg": {
@@ -4912,12 +6324,28 @@
     "isdoraijung/rosmhova/galaxy-map-1.jpg": {
       "type": "correct",
       "correct": [
+        "buyPercent",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "economy",
+        "galaxy",
+        "selected",
+        "sellPercent",
+        "stellarClass",
+        "water",
+        "wealth"
       ],
       "filled": [
+        "buyPercent",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "economy",
+        "galaxy",
+        "selected",
+        "sellPercent",
+        "stellarClass",
+        "water",
+        "wealth"
       ]
     },
     "isdoraijung/rosmhova/signal-booster-1.jpg": {
@@ -4936,8 +6364,28 @@
     },
     "isdoraijung/rumerka-vi/galaxy-map-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "buyPercent",
+        "conflict",
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "selected",
+        "sellPercent",
+        "water",
+        "wealth"
+      ],
+      "filled": [
+        "buyPercent",
+        "conflict",
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "selected",
+        "sellPercent",
+        "water",
+        "wealth"
+      ]
     },
     "isdoraijung/rumerka-vi/signal-booster-1.jpg": {
       "type": "correct",
@@ -4956,12 +6404,30 @@
     "isdoraijung/ruosfe-ussa-xiv/galaxy-map-1.jpg": {
       "type": "correct",
       "correct": [
+        "buyPercent",
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "sellPercent",
+        "stellarClass",
+        "water",
+        "wealth"
       ],
       "filled": [
+        "buyPercent",
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "sellPercent",
+        "stellarClass",
+        "water",
+        "wealth"
       ]
     },
     "isdoraijung/ruosfe-ussa-xiv/signal-booster-1.jpg": {
@@ -4980,8 +6446,24 @@
     },
     "isdoraijung/tuyperg-ichiu/galaxy-map-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "conflict",
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "selected",
+        "stellarClass",
+        "water"
+      ],
+      "filled": [
+        "conflict",
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "selected",
+        "stellarClass",
+        "water"
+      ]
     },
     "isdoraijung/tuyperg-ichiu/signal-booster-1.jpg": {
       "type": "correct",
@@ -5000,12 +6482,16 @@
     "isdoraijung/uellee-x/galaxy-map-1.jpg": {
       "type": "correct",
       "correct": [
-        "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "galaxy",
+        "selected",
+        "water"
       ],
       "filled": [
-        "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "galaxy",
+        "selected",
+        "water"
       ]
     },
     "isdoraijung/uellee-x/signal-booster-1.jpg": {
@@ -5025,12 +6511,28 @@
     "isdoraijung/veaush/galaxy-map-1.jpg": {
       "type": "correct",
       "correct": [
+        "buyPercent",
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "selected",
+        "water",
+        "wealth"
       ],
       "filled": [
+        "buyPercent",
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "selected",
+        "water",
+        "wealth"
       ]
     },
     "isdoraijung/veaush/signal-booster-1.jpg": {
@@ -5050,12 +6552,24 @@
     "isdoraijung/yebrinn-obos/galaxy-map-1.jpg": {
       "type": "correct",
       "correct": [
+        "buyPercent",
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "economy",
+        "galaxy",
+        "selected",
+        "sellPercent",
+        "wealth"
       ],
       "filled": [
+        "buyPercent",
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "economy",
+        "galaxy",
+        "selected",
+        "sellPercent",
+        "wealth"
       ]
     },
     "isdoraijung/yebrinn-obos/signal-booster-1.jpg": {
@@ -5075,12 +6589,28 @@
     "isdoraijung/yeklusa-gobor-xvi/galaxy-map-1.jpg": {
       "type": "correct",
       "correct": [
+        "buyPercent",
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "sellPercent",
+        "water",
+        "wealth"
       ],
       "filled": [
+        "buyPercent",
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "sellPercent",
+        "water",
+        "wealth"
       ]
     },
     "isdoraijung/yeklusa-gobor-xvi/signal-booster-1.jpg": {
@@ -5100,12 +6630,16 @@
     "isdoraijung/yosigognu/galaxy-map-1.jpg": {
       "type": "correct",
       "correct": [
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "galaxy",
+        "selected"
       ],
       "filled": [
+        "conflict",
         "coreDistanceLy",
-        "galaxy"
+        "galaxy",
+        "selected"
       ]
     },
     "isdoraijung/yosigognu/signal-booster-1.jpg": {
@@ -5126,11 +6660,19 @@
       "type": "correct",
       "correct": [
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "water"
       ],
       "filled": [
         "coreDistanceLy",
-        "galaxy"
+        "dissonant",
+        "dominantLifeform",
+        "economy",
+        "galaxy",
+        "water"
       ]
     },
     "odyalutai/ohlsusk/signal-booster-1.jpg": {

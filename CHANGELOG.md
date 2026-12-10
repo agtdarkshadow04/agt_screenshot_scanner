@@ -34,12 +34,19 @@ minor version, and everything else the patch version (VER-7).
   screenshots the templates are cut from, reads 105 of 107 and all 103. The templates
   are a separate file (`public/glyphs/templates.json`, CC0 1.0 for the contributors' rights; the glyph designs are
   Hello Games'), fetched at run time.
-- **Text recognizer** (not yet on the page): the galaxy under the photo mode glyph strip and on the galaxy map, and
-  the distance to the galaxy's core. A small neural network trained on the test corpus reads each character, and a
-  closed list (the corpus's galaxies, `src/lib/vocabulary.ts`) or a format constrains what a line may say, so a value
-  is read only when it clearly beats every other allowed value, otherwise it stays missing. With each system's
-  screenshots held out of training (5 folds), it reads 93 of 119 galaxy-map galaxies (83 confirmed), 98 of 117 core
-  distances (90 confirmed) and 103 of 107 photo mode galaxies (94 confirmed), none wrong, and no line reads a value
-  once its own is taken out of the list. Lines whose letters run together, as on the Xbox captures of the galaxy map,
-  stay missing. The model is a separate pair of files (`public/recognizer/`, CC0 1.0 for the contributors' rights; it
-  is trained on Hello Games' typeface), fetched at run time.
+- **Text recognizer** (not yet on the page): the galaxy under the photo mode glyph strip and on the galaxy map, the
+  distance to the galaxy's core, and the galaxy map's system panel: whether it shows the current or a visited system,
+  the stellar class, water and dissonance, the dominant lifeform, the economy, its wealth and the sell and buy
+  percentages, and the conflict level. A small neural network trained on the test corpus reads each character, and a
+  closed list compiled from the corpus (`src/lib/vocabulary.ts`) or a format constrains what a line may say, so a
+  value is read only when it clearly beats every other allowed value, otherwise it stays missing; numbers need every
+  digit strong and the characters around them firm. With each system's screenshots held out of training (5 folds),
+  none of these reads a wrong value, and no line reads a value once its own is taken out of the list. Held out, it
+  reads 95 of 119 galaxy-map galaxies (81 confirmed), 99 of 117 core distances (32 confirmed), 87 of 119 panel
+  titles (35 confirmed), 38 of 118 stellar classes (1 confirmed), 91 of 119 water and dissonance flags (67
+  confirmed), 79 of 107 lifeforms (26 confirmed), 98 of 103 economies (76 confirmed), 78 of 103 wealth levels (21
+  confirmed), 55 sell and 39 buy percentages of 118 (18 and 7 confirmed), 91 of 103 conflict levels (72 confirmed)
+  and 103 of 107 photo mode galaxies (93 confirmed). The system's name and region are not read yet. Lines whose
+  letters run together, as on the Xbox captures of the galaxy map, stay missing. The model is a separate pair of files
+  (`public/recognizer/`, CC0 1.0 for the contributors' rights; it is trained on Hello Games' typeface), fetched at run
+  time.
