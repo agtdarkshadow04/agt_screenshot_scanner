@@ -42,10 +42,10 @@ minor version, and everything else the patch version (VER-7).
   value is read only when it clearly beats every other allowed value, otherwise it stays missing; numbers need every
   digit strong and the characters around them firm. With each system's screenshots held out of training (5 folds),
   none of these reads a wrong value, and no line reads a value once its own is taken out of the list. Held out, it
-  reads 95 of 119 galaxy-map galaxies (81 confirmed), 99 of 117 core distances (32 confirmed), 87 of 119 panel
-  titles (35 confirmed), 38 of 118 stellar classes (1 confirmed), 91 of 119 water and dissonance flags (67
+  reads 95 of 119 galaxy-map galaxies (81 confirmed), 98 of 117 core distances (32 confirmed), 87 of 119 panel
+  titles (35 confirmed), 37 of 118 stellar classes (1 confirmed), 91 of 119 water and dissonance flags (67
   confirmed), 79 of 107 lifeforms (26 confirmed), 98 of 103 economies (76 confirmed), 78 of 103 wealth levels (21
-  confirmed), 55 sell and 39 buy percentages of 118 (18 and 7 confirmed), 91 of 103 conflict levels (72 confirmed)
+  confirmed), 55 sell and 42 buy percentages of 118 (6 and 4 confirmed), 91 of 103 conflict levels (72 confirmed)
   and 103 of 107 photo mode galaxies (93 confirmed). The system's name and region are not read yet. Lines whose
   letters run together, as on the Xbox captures of the galaxy map, stay missing. The model is a separate pair of files
   (`public/recognizer/`, CC0 1.0 for the contributors' rights; it is trained on Hello Games' typeface), fetched at run

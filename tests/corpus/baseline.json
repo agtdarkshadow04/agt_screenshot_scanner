@@ -3,7 +3,7 @@
   "fillRate": {
     "pc-1920x1080": 0.669154,
     "pc-1920x1200": 0.548523,
-    "pc-2560x1440": 0.408238,
+    "pc-2560x1440": 0.408759,
     "xbox-1920x1080": 0.494949
   },
   "screenshots": {
@@ -2985,6 +2985,7 @@
     "hyades/agt-ivelis-htf/galaxy-map-1.jpg": {
       "type": "correct",
       "correct": [
+        "buyPercent",
         "coreDistanceLy",
         "dissonant",
         "galaxy",
@@ -2993,6 +2994,7 @@
         "water"
       ],
       "filled": [
+        "buyPercent",
         "coreDistanceLy",
         "dissonant",
         "galaxy",
