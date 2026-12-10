@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, it } from 'node:test';
 import { scanScreenshot, type ScreenType } from '../../src/lib/scanner';
-import { BASELINE_FILE, loadTemplates, lockedCommit } from './corpus';
+import { BASELINE_FILE, loadRecognizer, loadTemplates, lockedCommit } from './corpus';
 import { decodeScreenshot } from './decode';
 import { checkResults, runCase, type Baseline, type Case, type ExpectedEntry } from './harness';
 
@@ -37,10 +37,10 @@ describe('screenshot fixtures', () => {
   });
 
   it('read as the baseline records, with no wrong type and no wrong value', () => {
-    const templates = loadTemplates();
+    const reading = { templates: loadTemplates(), recognizer: loadRecognizer() };
     const results = fixtures.screenshots.map((shot) => {
       const testCase: Case = { path: shot.path, setup: shot.setup, screenType: shot.screenType, expected: shot.expected };
-      return runCase(testCase, decodeScreenshot(join(DIR, shot.path)), templates);
+      return runCase(testCase, decodeScreenshot(join(DIR, shot.path)), reading);
     });
     for (const result of results) {
       assert.notEqual(result.type, 'wrong', result.path);

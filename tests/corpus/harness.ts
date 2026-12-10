@@ -1,7 +1,7 @@
 // The corpus harness (docs/PLAN.md §10): runs the reading pipeline on a screenshot, compares what it read with the
 // corpus's expected values, sums the outcomes per setup, screen type and field, and checks them against the targets
 // and the recorded baseline. `run.ts` drives it over the whole corpus, `fixtures.test.ts` over the fixtures.
-import { scanScreenshot, type FieldValue, type LocationTemplates, type RgbaImage, type ScreenType } from '../../src/lib/scanner';
+import { scanScreenshot, type FieldValue, type RgbaImage, type ScanOptions, type ScreenType } from '../../src/lib/scanner';
 
 /** A screenshot's entry in its system's `expected.json`: the fields it shows, those it hides, and a note for people. */
 export interface ExpectedEntry {
@@ -64,11 +64,11 @@ export function expectedFields(entry: ExpectedEntry): string[] {
  * Reads one screenshot as the app would. When detection asks for the type, the player picks the true one, so the
  * fields are still read; a wrong type keeps what was read under it.
  */
-export function runCase(testCase: Case, image: RgbaImage, templates?: LocationTemplates): CaseResult {
-  let result = scanScreenshot(image, { templates });
+export function runCase(testCase: Case, image: RgbaImage, reading: Omit<ScanOptions, 'screenType'> = {}): CaseResult {
+  let result = scanScreenshot(image, reading);
   const type: TypeOutcome =
     result.screenType === null ? 'asked' : result.screenType === testCase.screenType ? 'correct' : 'wrong';
-  if (type === 'asked') result = scanScreenshot(image, { screenType: testCase.screenType, templates });
+  if (type === 'asked') result = scanScreenshot(image, { ...reading, screenType: testCase.screenType });
   const fields: Record<string, FieldOutcome> = {};
   for (const field of expectedFields(testCase.expected)) {
     const reading = result.fields[field];

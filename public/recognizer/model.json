@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "glyphSize": 16,
+  "inputs": 260,
+  "layers": [
+    96,
+    64,
+    38
+  ],
+  "charset": "(),0123456789CEGHILOYacdegijlmnorstuxy",
+  "sha256": "a6d1b1cbe4903fe7239d98eeb4cf387e47ddaae436c2af5e071338f817f6c959",
+  "licence": "CC0 1.0 for the contributors' rights in the screenshots it was trained on (public/recognizer/LICENSE). The game font is Hello Games' (No Man's Sky). Trained on the agt_screenshot_scanner_corpus screenshots by tools/train/."
+}

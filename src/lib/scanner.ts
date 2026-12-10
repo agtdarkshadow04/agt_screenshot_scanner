@@ -1,18 +1,31 @@
 // The reading pipeline's entry point (docs/PLAN.md §5). Framework-free: it runs in a Web Worker in the browser and in
 // plain Node in the tests and the corpus harness (`tests/corpus/`). It detects the screen type and locates its
 // landmarks (step 4), then reads the fields of the screens it knows: the portal address in photo mode and the
-// coordinates on a signal booster (step 5). Text fields come with steps 6 and 7.
+// coordinates on a signal booster (step 5), and with the text recognizer the galaxy (photo mode and galaxy map) and
+// the distance to the galaxy's core (step 6). The other text fields follow.
 import { detectScreen } from './detect/detect';
 import type { Landmarks } from './detect/landmarks';
 import { checkImage, type Box, type RgbaImage } from './image/rgba';
 import { readCoordinates } from './location/coordinates';
 import { readPortalAddress } from './location/glyphs';
 import type { LocationTemplates } from './location/templates';
+import { classifyLine } from './recognizer/decode';
+import {
+  coreGalaxyTexts,
+  coreLineBox,
+  lineIn,
+  photoGalaxyBox,
+  photoGalaxyTexts,
+  readDistance,
+  readGalaxy,
+} from './recognizer/galaxy';
+import type { Recognizer } from './recognizer/model';
 import type { ScreenType } from './screenTypes';
 
 export { SCREEN_TYPES, type ScreenType } from './screenTypes';
 export type { RgbaImage } from './image/rgba';
 export { parseTemplates, type LocationTemplates } from './location/templates';
+export { parseRecognizer, type Recognizer } from './recognizer/model';
 
 /** The value of a field a screen shows, as the corpus's `expected.json` writes it. */
 export type FieldValue = string | number | boolean | string[];
@@ -48,6 +61,11 @@ export interface ScanOptions {
    * or reads: it is never bundled). Without them the portal address and the coordinates are left missing.
    */
   templates?: LocationTemplates;
+  /**
+   * The text recognizer (`parseRecognizer()` on public/recognizer/model.json and model.bin, fetched or read by the
+   * caller like the templates). Without it the text fields are left missing.
+   */
+  recognizer?: Recognizer;
 }
 
 /** Reads one screenshot. */
@@ -57,10 +75,11 @@ export function scanScreenshot(image: RgbaImage, options: ScanOptions = {}): Sca
   return { screenType, confirmed, landmarks, fields: landmarks ? readFields(image, landmarks, options) : {} };
 }
 
-function readFields(image: RgbaImage, landmarks: Landmarks, { templates }: ScanOptions): ScanResult['fields'] {
+function readFields(image: RgbaImage, landmarks: Landmarks, { templates, recognizer }: ScanOptions): ScanResult['fields'] {
   const fields: ScanResult['fields'] = {};
-  if (!templates) return fields;
   const anchors = landmarks.anchors;
+  if (recognizer) readText(image, landmarks, recognizer, fields);
+  if (!templates) return fields;
   if (landmarks.screenType === 'photo-mode') {
     const cells = Array.from({ length: 12 }, (_, i) => anchors[`glyph${i}`]).filter((b): b is Box => !!b);
     const portal = readPortalAddress(image, cells, templates);
@@ -71,4 +90,26 @@ function readFields(image: RgbaImage, landmarks: Landmarks, { templates }: ScanO
     if (coordinates) fields.coordinates = { value: coordinates.value, status: coordinates.status };
   }
   return fields;
+}
+
+function readText(image: RgbaImage, landmarks: Landmarks, recognizer: Recognizer, fields: ScanResult['fields']): void {
+  const anchors = landmarks.anchors;
+  const read = (box: Box | null) => {
+    const line = lineIn(image, box);
+    return line && line.glyphs.length ? classifyLine(recognizer, line) : null;
+  };
+  if (landmarks.screenType === 'photo-mode') {
+    const cells = Array.from({ length: 12 }, (_, i) => anchors[`glyph${i}`]).filter((b): b is Box => !!b);
+    const line = read(photoGalaxyBox(image, cells));
+    const galaxy = line && readGalaxy(line, photoGalaxyTexts);
+    if (galaxy) fields.galaxy = galaxy;
+  }
+  if (landmarks.screenType === 'galaxy-map') {
+    const core = anchors.core && read(coreLineBox(image, anchors.core));
+    const galaxy = core && readGalaxy(core, coreGalaxyTexts);
+    if (galaxy) fields.galaxy = galaxy;
+    const distance = anchors.distance && read(coreLineBox(image, anchors.distance));
+    const ly = distance && readDistance(distance);
+    if (ly) fields.coreDistanceLy = ly;
+  }
 }
