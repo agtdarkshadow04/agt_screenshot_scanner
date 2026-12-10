@@ -43,6 +43,7 @@ describe('text recognizer', () => {
     assert.throws(() => parseRecognizer({ ...manifest, inputs: 10 }, bytes), /features/);
     assert.throws(() => parseRecognizer({ ...manifest, charset: 'ab' }, bytes), /character set/);
     assert.throws(() => parseRecognizer({ ...manifest, charset: 'aab' }, bytes), /character set/);
+    assert.equal(parseRecognizer({ ...manifest, charset: 'a\u{1F600}b' }, bytes).charset, 'a\u{1F600}b');
     assert.throws(() => parseRecognizer(manifest, bytes.subarray(4)), /wrong size/);
   });
 

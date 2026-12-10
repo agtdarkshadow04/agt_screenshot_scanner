@@ -58,7 +58,8 @@ export function parseRecognizer(manifest: unknown, weights: ArrayBuffer | Uint8A
     throw new Error('The model has no valid layers.');
   }
   const charset = m.charset;
-  if (typeof charset !== 'string' || [...charset].length !== m.layers[m.layers.length - 1] || new Set(charset).size !== charset.length) {
+  const chars = typeof charset === 'string' ? [...charset] : [];
+  if (typeof charset !== 'string' || chars.length !== m.layers[m.layers.length - 1] || new Set(chars).size !== chars.length) {
     throw new Error('The character set does not match the output layer.');
   }
   const bytes = weights instanceof Uint8Array ? weights : new Uint8Array(weights);

@@ -6,6 +6,9 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, it } from 'node:test';
 import { scanScreenshot, type ScreenType } from '../../src/lib/scanner';
+import { classifyLine } from '../../src/lib/recognizer/decode';
+import { coreGalaxyTexts, coreLineBox, lineIn, photoGalaxyBox, photoGalaxyTexts, readGalaxy } from '../../src/lib/recognizer/galaxy';
+import { GALAXIES } from '../../src/lib/vocabulary';
 import { BASELINE_FILE, loadRecognizer, loadTemplates, lockedCommit } from './corpus';
 import { decodeScreenshot } from './decode';
 import { checkResults, runCase, type Baseline, type Case, type ExpectedEntry } from './harness';
@@ -80,6 +83,25 @@ describe('screenshot fixtures', () => {
       assert.equal(scanScreenshot(image).fields.coreDistanceLy, undefined, shot.path);
     }
     assert.ok(read >= 14, `${read} read`);
+  });
+
+  it('read no galaxy once their own is taken out of the list', () => {
+    const recognizer = loadRecognizer();
+    let lines = 0;
+    for (const shot of fixtures.screenshots) {
+      if (shot.screenType !== 'photo-mode' && shot.screenType !== 'galaxy-map') continue;
+      const image = decodeScreenshot(join(DIR, shot.path));
+      const anchors = scanScreenshot(image).landmarks?.anchors ?? {};
+      const [box, texts] = shot.screenType === 'photo-mode'
+        ? [photoGalaxyBox(image, Array.from({ length: 12 }, (_, i) => anchors[`glyph${i}`]).filter((b) => !!b)), photoGalaxyTexts]
+        : [anchors.core ? coreLineBox(image, anchors.core) : null, coreGalaxyTexts];
+      const line = lineIn(image, box);
+      if (!line?.glyphs.length) continue;
+      lines += 1;
+      const others = GALAXIES.filter((g) => g !== shot.expected.galaxy);
+      assert.equal(readGalaxy(classifyLine(recognizer, line), texts, others), null, shot.path);
+    }
+    assert.ok(lines >= 8, `${lines} lines`);
   });
 
   it('are the corpus files as recorded, listed once each', () => {

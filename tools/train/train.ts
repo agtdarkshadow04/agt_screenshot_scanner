@@ -170,11 +170,11 @@ async function main(): Promise<void> {
       counts.set(e.field.name, c);
       const classified = e.line && classifyLine(model, e.line);
       const reading = classified && e.field.read(classified);
-    const unknown = classified && e.field.readUnknown?.(classified, e.value);
-    if (unknown) {
-      unknowns += 1;
-      wrongs.push(`  read without its value in the list: ${e.path} ${e.field.field} ${String(e.value)} read ${String(unknown.value)} (${unknown.status})`);
-    }
+      const unknown = classified && e.field.readUnknown?.(classified, e.value);
+      if (unknown) {
+        unknowns += 1;
+        wrongs.push(`  read without its value in the list: ${e.path} ${e.field.field} ${String(e.value)} read ${String(unknown.value)} (${unknown.status})`);
+      }
       if (process.env.TRAIN_DEBUG && !reading) {
         const texts = e.field.texts(e.value) ?? [];
         const why = !e.line ? 'no line' : texts.map((t) => {
@@ -199,7 +199,12 @@ async function main(): Promise<void> {
     process.stdout.write(`${name} held out: ${c.confirmed} confirmed, ${c.read} read, ${c.missing} missing, ${c.wrong} wrong\n`);
   }
   process.stdout.write(`closed lists without the expected value: ${unknowns} read (must be 0)\n`);
-  if (wrongs.length) process.stdout.write(`${wrongs.join('\n')}\n`);
+  if (wrongs.length) {
+    // A wrong reading or a value read from a list without it means the model names values it should not: never ship it.
+    process.stderr.write(`${wrongs.join('\n')}\nNot written: held out, every reading must be right or missing, and no line may read a value missing from its list.\n`);
+    process.exitCode = 1;
+    return;
+  }
 
   // The model on every system.
   const final = models[FOLDS];
