@@ -162,13 +162,18 @@ runs in a Web Worker in the browser (`worker-src 'self'`, bundled by Vite) and i
 The browser decodes the image with `createImageBitmap()` and `OffscreenCanvas`. The tests decode it with pure-JS
 decoders (`jpeg-js`, `pngjs`), dev dependencies only.
 
-1. **Normalize.** Read the size, guess the UI scale from the resolution, and work in a copy scaled to a common
-   height.
-2. **Detect the screen type** (Auto). A small classifier on a 64×36 thumbnail picks the likely type, trained on
-   the corpus. Then the type is confirmed by its **landmarks**: the highlighted DISCOVERIES or LOG tab, the guide's
-   "OBJECTIVES" heading, the photo mode glyph strip, the booster's "Signal Booster" label, the visor frame, the
-   galaxy map's spiral icon. No confirmation means the app asks the player to choose the type. A type chosen in
-   the dropdown skips the classifier but still needs its landmarks.
+1. **Normalize.** Read the size and the UI scale: one HUD unit is `min(width / 1920, height / 1080)` pixels, and
+   every landmark window and size is measured in HUD units, so no scaled copy is needed.
+2. **Detect the screen type** (Auto). A softmax classifier on the 64×36 area thumbnail (pooled to 32×18 RGB),
+   trained on the corpus by `npm run train:classifier`, ranks the types. At most three candidates with a
+   probability of at least 5 % are tried in turn, and the first one its **landmarks** confirm wins: the
+   highlighted DISCOVERIES tab or the guide's LOG tab (told apart by the tab's shape), the photo mode glyph strip
+   with the galaxy name under it, the booster's title and its coordinates line with four colon pairs, the visor's
+   two orange lines, the galaxy map's "Galactic Core" and distance lines or its spiral with the text under it.
+   `trade-terminal` and `system-view` have no landmark yet, so they are never confirmed. No confirmation, or an
+   image under 640×360, means the app asks the player to choose the type. A type chosen in the dropdown skips the
+   classifier but still needs its landmarks. The classifier only orders the checks: over the 1151 corpus
+   screenshots at the step 4 lock, the landmarks accept 1103 of their own type and none of another.
 3. **Locate the panel.** Fields are cropped relative to the landmarks found, not at fixed pixel positions, so
    other resolutions, aspect ratios and HUD scales work. A player whose layout is not recognized can drag the
    crop boxes into place once; the app keeps that as a **layout profile** for that resolution in `localStorage`.

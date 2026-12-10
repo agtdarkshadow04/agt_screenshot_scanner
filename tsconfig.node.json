@@ -13,8 +13,9 @@
     "strict": true,
     "types": ["node"],
     "noUnusedLocals": true,
-    "noUnusedParameters": true
+    "noUnusedParameters": true,
+    "resolveJsonModule": true
   },
-  "include": ["vite.config.ts", "playwright.config.ts", "tests/e2e", "tests/corpus"]
+  "include": ["vite.config.ts", "playwright.config.ts", "tests/e2e", "tests/corpus", "tools"]
 }
 
