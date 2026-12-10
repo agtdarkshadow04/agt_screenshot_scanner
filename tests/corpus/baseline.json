@@ -6,5 +6,3471 @@
     "pc-2560x1440": 0,
     "xbox-1920x1080": 0
   },
-  "screenshots": {}
+  "screenshots": {
+    "eissentam/agt-osukagoy-etf/analysis-visor-1.png": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "eissentam/agt-osukagoy-etf/discoveries-1.png": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "eissentam/agt-osukagoy-etf/galaxy-map-1.png": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "eissentam/agt-osukagoy-etf/photo-mode-1.png": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "eissentam/anonom-ahik-xiv/analysis-visor-1.png": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "eissentam/anonom-ahik-xiv/discoveries-1.png": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "eissentam/anonom-ahik-xiv/galaxy-map-1.png": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "eissentam/anonom-ahik-xiv/photo-mode-1.png": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "eissentam/derbent-mon/analysis-visor-1.png": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "eissentam/derbent-mon/discoveries-1.png": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "eissentam/derbent-mon/galaxy-map-1.png": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "eissentam/derbent-mon/photo-mode-1.png": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "eissentam/derbent-mon/photo-mode-2.png": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "eissentam/kazumio-wuh/analysis-visor-1.png": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "eissentam/kazumio-wuh/discoveries-1.png": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "eissentam/kazumio-wuh/galaxy-map-1.png": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "eissentam/kazumio-wuh/photo-mode-1.png": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "eissentam/ledaniv/analysis-visor-1.png": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "eissentam/ledaniv/discoveries-1.png": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "eissentam/ledaniv/galaxy-map-1.png": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "eissentam/ledaniv/photo-mode-1.png": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "eissentam/ledaniv/photo-mode-2.png": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "eissentam/libiro/analysis-visor-1.png": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "eissentam/libiro/discoveries-1.png": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "eissentam/libiro/galaxy-map-1.png": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "eissentam/libiro/photo-mode-1.png": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "eissentam/libiro/photo-mode-2.png": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "eissentam/liniation/analysis-visor-1.png": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "eissentam/liniation/discoveries-1.png": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "eissentam/liniation/galaxy-map-1.png": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "eissentam/liniation/photo-mode-1.png": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "eissentam/liniation/photo-mode-2.png": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "eissentam/medneu/analysis-visor-1.png": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "eissentam/medneu/discoveries-1.png": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "eissentam/medneu/galaxy-map-1.png": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "eissentam/medneu/photo-mode-1.png": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "eissentam/medneu/photo-mode-2.png": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "eissentam/michiz/analysis-visor-1.png": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "eissentam/michiz/discoveries-1.png": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "eissentam/michiz/galaxy-map-1.png": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "eissentam/michiz/photo-mode-1.png": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "eissentam/oakehar-jer/analysis-visor-1.png": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "eissentam/oakehar-jer/discoveries-1.png": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "eissentam/oakehar-jer/galaxy-map-1.png": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "eissentam/oakehar-jer/photo-mode-1.png": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "eissentam/rogozh-oku/analysis-visor-1.png": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "eissentam/rogozh-oku/discoveries-1.png": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "eissentam/rogozh-oku/galaxy-map-1.png": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "eissentam/rogozh-oku/photo-mode-1.png": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "eissentam/rogozh-oku/photo-mode-2.png": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "eissentam/satsus-ix/analysis-visor-1.png": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "eissentam/satsus-ix/discoveries-1.png": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "eissentam/satsus-ix/photo-mode-1.png": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "eissentam/sukihamur-ii/analysis-visor-1.png": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "eissentam/sukihamur-ii/discoveries-1.png": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "eissentam/sukihamur-ii/galaxy-map-1.png": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "eissentam/sukihamur-ii/photo-mode-1.png": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "eissentam/tiemengc/analysis-visor-1.png": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "eissentam/tiemengc/discoveries-1.png": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "eissentam/tiemengc/galaxy-map-1.png": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "eissentam/tiemengc/photo-mode-1.png": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "eissentam/tiemengc/photo-mode-2.png": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "eissentam/toyevsk-detas/analysis-visor-1.png": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "eissentam/toyevsk-detas/discoveries-1.png": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "eissentam/toyevsk-detas/galaxy-map-1.png": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "eissentam/toyevsk-detas/photo-mode-1.png": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "eissentam/toyevsk-detas/photo-mode-2.png": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "eissentam/uefuku/analysis-visor-1.png": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "eissentam/uefuku/discoveries-1.png": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "eissentam/uefuku/galaxy-map-1.png": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "eissentam/uefuku/photo-mode-1.png": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "eissentam/uefuku/photo-mode-2.png": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "eissentam/ushino-ebig-vi/analysis-visor-1.png": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "eissentam/ushino-ebig-vi/discoveries-1.png": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "eissentam/ushino-ebig-vi/galaxy-map-1.png": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "eissentam/ushino-ebig-vi/photo-mode-1.png": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "eissentam/usmotr/analysis-visor-1.png": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "eissentam/usmotr/discoveries-1.png": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "eissentam/usmotr/galaxy-map-1.png": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "eissentam/usmotr/photo-mode-1.png": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "eissentam/usmotr/photo-mode-2.png": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "eissentam/vinymitas/analysis-visor-1.png": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "eissentam/vinymitas/discoveries-1.png": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "eissentam/vinymitas/galaxy-map-1.png": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "eissentam/vinymitas/photo-mode-1.png": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "eissentam/zumishima/analysis-visor-1.png": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "eissentam/zumishima/discoveries-1.png": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "eissentam/zumishima/galaxy-map-1.png": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "eissentam/zumishima/photo-mode-1.png": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "eissentam/zumishima/photo-mode-2.png": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-admini-ogdon-htf/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-admini-ogdon-htf/discoveries-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-admini-ogdon-htf/discoveries-2.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-admini-ogdon-htf/exploration-guide-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-admini-ogdon-htf/galaxy-map-6.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-admini-ogdon-htf/photo-mode-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-admini-ogdon-htf/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-ahtima-xviii-htf/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-ahtima-xviii-htf/discoveries-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-ahtima-xviii-htf/discoveries-2.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-ahtima-xviii-htf/exploration-guide-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-ahtima-xviii-htf/galaxy-map-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-ahtima-xviii-htf/photo-mode-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-ahtima-xviii-htf/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-almgaen-htf/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-almgaen-htf/discoveries-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-almgaen-htf/discoveries-2.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-almgaen-htf/exploration-guide-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-almgaen-htf/galaxy-map-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-almgaen-htf/photo-mode-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-almgaen-htf/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-amramf-htf/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-amramf-htf/discoveries-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-amramf-htf/discoveries-2.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-amramf-htf/exploration-guide-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-amramf-htf/galaxy-map-6.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-amramf-htf/photo-mode-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-amramf-htf/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-ankanes-htf/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-ankanes-htf/discoveries-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-ankanes-htf/discoveries-2.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-ankanes-htf/exploration-guide-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-ankanes-htf/galaxy-map-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-ankanes-htf/photo-mode-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-ankanes-htf/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-ardveist-htf/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-ardveist-htf/discoveries-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-ardveist-htf/galaxy-map-6.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-ardveist-htf/photo-mode-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-ardveist-htf/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-aruppl-htf/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-aruppl-htf/discoveries-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-aruppl-htf/discoveries-2.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-aruppl-htf/exploration-guide-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-aruppl-htf/galaxy-map-6.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-aruppl-htf/photo-mode-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-aruppl-htf/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-bevais-phantom-i-htf/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-bevais-phantom-i-htf/discoveries-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-bevais-phantom-i-htf/discoveries-2.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-bevais-phantom-i-htf/exploration-guide-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-bevais-phantom-i-htf/photo-mode-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-bevais-phantom-i-htf/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-bevais-phantom-ii-htf/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-bevais-phantom-ii-htf/discoveries-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-bevais-phantom-ii-htf/discoveries-2.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-bevais-phantom-ii-htf/exploration-guide-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-bevais-phantom-ii-htf/photo-mode-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-bevais-phantom-ii-htf/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-bevais-phantom-iii-htf/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-bevais-phantom-iii-htf/discoveries-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-bevais-phantom-iii-htf/discoveries-2.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-bevais-phantom-iii-htf/exploration-guide-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-bevais-phantom-iii-htf/photo-mode-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-bevais-phantom-iii-htf/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-bevais-phantom-iv-htf/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-bevais-phantom-iv-htf/discoveries-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-bevais-phantom-iv-htf/discoveries-2.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-bevais-phantom-iv-htf/exploration-guide-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-bevais-phantom-iv-htf/photo-mode-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-bevais-phantom-iv-htf/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-biogra-idutg-xiv-htf/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-biogra-idutg-xiv-htf/discoveries-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-biogra-idutg-xiv-htf/discoveries-2.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-biogra-idutg-xiv-htf/exploration-guide-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-biogra-idutg-xiv-htf/galaxy-map-6.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-biogra-idutg-xiv-htf/photo-mode-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-biogra-idutg-xiv-htf/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-brordu-htf/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-brordu-htf/discoveries-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-brordu-htf/discoveries-2.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-brordu-htf/exploration-guide-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-brordu-htf/galaxy-map-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-brordu-htf/photo-mode-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-brordu-htf/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-cherle-htf/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-cherle-htf/discoveries-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-cherle-htf/discoveries-2.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-cherle-htf/exploration-guide-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-cherle-htf/galaxy-map-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-cherle-htf/photo-mode-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-cherle-htf/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-dadrafh-hexam-htf/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-dadrafh-hexam-htf/discoveries-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-dadrafh-hexam-htf/discoveries-2.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-dadrafh-hexam-htf/exploration-guide-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-dadrafh-hexam-htf/galaxy-map-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-dadrafh-hexam-htf/photo-mode-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-dadrafh-hexam-htf/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-depotk-htf/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-depotk-htf/discoveries-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-depotk-htf/discoveries-2.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-depotk-htf/exploration-guide-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-depotk-htf/galaxy-map-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-depotk-htf/photo-mode-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-depotk-htf/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-detagitt-htf/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-detagitt-htf/discoveries-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-detagitt-htf/discoveries-2.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-detagitt-htf/exploration-guide-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-detagitt-htf/galaxy-map-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-detagitt-htf/photo-mode-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-detagitt-htf/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-efordse-viii-htf/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-efordse-viii-htf/discoveries-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-efordse-viii-htf/discoveries-2.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-efordse-viii-htf/exploration-guide-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-efordse-viii-htf/galaxy-map-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-efordse-viii-htf/photo-mode-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-efordse-viii-htf/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-eltjars-htf/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-eltjars-htf/discoveries-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-eltjars-htf/discoveries-2.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-eltjars-htf/exploration-guide-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-eltjars-htf/galaxy-map-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-eltjars-htf/photo-mode-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-eltjars-htf/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-emneska-htf/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-emneska-htf/discoveries-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-emneska-htf/discoveries-2.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-emneska-htf/exploration-guide-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-emneska-htf/galaxy-map-6.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-emneska-htf/photo-mode-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-emneska-htf/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-eoalve-htf/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-eoalve-htf/discoveries-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-eoalve-htf/discoveries-2.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-eoalve-htf/exploration-guide-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-eoalve-htf/galaxy-map-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-eoalve-htf/photo-mode-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-eoalve-htf/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-erjoit-ii-htf/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-erjoit-ii-htf/discoveries-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-erjoit-ii-htf/discoveries-2.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-erjoit-ii-htf/exploration-guide-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-erjoit-ii-htf/galaxy-map-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-erjoit-ii-htf/photo-mode-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-erjoit-ii-htf/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-etsfilm-lali-htf/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-etsfilm-lali-htf/discoveries-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-etsfilm-lali-htf/discoveries-2.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-etsfilm-lali-htf/exploration-guide-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-etsfilm-lali-htf/galaxy-map-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-etsfilm-lali-htf/photo-mode-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-etsfilm-lali-htf/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-eyrinegsba-htf/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-eyrinegsba-htf/discoveries-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-eyrinegsba-htf/discoveries-2.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-eyrinegsba-htf/exploration-guide-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-eyrinegsba-htf/galaxy-map-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-eyrinegsba-htf/photo-mode-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-eyrinegsba-htf/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-fugtni-cuoma-htf/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-fugtni-cuoma-htf/discoveries-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-fugtni-cuoma-htf/discoveries-2.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-fugtni-cuoma-htf/exploration-guide-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-fugtni-cuoma-htf/galaxy-map-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-fugtni-cuoma-htf/photo-mode-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-fugtni-cuoma-htf/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-gafjarm-qita-xvi-htf/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-gafjarm-qita-xvi-htf/discoveries-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-gafjarm-qita-xvi-htf/discoveries-2.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-gafjarm-qita-xvi-htf/exploration-guide-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-gafjarm-qita-xvi-htf/galaxy-map-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-gafjarm-qita-xvi-htf/photo-mode-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-gafjarm-qita-xvi-htf/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-geyrafhe-vii-htf/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-geyrafhe-vii-htf/discoveries-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-geyrafhe-vii-htf/discoveries-2.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-geyrafhe-vii-htf/exploration-guide-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-geyrafhe-vii-htf/galaxy-map-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-geyrafhe-vii-htf/photo-mode-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-geyrafhe-vii-htf/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-griptu-ino-htf/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-griptu-ino-htf/discoveries-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-griptu-ino-htf/discoveries-2.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-griptu-ino-htf/exploration-guide-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-griptu-ino-htf/galaxy-map-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-griptu-ino-htf/photo-mode-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-griptu-ino-htf/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-ifiche-htf/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-ifiche-htf/discoveries-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-ifiche-htf/discoveries-2.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-ifiche-htf/exploration-guide-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-ifiche-htf/galaxy-map-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-ifiche-htf/photo-mode-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-ifiche-htf/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-invenina-htf/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-invenina-htf/discoveries-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-invenina-htf/discoveries-2.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-invenina-htf/exploration-guide-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-invenina-htf/galaxy-map-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-invenina-htf/photo-mode-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-invenina-htf/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-irbunike-htf/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-irbunike-htf/discoveries-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-irbunike-htf/discoveries-2.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-irbunike-htf/exploration-guide-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-irbunike-htf/galaxy-map-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-irbunike-htf/photo-mode-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-irbunike-htf/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-isuellion-htf/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-isuellion-htf/discoveries-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-isuellion-htf/discoveries-2.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-isuellion-htf/exploration-guide-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-isuellion-htf/galaxy-map-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-isuellion-htf/photo-mode-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-isuellion-htf/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-iuskopi-htf/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-iuskopi-htf/discoveries-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-iuskopi-htf/discoveries-2.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-iuskopi-htf/exploration-guide-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-iuskopi-htf/galaxy-map-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-iuskopi-htf/photo-mode-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-iuskopi-htf/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-ivelis-htf/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-ivelis-htf/discoveries-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-ivelis-htf/discoveries-2.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-ivelis-htf/exploration-guide-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-ivelis-htf/galaxy-map-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-ivelis-htf/photo-mode-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-ivelis-htf/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-ivredsfij-htf/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-ivredsfij-htf/discoveries-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-ivredsfij-htf/discoveries-2.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-ivredsfij-htf/exploration-guide-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-ivredsfij-htf/galaxy-map-6.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-ivredsfij-htf/photo-mode-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-ivredsfij-htf/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-kojumig-htf/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-kojumig-htf/discoveries-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-kojumig-htf/discoveries-2.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-kojumig-htf/exploration-guide-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-kojumig-htf/galaxy-map-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-kojumig-htf/photo-mode-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-kojumig-htf/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-kukopiol-htf/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-kukopiol-htf/discoveries-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-kukopiol-htf/discoveries-2.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-kukopiol-htf/exploration-guide-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-kukopiol-htf/galaxy-map-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-kukopiol-htf/photo-mode-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-kukopiol-htf/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-lelinnvo-v-htf/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-lelinnvo-v-htf/discoveries-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-lelinnvo-v-htf/discoveries-2.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-lelinnvo-v-htf/exploration-guide-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-lelinnvo-v-htf/galaxy-map-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-lelinnvo-v-htf/photo-mode-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-lelinnvo-v-htf/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-lofalds-anka-htf/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-lofalds-anka-htf/discoveries-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-lofalds-anka-htf/discoveries-2.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-lofalds-anka-htf/exploration-guide-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-lofalds-anka-htf/galaxy-map-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-lofalds-anka-htf/photo-mode-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-lofalds-anka-htf/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-lufossif-htf/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-lufossif-htf/discoveries-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-lufossif-htf/discoveries-2.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-lufossif-htf/exploration-guide-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-lufossif-htf/galaxy-map-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-lufossif-htf/photo-mode-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-lufossif-htf/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-lukert-uktya-htf/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-lukert-uktya-htf/discoveries-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-lukert-uktya-htf/discoveries-2.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-lukert-uktya-htf/exploration-guide-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-lukert-uktya-htf/galaxy-map-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-lukert-uktya-htf/photo-mode-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-lukert-uktya-htf/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-lurodod-vi-htf/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-lurodod-vi-htf/discoveries-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-lurodod-vi-htf/discoveries-2.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-lurodod-vi-htf/exploration-guide-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-lurodod-vi-htf/galaxy-map-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-lurodod-vi-htf/photo-mode-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-lurodod-vi-htf/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-marcus-htf/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-marcus-htf/discoveries-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-marcus-htf/discoveries-2.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-marcus-htf/exploration-guide-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-marcus-htf/galaxy-map-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-marcus-htf/photo-mode-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-marcus-htf/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-namoin-htf/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-namoin-htf/discoveries-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-namoin-htf/discoveries-2.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-namoin-htf/exploration-guide-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-namoin-htf/galaxy-map-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-namoin-htf/photo-mode-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-namoin-htf/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-nedbind-iii-htf/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-nedbind-iii-htf/discoveries-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-nedbind-iii-htf/discoveries-2.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-nedbind-iii-htf/exploration-guide-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-nedbind-iii-htf/galaxy-map-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-nedbind-iii-htf/photo-mode-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-nedbind-iii-htf/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-nensep-syott-htf/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-nensep-syott-htf/discoveries-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-nensep-syott-htf/discoveries-2.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-nensep-syott-htf/exploration-guide-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-nensep-syott-htf/galaxy-map-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-nensep-syott-htf/photo-mode-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-nensep-syott-htf/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-nivolsky-i-htf/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-nivolsky-i-htf/discoveries-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-nivolsky-i-htf/discoveries-2.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-nivolsky-i-htf/exploration-guide-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-nivolsky-i-htf/galaxy-map-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-nivolsky-i-htf/photo-mode-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-nivolsky-i-htf/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-oknuts-htf/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-oknuts-htf/discoveries-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-oknuts-htf/discoveries-2.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-oknuts-htf/exploration-guide-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-oknuts-htf/galaxy-map-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-oknuts-htf/photo-mode-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-oknuts-htf/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-olduda-mozh-htf/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-olduda-mozh-htf/discoveries-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-olduda-mozh-htf/discoveries-2.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-olduda-mozh-htf/exploration-guide-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-olduda-mozh-htf/galaxy-map-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-olduda-mozh-htf/photo-mode-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-olduda-mozh-htf/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-oncept-ikeu-xv-htf/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-oncept-ikeu-xv-htf/discoveries-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-oncept-ikeu-xv-htf/discoveries-2.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-oncept-ikeu-xv-htf/exploration-guide-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-oncept-ikeu-xv-htf/galaxy-map-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-oncept-ikeu-xv-htf/photo-mode-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-oncept-ikeu-xv-htf/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-onomgor-gahong-xv-htf/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-onomgor-gahong-xv-htf/discoveries-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-onomgor-gahong-xv-htf/discoveries-2.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-onomgor-gahong-xv-htf/exploration-guide-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-onomgor-gahong-xv-htf/galaxy-map-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-onomgor-gahong-xv-htf/photo-mode-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-onomgor-gahong-xv-htf/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-opstusk-ureyr-iii-htf/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-opstusk-ureyr-iii-htf/discoveries-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-opstusk-ureyr-iii-htf/discoveries-2.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-opstusk-ureyr-iii-htf/exploration-guide-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-opstusk-ureyr-iii-htf/galaxy-map-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-opstusk-ureyr-iii-htf/photo-mode-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-opstusk-ureyr-iii-htf/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-ordnetaar-htf/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-ordnetaar-htf/discoveries-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-ordnetaar-htf/discoveries-2.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-ordnetaar-htf/exploration-guide-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-ordnetaar-htf/galaxy-map-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-ordnetaar-htf/photo-mode-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-ordnetaar-htf/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-peltofn-xviii-htf/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-peltofn-xviii-htf/discoveries-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-peltofn-xviii-htf/discoveries-2.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-peltofn-xviii-htf/exploration-guide-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-peltofn-xviii-htf/galaxy-map-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-peltofn-xviii-htf/photo-mode-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-peltofn-xviii-htf/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-poppes-deyru-htf/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-poppes-deyru-htf/discoveries-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-poppes-deyru-htf/discoveries-2.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-poppes-deyru-htf/exploration-guide-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-poppes-deyru-htf/galaxy-map-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-poppes-deyru-htf/photo-mode-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-poppes-deyru-htf/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-prundu-res-htf/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-prundu-res-htf/discoveries-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-prundu-res-htf/discoveries-2.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-prundu-res-htf/exploration-guide-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-prundu-res-htf/galaxy-map-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-prundu-res-htf/photo-mode-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-prundu-res-htf/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-radlagfre-htf/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-radlagfre-htf/discoveries-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-radlagfre-htf/discoveries-2.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-radlagfre-htf/exploration-guide-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-radlagfre-htf/galaxy-map-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-radlagfre-htf/photo-mode-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-radlagfre-htf/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-ragkvisni-htf/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-ragkvisni-htf/discoveries-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-ragkvisni-htf/discoveries-2.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-ragkvisni-htf/exploration-guide-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-ragkvisni-htf/galaxy-map-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-ragkvisni-htf/photo-mode-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-ragkvisni-htf/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-raymmer-xii-htf/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-raymmer-xii-htf/discoveries-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-raymmer-xii-htf/discoveries-2.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-raymmer-xii-htf/exploration-guide-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-raymmer-xii-htf/galaxy-map-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-raymmer-xii-htf/photo-mode-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-raymmer-xii-htf/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-renumme-akk-htf/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-renumme-akk-htf/discoveries-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-renumme-akk-htf/discoveries-2.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-renumme-akk-htf/exploration-guide-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-renumme-akk-htf/galaxy-map-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-renumme-akk-htf/photo-mode-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-renumme-akk-htf/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-ridjac-htf/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-ridjac-htf/discoveries-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-ridjac-htf/discoveries-2.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-ridjac-htf/exploration-guide-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-ridjac-htf/galaxy-map-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-ridjac-htf/photo-mode-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-ridjac-htf/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-rucussion-htf/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-rucussion-htf/discoveries-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-rucussion-htf/discoveries-2.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-rucussion-htf/exploration-guide-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-rucussion-htf/galaxy-map-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-rucussion-htf/photo-mode-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-rucussion-htf/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-sasedde-htf/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-sasedde-htf/discoveries-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-sasedde-htf/discoveries-2.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-sasedde-htf/exploration-guide-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-sasedde-htf/galaxy-map-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-sasedde-htf/photo-mode-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-sasedde-htf/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-skranin-rosa-htf/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-skranin-rosa-htf/discoveries-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-skranin-rosa-htf/discoveries-2.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-skranin-rosa-htf/exploration-guide-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-skranin-rosa-htf/galaxy-map-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-skranin-rosa-htf/photo-mode-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-skranin-rosa-htf/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-soguma-tok-htf/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-soguma-tok-htf/discoveries-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-soguma-tok-htf/discoveries-2.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-soguma-tok-htf/discoveries-3.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-soguma-tok-htf/exploration-guide-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-soguma-tok-htf/galaxy-map-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-soguma-tok-htf/photo-mode-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-soguma-tok-htf/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-sosuelt-htf/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-sosuelt-htf/discoveries-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-sosuelt-htf/discoveries-2.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-sosuelt-htf/exploration-guide-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-sosuelt-htf/galaxy-map-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-sosuelt-htf/photo-mode-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-sosuelt-htf/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-sugaare-helek-htf/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-sugaare-helek-htf/discoveries-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-sugaare-helek-htf/discoveries-2.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-sugaare-helek-htf/exploration-guide-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-sugaare-helek-htf/galaxy-map-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-sugaare-helek-htf/photo-mode-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-sugaare-helek-htf/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-supprun-htf/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-supprun-htf/discoveries-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-supprun-htf/discoveries-2.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-supprun-htf/exploration-guide-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-supprun-htf/galaxy-map-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-supprun-htf/photo-mode-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-supprun-htf/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-tamask-htf/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-tamask-htf/discoveries-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-tamask-htf/discoveries-2.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-tamask-htf/exploration-guide-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-tamask-htf/galaxy-map-6.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-tamask-htf/photo-mode-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-tamask-htf/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-uobraal-htf/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-uobraal-htf/discoveries-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-uobraal-htf/discoveries-2.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-uobraal-htf/exploration-guide-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-uobraal-htf/galaxy-map-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-uobraal-htf/photo-mode-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-uobraal-htf/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-vejeon-nako-ii-htf/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-vejeon-nako-ii-htf/discoveries-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-vejeon-nako-ii-htf/discoveries-2.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-vejeon-nako-ii-htf/exploration-guide-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-vejeon-nako-ii-htf/galaxy-map-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-vejeon-nako-ii-htf/photo-mode-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-vejeon-nako-ii-htf/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-vofaldu-dim-vi-htf/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-vofaldu-dim-vi-htf/discoveries-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-vofaldu-dim-vi-htf/discoveries-2.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-vofaldu-dim-vi-htf/exploration-guide-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-vofaldu-dim-vi-htf/galaxy-map-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-vofaldu-dim-vi-htf/photo-mode-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-vofaldu-dim-vi-htf/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-vudokum-ribh-htf/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-vudokum-ribh-htf/discoveries-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-vudokum-ribh-htf/discoveries-2.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-vudokum-ribh-htf/exploration-guide-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-vudokum-ribh-htf/galaxy-map-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-vudokum-ribh-htf/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-yappipo-htf/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-yappipo-htf/discoveries-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-yappipo-htf/discoveries-2.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-yappipo-htf/exploration-guide-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-yappipo-htf/galaxy-map-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-yappipo-htf/photo-mode-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-yappipo-htf/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-yolkinn-eakso-htf/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-yolkinn-eakso-htf/discoveries-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-yolkinn-eakso-htf/discoveries-2.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-yolkinn-eakso-htf/exploration-guide-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-yolkinn-eakso-htf/galaxy-map-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-yolkinn-eakso-htf/photo-mode-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "hyades/agt-yolkinn-eakso-htf/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "isdoraijung/agelemat-x/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "isdoraijung/agelemat-x/galaxy-map-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "isdoraijung/agelemat-x/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "isdoraijung/artissaa/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "isdoraijung/artissaa/galaxy-map-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "isdoraijung/artissaa/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "isdoraijung/atverd-fush-x/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "isdoraijung/atverd-fush-x/galaxy-map-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "isdoraijung/atverd-fush-x/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "isdoraijung/ciktossi/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "isdoraijung/ciktossi/galaxy-map-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "isdoraijung/ciktossi/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "isdoraijung/duplanesj/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "isdoraijung/duplanesj/galaxy-map-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "isdoraijung/duplanesj/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "isdoraijung/gavelses/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "isdoraijung/gavelses/galaxy-map-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "isdoraijung/gavelses/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "isdoraijung/gissokjah/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "isdoraijung/gissokjah/galaxy-map-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "isdoraijung/gissokjah/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "isdoraijung/iorerins/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "isdoraijung/iorerins/galaxy-map-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "isdoraijung/iorerins/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "isdoraijung/kabindbi/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "isdoraijung/kabindbi/galaxy-map-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "isdoraijung/kabindbi/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "isdoraijung/krifik-viii/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "isdoraijung/krifik-viii/galaxy-map-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "isdoraijung/krifik-viii/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "isdoraijung/leysan-i/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "isdoraijung/leysan-i/galaxy-map-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "isdoraijung/leysan-i/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "isdoraijung/liarver-uyi/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "isdoraijung/liarver-uyi/galaxy-map-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "isdoraijung/liarver-uyi/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "isdoraijung/malaste-etsu-xviii/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "isdoraijung/malaste-etsu-xviii/galaxy-map-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "isdoraijung/malaste-etsu-xviii/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "isdoraijung/miqviste/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "isdoraijung/miqviste/galaxy-map-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "isdoraijung/miqviste/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "isdoraijung/nalagdursk/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "isdoraijung/nalagdursk/galaxy-map-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "isdoraijung/nalagdursk/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "isdoraijung/niminna/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "isdoraijung/niminna/galaxy-map-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "isdoraijung/niminna/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "isdoraijung/ofastr/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "isdoraijung/ofastr/galaxy-map-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "isdoraijung/ofastr/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "isdoraijung/puoleis-aiki-xvi/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "isdoraijung/puoleis-aiki-xvi/galaxy-map-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "isdoraijung/puoleis-aiki-xvi/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "isdoraijung/rosmhova/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "isdoraijung/rosmhova/galaxy-map-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "isdoraijung/rosmhova/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "isdoraijung/rumerka-vi/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "isdoraijung/rumerka-vi/galaxy-map-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "isdoraijung/rumerka-vi/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "isdoraijung/ruosfe-ussa-xiv/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "isdoraijung/ruosfe-ussa-xiv/galaxy-map-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "isdoraijung/ruosfe-ussa-xiv/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "isdoraijung/tuyperg-ichiu/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "isdoraijung/tuyperg-ichiu/galaxy-map-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "isdoraijung/tuyperg-ichiu/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "isdoraijung/uellee-x/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "isdoraijung/uellee-x/galaxy-map-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "isdoraijung/uellee-x/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "isdoraijung/veaush/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "isdoraijung/veaush/galaxy-map-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "isdoraijung/veaush/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "isdoraijung/yebrinn-obos/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "isdoraijung/yebrinn-obos/galaxy-map-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "isdoraijung/yebrinn-obos/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "isdoraijung/yeklusa-gobor-xvi/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "isdoraijung/yeklusa-gobor-xvi/galaxy-map-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "isdoraijung/yeklusa-gobor-xvi/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "isdoraijung/yosigognu/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "isdoraijung/yosigognu/galaxy-map-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "isdoraijung/yosigognu/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "odyalutai/ohlsusk/analysis-visor-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "odyalutai/ohlsusk/galaxy-map-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    },
+    "odyalutai/ohlsusk/signal-booster-1.jpg": {
+      "type": "correct",
+      "correct": [],
+      "filled": []
+    }
+  }
 }

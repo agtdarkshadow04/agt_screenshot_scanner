@@ -19,3 +19,9 @@ minor version, and everything else the patch version (VER-7).
   commit when the build knows it (`SOURCE_COMMIT`, or the Git checkout), otherwise its release tag or the repository.
 - No sign-in for players and no data kept on the server about them: screenshots will be read in the browser and never
   uploaded.
+- **Screen type detection** (the scanner's image core, not yet on the page): a classifier on a small thumbnail
+  ranks the likely screen types, and each type is confirmed only by its own landmarks (the highlighted tab, the
+  photo mode glyph strip, the booster's coordinates, the visor's lines, the galaxy map's text and spiral), so a
+  screenshot is never given the wrong type: without a confirmation the player will be asked. A type the player
+  chooses is kept, marked as unconfirmed when its landmarks are not found. On the test corpus it confirms 693 of 696
+  screenshots and names no wrong type.
