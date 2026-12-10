@@ -1,11 +1,12 @@
 // Cleaning a text crop and splitting it into characters (docs/PLAN.md §5, steps 4 and 5). A line of light text on a
-// darker background is thresholded on its brightest channel (values are white, orange, grey or green), split into
+// darker background is thresholded on one channel (the brightest for coloured text, the darkest for white text on a
+// coloured background), split into
 // connected components, and the components that share columns (the dot of an i, the two dots of a colon, the parts
 // of a %) are joined into one character. Each character is then described by a fixed-size picture of its own pixels
 // and its place on the line, which is what the network classifies (`model.ts`).
 import { components, type Component } from '../image/components';
 import { otsuLevel, type BinaryImage } from '../image/mask';
-import { clampBox, toGray, type Box, type GrayImage, type RgbaImage } from '../image/rgba';
+import { clampBox, toGray, type Box, type GrayImage, type GrayMode, type RgbaImage } from '../image/rgba';
 
 /** The side of the square picture of each character. */
 export const GLYPH_SIZE = 16;
@@ -43,12 +44,13 @@ const overlap = (a: Box, b: Box): number => Math.min(a.x1, b.x1) - Math.max(a.x0
 
 /**
  * The characters of a line of light text in `box` (image pixels), left to right, or null when the box holds no
- * line. `u` is the HUD scale: marks under a fifth of a unit in either direction are specks and dropped.
+ * line. `u` is the HUD scale: marks under a fifth of a unit in either direction are specks and dropped. `mode` is the
+ * channel the text stands out on: `max` for coloured text (orange, green), `min` for white or grey text.
  */
-export function segmentLine(image: RgbaImage, box: Box, u: number): Line | null {
+export function segmentLine(image: RgbaImage, box: Box, u: number, mode: GrayMode = 'max'): Line | null {
   const b = clampBox(box, image.width, image.height);
   if (b.x1 - b.x0 < 2 || b.y1 - b.y0 < 2) return null;
-  const gray = toGray(image, 'max', b);
+  const gray = toGray(image, mode, b);
   const level = otsuLevel(gray);
   const mask: BinaryImage = { width: gray.width, height: gray.height, data: new Uint8Array(gray.data.length) };
   let fg = 0;

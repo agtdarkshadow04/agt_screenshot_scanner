@@ -37,6 +37,8 @@ export interface Match {
   score: number;
   /** The smallest probability of one of its characters. */
   weakest: number;
+  /** The score per character of the text: the geometric mean of their probabilities, in log space. */
+  mean: number;
 }
 
 /** The log-probability added for each mark left out at either end of a line (a star, a neighbouring label). */
@@ -48,8 +50,11 @@ const SKIP_HEIGHT = 0.5;
 const SKIP_GAP = 0.4;
 
 /** How many marks may be left out at the start and at the end of a line: specks, or marks set apart from the text. */
+const small = (g: Glyph) => g.features[GLYPH_SIZE * GLYPH_SIZE + 1] < SKIP_HEIGHT;
+/** A speck: small in both directions. Inside a line, one is left out at the same cost (a star between words). */
+const speck = (g: Glyph) => small(g) && g.features[GLYPH_SIZE * GLYPH_SIZE] < SKIP_HEIGHT;
+
 export function skippable(glyphs: Glyph[]): [number, number] {
-  const small = (g: Glyph) => g.features[GLYPH_SIZE * GLYPH_SIZE + 1] < SKIP_HEIGHT;
   let start = 0;
   for (let k = 1; k <= Math.min(MAX_SKIP, glyphs.length - 1); k += 1) {
     if (glyphs.slice(0, k).every(small) || glyphs[k].gapBefore >= SKIP_GAP) start = k;
@@ -64,7 +69,7 @@ export function skippable(glyphs: Glyph[]): [number, number] {
 
 /**
  * How well `text` (spaces ignored) fits the line: the best alignment that reads each segmented character as one of
- * its characters or, split, as two, leaving out at most `MAX_SKIP` marks at each end. Null when no alignment uses
+ * its characters or, split, as two, leaving out at most `MAX_SKIP` marks at each end and any speck inside. Null when no alignment uses
  * every character of the text, or the text has a character the model does not know.
  */
 export function matchText(line: ClassifiedLine, text: string): Match | null {
@@ -74,7 +79,7 @@ export function matchText(line: ClassifiedLine, text: string): Match | null {
   const m = line.units.length;
   const n = ids.length;
   const [skipStart, skipEnd] = skippable(line.glyphs);
-  if (n < m - skipStart - skipEnd || n > 2 * m) return null;
+  if (n < m - skipStart - skipEnd - line.glyphs.filter(speck).length || n > 2 * m) return null;
   // best[i][j]: the best (score, weakest) reading the first i units as the first j characters.
   const score = new Float64Array((m + 1) * (n + 1)).fill(-Infinity);
   const weakest = new Float64Array((m + 1) * (n + 1));
@@ -91,9 +96,12 @@ export function matchText(line: ClassifiedLine, text: string): Match | null {
   };
   for (let i = 0; i < m; i += 1) {
     const unit = line.units[i];
-    for (let j = 0; j < n; j += 1) {
+    const isSpeck = speck(line.glyphs[i]);
+    for (let j = 0; j <= n; j += 1) {
       const s = score[at(i, j)];
       if (s === -Infinity) continue;
+      if (isSpeck && j > 0) offer(i + 1, j, s + SKIP_COST, weakest[at(i, j)]);
+      if (j === n) continue;
       const p = unit.whole[ids[j]];
       offer(i + 1, j + 1, s + Math.log(Math.max(FLOOR, p)), Math.min(weakest[at(i, j)], p));
       if (unit.halves && j + 1 < n) {
@@ -106,7 +114,7 @@ export function matchText(line: ClassifiedLine, text: string): Match | null {
   let best: Match | null = null;
   for (let i = m - skipEnd; i <= m; i += 1) {
     const s = score[at(i, n)] + (m - i) * SKIP_COST;
-    if (s > -Infinity && (!best || s > best.score)) best = { score: s, weakest: weakest[at(i, n)] };
+    if (s > -Infinity && (!best || s > best.score)) best = { score: s, weakest: weakest[at(i, n)], mean: s / n };
   }
   return best;
 }

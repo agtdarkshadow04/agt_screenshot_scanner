@@ -65,8 +65,8 @@ export function crop(image: RgbaImage, box: Box): RgbaImage {
   return { width, height, data };
 }
 
-/** How a colour becomes one value: luma (Rec. 601), the brightest channel, or one channel. */
-export type GrayMode = 'luma' | 'max' | 'r' | 'g' | 'b';
+/** How a colour becomes one value: luma (Rec. 601), the brightest or the darkest channel, or one channel. */
+export type GrayMode = 'luma' | 'max' | 'min' | 'r' | 'g' | 'b';
 
 /** One channel of (part of) an image. */
 export function toGray(image: RgbaImage, mode: GrayMode = 'luma', box?: Box): GrayImage {
@@ -85,6 +85,7 @@ export function toGray(image: RgbaImage, mode: GrayMode = 'luma', box?: Box): Gr
       out[o] =
         mode === 'luma' ? 0.299 * r + 0.587 * g + 0.114 * bl
         : mode === 'max' ? Math.max(r, g, bl)
+        : mode === 'min' ? Math.min(r, g, bl)
         : mode === 'r' ? r
         : mode === 'g' ? g
         : bl;

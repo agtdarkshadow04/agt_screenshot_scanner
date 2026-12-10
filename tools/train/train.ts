@@ -6,6 +6,7 @@
 // on are held out (5 folds by system). Deterministic: the same corpus commit gives the same files.
 //   npm run train:recognizer -- [--corpus <dir>]
 import { createHash } from 'node:crypto';
+import { serialize } from 'node:v8';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join, posix } from 'node:path';
 import { parseArgs } from 'node:util';
@@ -17,6 +18,8 @@ import {
   coreGalaxyTexts,
   coreLineBox,
   distanceText,
+  GALAXY_TEXT,
+  lineIn,
   photoGalaxyBox,
   photoGalaxyTexts,
   readDistance,
@@ -125,7 +128,7 @@ async function main(): Promise<void> {
       if (field.field === 'galaxy' && !GALAXIES.includes(value)) throw new Error(`${shot.path}: ${value} is not in GALAXIES`);
       const box = field.box(image);
       const texts = field.texts(value) ?? [];
-      examples.push({ field, system, path: shot.path, value, line: box && segmentLine(image, box, uiScale(image)) });
+      examples.push({ field, system, path: shot.path, value, line: lineIn(image, box) });
       if (!box) continue;
       for (const scale of SCALES) {
         const line = scaledLine(image, box, scale);
@@ -175,6 +178,11 @@ async function main(): Promise<void> {
         wrongs.push(`  wrong: ${e.path} ${e.field.field} ${String(e.value)} read ${String(reading.value)} (${reading.status})`);
       } else c[reading.status] += 1;
     }
+  }
+  if (process.env.TRAIN_CACHE) {
+    // For tuning the decode without retraining: the held-out lines and the folds' models.
+    const lines = examples.map((e) => ({ field: e.field.name, system: e.system, path: e.path, value: e.value, line: e.line, fold: fold.get(e.system) }));
+    writeFileSync(process.env.TRAIN_CACHE, serialize({ lines, models }));
   }
   for (const [name, c] of counts) {
     process.stdout.write(`${name} held out: ${c.confirmed} confirmed, ${c.read} read, ${c.missing} missing, ${c.wrong} wrong\n`);
@@ -233,7 +241,7 @@ function characters(line: Line, count: number): Float32Array[] | null {
 /** The line cut from a copy of the screenshot around it shrunk by `scale` (1: the screenshot itself). */
 function scaledLine(image: RgbaImage, box: Box, scale: number): Line | null {
   const u = uiScale(image);
-  if (scale === 1) return segmentLine(image, box, u);
+  if (scale === 1) return segmentLine(image, box, u, GALAXY_TEXT);
   const pad = Math.round(16 * u);
   const x0 = Math.max(0, Math.floor(box.x0) - pad);
   const y0 = Math.max(0, Math.floor(box.y0) - pad);
@@ -254,7 +262,7 @@ function scaledLine(image: RgbaImage, box: Box, scale: number): Line | null {
   const sx = width / part.width;
   const sy = height / part.height;
   const scaled = { x0: (box.x0 - x0) * sx, y0: (box.y0 - y0) * sy, x1: (box.x1 - x0) * sx, y1: (box.y1 - y0) * sy };
-  return segmentLine(small, { x0: Math.floor(scaled.x0), y0: Math.floor(scaled.y0), x1: Math.ceil(scaled.x1), y1: Math.ceil(scaled.y1) }, u * scale);
+  return segmentLine(small, { x0: Math.floor(scaled.x0), y0: Math.floor(scaled.y0), x1: Math.ceil(scaled.x1), y1: Math.ceil(scaled.y1) }, u * scale, GALAXY_TEXT);
 }
 
 /** A seeded generator (mulberry32), so training gives the same weights every time. */

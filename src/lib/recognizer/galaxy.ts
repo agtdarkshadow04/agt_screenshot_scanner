@@ -6,11 +6,18 @@ import { GALAXIES } from '../vocabulary';
 import { chooseText, readFormat, type ClassifiedLine } from './decode';
 import { segmentLine, type Line } from './segment';
 
+export interface Threshold {
+  /** The weakest character's probability. */
+  weakest: number;
+  /** The text's mean log-probability per character (closed lists only; 0 for formats, where it is not used). */
+  mean: number;
+  /** The lead in log-probability over the best text of another value (closed lists only). */
+  margin: number;
+}
+
 export interface TextThresholds {
-  /** The weakest character's probability and the lead over the next value (in log-probability) to read. */
-  read: { weakest: number; margin: number };
-  /** The same, to confirm. */
-  confirmed: { weakest: number; margin: number };
+  read: Threshold;
+  confirmed: Threshold;
 }
 
 export interface TextReading<T> {
@@ -18,15 +25,25 @@ export interface TextReading<T> {
   status: 'confirmed' | 'read';
 }
 
-/** Galaxy names (closed list). */
-export const GALAXY_THRESHOLDS: TextThresholds = { read: { weakest: 0.3, margin: 4 }, confirmed: { weakest: 0.8, margin: 8 } };
+/**
+ * Galaxy names (closed list): judged on the whole text, since some letters look alike in the game's font (`I` and
+ * `l`), with a floor for every character so a name the list lacks is not read as a close one.
+ */
+export const GALAXY_THRESHOLDS: TextThresholds = {
+  read: { weakest: 0.01, mean: Math.log(0.5), margin: 4 },
+  confirmed: { weakest: 0.02, mean: Math.log(0.8), margin: 8 },
+};
 /** Light-years to the core (a format: each digit must be strong on its own). */
-export const DISTANCE_THRESHOLDS: TextThresholds = { read: { weakest: 0.8, margin: 0 }, confirmed: { weakest: 0.95, margin: 0 } };
+export const DISTANCE_THRESHOLDS: TextThresholds = {
+  read: { weakest: 0.8, mean: 0, margin: 0 },
+  confirmed: { weakest: 0.95, mean: 0, margin: 0 },
+};
 
-export function textStatus(weakest: number, margin: number, t: TextThresholds): 'confirmed' | 'read' | null {
-  if (weakest >= t.confirmed.weakest && margin >= t.confirmed.margin) return 'confirmed';
-  if (weakest >= t.read.weakest && margin >= t.read.margin) return 'read';
-  return null;
+/** The status of a reading with these measures, or null when it is too weak to read. */
+export function textStatus(m: { weakest: number; mean?: number; margin?: number }, t: TextThresholds): 'confirmed' | 'read' | null {
+  const passes = (x: Threshold) =>
+    m.weakest >= x.weakest && (m.mean === undefined || m.mean >= x.mean) && (m.margin === undefined || m.margin >= x.margin);
+  return passes(t.confirmed) ? 'confirmed' : passes(t.read) ? 'read' : null;
 }
 
 /** What the photo mode line shows for a galaxy. */
@@ -50,14 +67,17 @@ export function coreLineBox(image: RgbaImage, box: Box): Box {
   return clampBox({ x0: box.x0 - 3 * u, y0: box.y0 - 3 * u, x1: box.x1 + 3 * u, y1: box.y1 + 3 * u }, image.width, image.height);
 }
 
+/** The lines read here are white or light grey: they stand out best on the darkest channel. */
+export const GALAXY_TEXT = 'min';
+
 /** The characters of a line box. */
-export const lineIn = (image: RgbaImage, box: Box | null): Line | null => box && segmentLine(image, box, uiScale(image));
+export const lineIn = (image: RgbaImage, box: Box | null): Line | null => box && segmentLine(image, box, uiScale(image), GALAXY_TEXT);
 
 /** The galaxy a line names, from `GALAXIES`, given the texts the line shows for each. */
 export function readGalaxy(line: ClassifiedLine, texts: (galaxy: string) => string[]): TextReading<string> | null {
   const choice = chooseText(line, GALAXIES.flatMap((g) => texts(g).map((t) => [t, g] as const)));
   if (!choice) return null;
-  const status = textStatus(choice.match.weakest, choice.margin, GALAXY_THRESHOLDS);
+  const status = textStatus({ ...choice.match, margin: choice.margin }, GALAXY_THRESHOLDS);
   return status && { value: choice.value, status };
 }
 
@@ -65,6 +85,6 @@ export function readGalaxy(line: ClassifiedLine, texts: (galaxy: string) => stri
 export function readDistance(line: ClassifiedLine): TextReading<number> | null {
   const read = readFormat(line, '0123456789,LY', /^\d{1,3}(,\d{3})*LY$/);
   if (!read) return null;
-  const status = textStatus(read.weakest, 0, DISTANCE_THRESHOLDS);
+  const status = textStatus({ weakest: read.weakest }, DISTANCE_THRESHOLDS);
   return status && { value: Number(read.text.replace(/[^0-9]/g, '')), status };
 }

@@ -100,11 +100,14 @@ describe('text recognizer', () => {
   });
 
   it('sets the status from the weakest character and the margin', () => {
-    const t = { read: { weakest: 0.5, margin: 2 }, confirmed: { weakest: 0.9, margin: 5 } };
-    assert.equal(textStatus(0.95, 6, t), 'confirmed');
-    assert.equal(textStatus(0.95, 3, t), 'read');
-    assert.equal(textStatus(0.6, 6, t), 'read');
-    assert.equal(textStatus(0.4, 6, t), null);
+    const t = { read: { weakest: 0.5, mean: -1, margin: 2 }, confirmed: { weakest: 0.9, mean: -0.1, margin: 5 } };
+    assert.equal(textStatus({ weakest: 0.95, mean: 0, margin: 6 }, t), 'confirmed');
+    assert.equal(textStatus({ weakest: 0.95, mean: 0, margin: 3 }, t), 'read');
+    assert.equal(textStatus({ weakest: 0.95, mean: -0.5, margin: 6 }, t), 'read');
+    assert.equal(textStatus({ weakest: 0.6, mean: 0, margin: 6 }, t), 'read');
+    assert.equal(textStatus({ weakest: 0.4, mean: 0, margin: 6 }, t), null);
+    assert.equal(textStatus({ weakest: 0.95, mean: -2, margin: 6 }, t), null);
+    assert.equal(textStatus({ weakest: 0.95 }, t), 'confirmed');
   });
 
   it('splits a drawn line into characters, joining dotted ones and dropping stars off the line', () => {
