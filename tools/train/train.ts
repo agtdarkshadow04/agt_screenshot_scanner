@@ -235,7 +235,7 @@ const FIELDS: Field[] = [
 interface Sample { system: string; label: number; features: Float32Array }
 
 const byCode = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0); // Code units: the same order in every locale.
-interface Example { system: string; path: string; entry: Entry; lines: Record<string, Line | null> }
+interface Example { system: string; path: string; screenType: string; entry: Entry; lines: Record<string, Line | null> }
 
 async function main(): Promise<void> {
   const { values } = parseArgs({ options: { corpus: { type: 'string', default: 'corpus' } } });
@@ -284,7 +284,7 @@ async function main(): Promise<void> {
         }
       }
     }
-    examples.push({ system, path: shot.path, entry, lines });
+    examples.push({ system, path: shot.path, screenType: shot.screenType, entry, lines });
   }
   const charset = [...new Set(labelled.flatMap((l) => [...l.text]))].sort(byCode).join('') + PAIR;
   const samples: Sample[] = labelled.flatMap(({ system, text, pictures, pairs }) => [
@@ -311,7 +311,7 @@ async function main(): Promise<void> {
     const model = models[f];
     for (const e of examples.filter((x) => fold.get(x.system) === f)) {
       const lines: Lines = Object.fromEntries(Object.entries(e.lines).map(([k, l]) => [k, l && l.glyphs.length ? classifyLine(model, l) : null]));
-      for (const field of FIELDS.filter((x) => e.path.includes(`/${x.screenType}-`) && e.entry[x.field] !== undefined)) {
+      for (const field of FIELDS.filter((x) => x.screenType === e.screenType && e.entry[x.field] !== undefined)) {
         const value = e.entry[field.field];
         const c = counts.get(field.name) ?? { confirmed: 0, read: 0, missing: 0, wrong: 0 };
         counts.set(field.name, c);

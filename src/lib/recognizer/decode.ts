@@ -154,13 +154,15 @@ export interface CharsReading {
   probabilities: number[];
 }
 
-/** Below this total probability, a mark is not one of a slot's characters at all, and keeps its own probability. */
-const SHARE_MASS = 0.2;
+/**
+ * Below this total probability of the allowed characters, a mark is mostly something else (a `-` or a star where a
+ * digit should be) and keeps its own, low probability.
+ */
+const SHARE_MASS = 0.5;
 
 /**
- * A character's probability among the characters a format or slot allows: only they can be there, so a look-alike
- * outside them (`l` for `1`, `O` for `0`) takes nothing from it. A mark that is none of them (a `-` where a digit
- * should be) keeps its own, low probability.
+ * A character's probability where only the characters `ids` may be: when the mark is mostly one of them, its share
+ * among them, so a look-alike outside them (`l` for `1`, `O` for `0`) takes nothing from it; otherwise its own.
  */
 function shareOf(p: Float32Array, i: number, ids: readonly number[]): number {
   if (ids.length === 1) return p[i];

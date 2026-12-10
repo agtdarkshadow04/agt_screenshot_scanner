@@ -138,10 +138,10 @@ describe('text recognizer', () => {
     assert.deepEqual(readTrade(classifyLine(model, lineOf('Mercantile//Sell:53.9%Buy:29.7%//Comfortable'))).buyPercent, { value: 29.7, status: 'confirmed' });
     const text = 'Mercantile//Sell:53.9%Buy:-29.7%//Comfortable';
     assert.deepEqual(readTrade(classifyLine(model, specked(text, text.indexOf('-')))).buyPercent, { value: -29.7, status: 'confirmed' });
-    // A digit taken for the colon before it: that number is not read.
+    // A digit taken for the colon before it: that number is not read, and the line's sign is no longer confirmed.
     const noColon = readTrade(classifyLine(model, lineOf('Mercantile//Sell66.3%Buy:-29.7%//Comfortable')));
     assert.equal(noColon.sellPercent, undefined);
-    assert.deepEqual(noColon.buyPercent, { value: -29.7, status: 'confirmed' });
+    assert.deepEqual(noColon.buyPercent, { value: -29.7, status: 'read' });
     // A class whose own character is unlikely, even with a wide margin over the others, is not read.
     const weak = lineOf('G5//Water');
     weak.glyphs[1].features[CHARSET.indexOf('5')] = 0.4;
@@ -149,6 +149,13 @@ describe('text recognizer', () => {
     const weakRead = readStellar(classifyLine(model, weak));
     assert.equal(weakRead.stellarClass, undefined);
     assert.deepEqual(weakRead.water?.value, true);
+    // The same on a visited system's line, whose class comes after its distance.
+    const far = lineOf('25LY//G5pf//Dissonant');
+    far.glyphs[7].features[CHARSET.indexOf('5')] = 0.45; // About 0.2, and still a margin over the other digits.
+    far.glyphs[7].features[CHARSET.indexOf('x')] = 0.55;
+    const farRead = readStellar(classifyLine(model, far));
+    assert.equal(farRead.stellarClass, undefined);
+    assert.deepEqual(farRead.dissonant?.value, true);
     // A wealth level outside the list reads no wealth.
     const noComfort = tradePatterns(['Mercantile', null], ['Balanced', null]);
     assert.equal(readTrade(classifyLine(model, lineOf('Mercantile//Sell:53.9%Buy:-29.7%//Comfortable')), noComfort).wealth, undefined);
@@ -168,13 +175,19 @@ describe('text recognizer', () => {
     assert.equal(readDistance(classifyLine(model, lineOf('662723LY'))), null);
     // A character outside the allowed ones is read as the likeliest allowed one, with its own (low) probability.
     assert.ok(readFormat(classifyLine(model, lineOf('12a')), '0123456789', /^\d+$/)!.probabilities[2] < 0.01);
-    // A look-alike outside the allowed ones takes nothing from a character's share.
-    const ell = classifyLine(model, lineOf('1'));
-    ell.units[0].whole.fill(0);
-    ell.units[0].whole[CHARSET.indexOf('l')] = 0.6;
-    ell.units[0].whole[CHARSET.indexOf('1')] = 0.38;
-    ell.units[0].whole[CHARSET.indexOf('7')] = 0.02;
-    assert.ok(Math.abs(readFormat(ell, '0123456789', /^\d$/)!.probabilities[0] - 0.95) < 1e-6);
+    // A mark that is mostly an allowed character: a look-alike outside them takes nothing from its share. A mark that
+    // is mostly something else keeps its own probability.
+    const one = (probabilities: Record<string, number>) => {
+      const line = classifyLine(model, lineOf('1'));
+      line.units[0].whole.fill(0);
+      for (const [c, p] of Object.entries(probabilities)) line.units[0].whole[CHARSET.indexOf(c)] = p;
+      return readFormat(line, '0123456789', /^\d$/)!;
+    };
+    assert.ok(Math.abs(one({ l: 0.4, 1: 0.57, 7: 0.03 }).probabilities[0] - 0.95) < 1e-6);
+    assert.ok(Math.abs(one({ l: 0.6, 1: 0.38, 7: 0.02 }).probabilities[0] - 0.38) < 1e-6);
+    const dash = one({ '-': 0.75, 7: 0.25 });
+    assert.equal(dash.text, '7');
+    assert.ok(Math.abs(dash.probabilities[0] - 0.25) < 1e-6);
     assert.equal(readFormat(classifyLine(model, lineOf('12')), '0123456789', /^\d{3}$/), null);
     assert.equal(distanceText(1662723), '1,662,723 LY');
     assert.equal(distanceText(723), '723 LY');

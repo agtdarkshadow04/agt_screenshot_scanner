@@ -200,7 +200,9 @@ export function readStellar(line: ClassifiedLine, patterns: readonly (readonly [
   const pattern = patterns.find(([, v]) => v === choice.value)![0];
   const out: ReturnType<typeof readStellar> = {};
   // The class's own characters must each be likely: its margin can come from one character against many near ones.
-  const classCharacters = choice.match.parts[pattern.length - 1].probabilities.slice(0, choice.value.stellarClass.length);
+  // In a far pattern, the last part starts with "LY//" before the class.
+  const offset = choice.value.far ? 'LY//'.length : 0;
+  const classCharacters = choice.match.parts[pattern.length - 1].probabilities.slice(offset, offset + choice.value.stellarClass.length);
   for (const key of ['stellarClass', 'water', 'dissonant'] as const) {
     if (key === 'stellarClass' && Math.min(...classCharacters) < CLASS_FLOOR) continue;
     const reading = fieldOf(choice, pattern, key);
@@ -285,9 +287,11 @@ export function readTrade(line: ClassifiedLine, patterns: readonly (readonly [Pa
     // digit reads none.
     const rival = choice.scored.filter((e) => e.value[sign] !== choice.value[sign] && strong(e.match)).reduce((m, e) => Math.max(m, e.match.score), -Infinity);
     const margin = choice.match.score - rival;
-    if (!status || textStatus({ ...literalStats(choice.match, pattern), margin }, GALAXY_THRESHOLDS) === null) return null;
+    const signStatus = textStatus({ ...literalStats(choice.match, pattern), margin }, GALAXY_THRESHOLDS);
+    if (!status || !signStatus) return null;
     const value = Number(`${digits[0].text}.${digits[1].text}`) * (choice.value[sign] ? -1 : 1);
-    return { value, status };
+    // The sign is part of the value: confirmed only when both are.
+    return { value, status: status === 'confirmed' && signStatus === 'confirmed' ? 'confirmed' : 'read' };
   };
   const sell = number(1, 'sellSign');
   if (sell) out.sellPercent = sell;
