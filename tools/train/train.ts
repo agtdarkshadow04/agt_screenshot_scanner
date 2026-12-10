@@ -455,7 +455,7 @@ function random(seed: number): () => number {
 }
 
 /** How often a training picture gets a star: a bright dot behind the HUD text, which segmentation joins to the character. */
-const STAR_RATE = 0.25;
+const STAR_RATE = 0.1;
 
 /**
  * A character picture moved by up to a pixel and with its contrast changed, as the network sees it in training, and
