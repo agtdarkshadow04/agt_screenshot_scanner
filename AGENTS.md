@@ -38,9 +38,10 @@ Requires Node.js 26 and npm 11.20 or newer within npm 11 (`engines`, `engine-str
 ```bash
 npm run check           # lint + test + build — run this before every commit
 npm run lint            # tsc -b over the app, node and server projects (strict, no unused symbols; no ESLint)
-npm test                # test:client (src/lib/*.test.ts) + test:server (server/test/*.test.ts)
+npm test                # test:client (src/lib/*.test.ts, tests/corpus/*.test.ts) + test:server (server/test/*.test.ts)
 npm run test:e2e        # build, then the Playwright browser tests in tests/e2e/ against the real server (needs Chromium)
 npm run build           # Vite build → dist/, server bundle → dist-server/index.mjs
+npm run test:corpus     # the reading pipeline over the corpus checkout in corpus/ (README, Test corpus); not part of check
 npm run check:licenses  # every package in package-lock.json has an AGPL-compatible licence (CI runs it)
 npm run dev:server      # build and run the server on 127.0.0.1:8085 (reads ./config.yaml if present; data in ./data/)
 npm run dev             # Vite dev server on :5173, proxies /api/ to :8085
@@ -58,7 +59,8 @@ npx playwright test tests/e2e/pages.spec.ts -g "name"   # one browser test file,
 `PLAYWRIGHT_CHROMIUM_EXECUTABLE` pointing at an installed one). CI (`.github/workflows/ci.yml`) runs `npm ci`, the
 install-script check (STACK-7), the licence check and `npm run check`, then `npm run test:e2e`, and builds the image
 with `SOURCE_COMMIT` and starts the Compose stack until it is healthy, checking that the bundle's Source code link
-names the commit (TEST-8), on pull requests and pushes to `main`.
+names the commit (TEST-8), and `npm run test:corpus` on the corpus checked out at `tests/corpus/corpus.lock` (cached
+per commit, no credentials), on pull requests and pushes to `main`.
 
 ## Where things live
 
@@ -95,6 +97,9 @@ names the commit (TEST-8), on pull requests and pushes to `main`.
 | `src/agt-base.css`, `src/styles.css` | The AGT base stylesheet, copied unmodified (UI-16); the app's own rules |
 | `public/` | The AGT logo, the fonts and their licence files, copied unmodified from the spec's `assets/` (UI-15); `server/test/assets.test.ts` checks them by SHA-256 |
 | `scripts/check-licenses.mjs` | The licence check: every package's SPDX expression must be satisfiable from the allowlist (`CC-BY-4.0` only for dev packages) |
+| `src/lib/scanner.ts` | The reading pipeline's entry point (`docs/PLAN.md` §5): `scanScreenshot()` on an RGBA image returns the screen type (or null to ask the player) and the fields read with their status. Until step 4 it detects nothing |
+| `tests/corpus/` | The corpus harness (`docs/PLAN.md` §10): `corpus.lock` (the corpus commit), `corpus.ts` (reads `corpus.json` and the `expected.json` files), `decode.ts` (`jpeg-js`, `pngjs`), `harness.ts` (`runCase()`, the summary, `TARGETS`, `checkResults()` against `baseline.json`), `run.ts` (`npm run test:corpus`), `fixtures.test.ts` and `harness.test.ts` (run by `npm test`) |
+| `tests/fixtures/screens/` | Screenshot fixtures copied unchanged from the corpus at the locked commit, with `fixtures.json` (setup, screen type, SHA-256, expected values) |
 | `tests/e2e/`, `playwright.config.ts` | Browser tests (TEST-6): `setup.e2e.ts` runs first-run setup; `fixtures.ts` fails a test on any console error or CSP violation; `pages.spec.ts` (axe WCAG 2.2 AA, the Source code link), `dialogs.spec.ts` (A11Y-2), `layout.spec.ts` (UI-12 widths, 2× text) |
 | `Dockerfile`, `docker-compose.yml`, `.env.example`, `deploy/` | DEP-1 image (`ARG SOURCE_COMMIT`), DEP-2 Compose stack (passes `SOURCE_COMMIT`), the secrets template (DEP-4), the systemd unit (DEP-7) and the Caddy example (DEP-10) |
 
@@ -111,7 +116,10 @@ names the commit (TEST-8), on pull requests and pushes to `main`.
   run time: never import them or anything derived from them into `src/`, so no bundle mixes them with AGPL code.
 - **Test corpus:** the corpus is its own public repository under CC0 1.0 (`docs/PLAN.md` §10), read by CI with no
   credentials. Fixtures in this repository come from it, metadata stripped; never commit a screenshot that is not
-  in the corpus.
+  in the corpus. A change that reads more correctly records `tests/corpus/baseline.json` with
+  `npm run test:corpus -- --update` in the same PR (it refuses a missed target or a regression); never edit the
+  baseline by hand to make a run pass (TEST-5). A lock move is a PR of its own that updates `corpus.lock`, the fixtures
+  (`fixtures.json`) and the baseline; `--accept-regressions` is only for its changed expected values.
 - **Versioning (§21):** the app is pre-1.0 (VER-7): a change that VER-3 calls major bumps the minor version, everything
   else the patch version. Each PR sets `package.json` with `npm version X.Y.Z --no-git-tag-version` relative to the
   last released tag and adds its entries under `## [X.Y.Z] - Unreleased` in `CHANGELOG.md`; if `main` already

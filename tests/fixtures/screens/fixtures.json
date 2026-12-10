@@ -1,0 +1,386 @@
+{
+  "corpusCommit": "cdf9780a462166fad477ede608d3d12ae56e6d4a",
+  "screenshots": [
+    {
+      "path": "isdoraijung/agelemat-x/analysis-visor-1.jpg",
+      "setup": "pc-1920x1080",
+      "screenType": "analysis-visor",
+      "contributor": "fulgre",
+      "sha256": "4562fda00fc79b4fd315d6b814ac0b0001e2f42f7fe9d80a344a316d9fc1a2be",
+      "expected": {
+        "discoverer": "Fulgre",
+        "discoveredAt": "2026-08-22T11:47"
+      }
+    },
+    {
+      "path": "isdoraijung/artissaa/analysis-visor-1.jpg",
+      "setup": "pc-1920x1080",
+      "screenType": "analysis-visor",
+      "contributor": "fulgre",
+      "sha256": "fdc7efef52e75a89e575b47e7a09ce5442680f78810d210ee86f8c90aef43052",
+      "expected": {
+        "discoverer": "Fulgre",
+        "discoveredAt": "2026-12-04T12:27"
+      }
+    },
+    {
+      "path": "isdoraijung/agelemat-x/galaxy-map-1.jpg",
+      "setup": "pc-1920x1080",
+      "screenType": "galaxy-map",
+      "contributor": "fulgre",
+      "sha256": "892431dab6eeb96d591fa3c523a15fdf3734d3188fc946b0f0cb7cbf9df8a07a",
+      "expected": {
+        "selected": "current",
+        "name": "AGT Agelemat X ITF",
+        "galaxy": "Isdoraijung",
+        "region": "Umuiri Cloud",
+        "stellarClass": "F5",
+        "water": true,
+        "dissonant": false,
+        "dominantLifeform": "Gek",
+        "economy": "High Tech",
+        "wealth": "Developing",
+        "conflict": "Unstable",
+        "sellPercent": 63.6,
+        "buyPercent": -21.0,
+        "coreDistanceLy": 662738
+      }
+    },
+    {
+      "path": "isdoraijung/leysan-i/galaxy-map-1.jpg",
+      "setup": "pc-1920x1080",
+      "screenType": "galaxy-map",
+      "contributor": "fulgre",
+      "sha256": "f4510362fe02f7744064fbfdb787233e800670e8e7e3d81b72ee8784ac1133b0",
+      "expected": {
+        "selected": "current",
+        "name": "AGT Leysan I ITF",
+        "galaxy": "Isdoraijung",
+        "region": "Umuiri Cloud",
+        "water": true,
+        "dissonant": false,
+        "sellPercent": 67.9,
+        "buyPercent": -11.7,
+        "coreDistanceLy": 662767,
+        "unreadable": [
+          "stellarClass"
+        ],
+        "note": "A neighbouring system's label covers the stellar class"
+      }
+    },
+    {
+      "path": "isdoraijung/agelemat-x/signal-booster-1.jpg",
+      "setup": "pc-1920x1080",
+      "screenType": "signal-booster",
+      "contributor": "fulgre",
+      "sha256": "22d13df808660fb09a2518935cad5e01137356e13f862ce97d150468aafe8652",
+      "expected": {
+        "coordinates": "043D:0072:0D44:01F6"
+      }
+    },
+    {
+      "path": "isdoraijung/artissaa/signal-booster-1.jpg",
+      "setup": "pc-1920x1080",
+      "screenType": "signal-booster",
+      "contributor": "fulgre",
+      "sha256": "71064180d12ce23aa9c081fc0efc408faf575fc7a1afd8d4e38533e3c786fce8",
+      "expected": {
+        "coordinates": "043D:0072:0D44:0060"
+      }
+    },
+    {
+      "path": "eissentam/ledaniv/analysis-visor-1.png",
+      "setup": "pc-1920x1200",
+      "screenType": "analysis-visor",
+      "contributor": "animalcracker",
+      "sha256": "60f24761b6eff2aeec4071d4739c27e6ca4861b7ef7ccca646f8f1f3524c19b0",
+      "expected": {
+        "discoverer": "AnimalCrackr#374",
+        "discoveredAt": "2026-08-26T20:18"
+      }
+    },
+    {
+      "path": "eissentam/sukihamur-ii/discoveries-1.png",
+      "setup": "pc-1920x1200",
+      "screenType": "discoveries",
+      "contributor": "animalcracker",
+      "sha256": "a83014f0fcc0978e4b7e7ffc710692b16b3024b1fbf46c7b517d9ae5c4b59257",
+      "expected": {
+        "name": "Doggy DCLXIV",
+        "planets": 6,
+        "moons": 0,
+        "planetNames": [
+          "Claren Tau",
+          "Chito 30/U4",
+          "Gata H27",
+          "Iamionn IV",
+          "Levanco Prime",
+          "Doggyworld 9"
+        ],
+        "moonNames": []
+      }
+    },
+    {
+      "path": "eissentam/agt-osukagoy-etf/galaxy-map-1.png",
+      "setup": "pc-1920x1200",
+      "screenType": "galaxy-map",
+      "contributor": "animalcracker",
+      "sha256": "978053626a103e5f9f2609a2f679bb6287dc6f39c3f7953861a6ea42c4f2d32b",
+      "expected": {
+        "selected": "current",
+        "name": "AGT Osukagoy ETF",
+        "galaxy": "Eissentam",
+        "region": "Stvard",
+        "stellarClass": "F3",
+        "water": true,
+        "dissonant": false,
+        "dominantLifeform": "Korvax",
+        "economy": "Power Generation",
+        "wealth": "Failing",
+        "conflict": "Perilous",
+        "sellPercent": 53.5,
+        "buyPercent": -19.1,
+        "coreDistanceLy": 3194
+      }
+    },
+    {
+      "path": "eissentam/ledaniv/photo-mode-1.png",
+      "setup": "pc-1920x1200",
+      "screenType": "photo-mode",
+      "contributor": "animalcracker",
+      "sha256": "607c3f67c9932767da010fafa78e7438c044ac00e87c2a38fdfc547d1e649b74",
+      "expected": {
+        "portalAddress": "11ECF3009FFE",
+        "galaxy": "Eissentam"
+      }
+    },
+    {
+      "path": "hyades/agt-admini-ogdon-htf/analysis-visor-1.jpg",
+      "setup": "pc-2560x1440",
+      "screenType": "analysis-visor",
+      "contributor": "agtdarkshadow04",
+      "sha256": "49e142e1eacd154c5b6c0ba1da0767647269ff5105de11c937f3bb7802fc7ed7",
+      "expected": {
+        "discoverer": "Lulu04223",
+        "discoveredAt": "2026-06-18T02:55"
+      }
+    },
+    {
+      "path": "hyades/agt-ahtima-xviii-htf/analysis-visor-1.jpg",
+      "setup": "pc-2560x1440",
+      "screenType": "analysis-visor",
+      "contributor": "agtdarkshadow04",
+      "sha256": "012dc5e35c63c0f7f6fd8f13fdf5e3c2cf24fa4b67d333d28637b84d0da13ba2",
+      "expected": {
+        "discoverer": "Lulu04223",
+        "discoveredAt": "2026-07-26T21:16"
+      }
+    },
+    {
+      "path": "hyades/agt-ahtima-xviii-htf/discoveries-2.jpg",
+      "setup": "pc-2560x1440",
+      "screenType": "discoveries",
+      "contributor": "agtdarkshadow04",
+      "sha256": "c01d7fdb80d34feb02643c48d71921deb5c27ddeab460aaa8b596a7d1ee8f21f",
+      "expected": {
+        "name": "AGT Ahtima XVIII HTF",
+        "planets": 6,
+        "moons": 0,
+        "planetNames": [
+          "Nofleetwo",
+          "Fuchu 68/L2",
+          "Chfortl R10",
+          "Liusanto Minor",
+          "Zeziusik III",
+          "Anettsod"
+        ],
+        "moonNames": []
+      }
+    },
+    {
+      "path": "hyades/agt-admini-ogdon-htf/discoveries-1.jpg",
+      "setup": "pc-2560x1440",
+      "screenType": "discoveries",
+      "contributor": "agtdarkshadow04",
+      "sha256": "088c87ca288fca784beed059811c6d446412c9cfa7f901c54c64e5cd368b2a69",
+      "expected": {
+        "name": "Admini-Ogdon",
+        "planets": 3,
+        "moons": 0,
+        "planetNames": [
+          "Ibata 17/G8",
+          "Ruleshupr",
+          "Roznyayeun Tahi"
+        ],
+        "moonNames": [],
+        "note": "Taken before the rename reached the discoveries page"
+      }
+    },
+    {
+      "path": "hyades/agt-admini-ogdon-htf/exploration-guide-1.jpg",
+      "setup": "pc-2560x1440",
+      "screenType": "exploration-guide",
+      "contributor": "agtdarkshadow04",
+      "sha256": "223fbbec0b27efda5d48d44621611a53934bc8066b10ae5723a9f7831716db51",
+      "expected": {
+        "name": "Admini-Ogdon",
+        "region": "Bevais",
+        "stellarClass": "G0f",
+        "dominantLifeform": "Vy'keen",
+        "note": "Taken before the rename reached the exploration guide"
+      }
+    },
+    {
+      "path": "hyades/agt-ahtima-xviii-htf/galaxy-map-1.jpg",
+      "setup": "pc-2560x1440",
+      "screenType": "galaxy-map",
+      "contributor": "agtdarkshadow04",
+      "sha256": "a86fd1210f81e926f676674a909d98729689999bb47ee07f4ef06cf0f5210e7e",
+      "expected": {
+        "selected": "current",
+        "name": "AGT Ahtima XVIII HTF",
+        "galaxy": "Hyades",
+        "region": "Bevais",
+        "stellarClass": "F4pf",
+        "water": true,
+        "dissonant": false,
+        "dominantLifeform": "Korvax",
+        "economy": "High Tech",
+        "wealth": "Declining",
+        "conflict": "Lawless",
+        "sellPercent": 58.4,
+        "buyPercent": -22.5,
+        "coreDistanceLy": 662618
+      }
+    },
+    {
+      "path": "hyades/agt-admini-ogdon-htf/galaxy-map-6.jpg",
+      "setup": "pc-2560x1440",
+      "screenType": "galaxy-map",
+      "contributor": "agtdarkshadow04",
+      "sha256": "b4a9838ff7acc29ffcbad4acd9bdb10e7d88c42fcf6281c89958f1bc8ed312fc",
+      "expected": {
+        "selected": "current",
+        "name": "AGT Admini-Ogdon HTF",
+        "galaxy": "Hyades",
+        "stellarClass": "G0f",
+        "water": false,
+        "dissonant": false,
+        "dominantLifeform": "Vy'keen",
+        "economy": "Mining",
+        "wealth": "Flourishing",
+        "sellPercent": 43.1,
+        "buyPercent": -15.0,
+        "conflict": "Stable",
+        "coreDistanceLy": 662726,
+        "unreadable": [
+          "region"
+        ]
+      }
+    },
+    {
+      "path": "hyades/agt-admini-ogdon-htf/photo-mode-1.jpg",
+      "setup": "pc-2560x1440",
+      "screenType": "photo-mode",
+      "contributor": "agtdarkshadow04",
+      "sha256": "03bef41e2e5538174a003516d8e929ade336e9a115ed95e80b1d09f3d248d370",
+      "expected": {
+        "portalAddress": "10C5F3545C3E",
+        "galaxy": "Hyades"
+      }
+    },
+    {
+      "path": "hyades/agt-ahtima-xviii-htf/photo-mode-1.jpg",
+      "setup": "pc-2560x1440",
+      "screenType": "photo-mode",
+      "contributor": "agtdarkshadow04",
+      "sha256": "bb6f80a82ed8b69d05ff741576140c172413dc6455ee3007e404bbff1ec2a7f5",
+      "expected": {
+        "portalAddress": "11BAF3545C3E",
+        "galaxy": "Hyades"
+      }
+    },
+    {
+      "path": "hyades/agt-admini-ogdon-htf/signal-booster-1.jpg",
+      "setup": "pc-2560x1440",
+      "screenType": "signal-booster",
+      "contributor": "agtdarkshadow04",
+      "sha256": "bfa10b46e76144a448d766b8044449f4433ad6e6a464153e596faa6cb7e2cafe",
+      "expected": {
+        "coordinates": "043D:0072:0D44:00C5"
+      }
+    },
+    {
+      "path": "hyades/agt-ahtima-xviii-htf/signal-booster-1.jpg",
+      "setup": "pc-2560x1440",
+      "screenType": "signal-booster",
+      "contributor": "agtdarkshadow04",
+      "sha256": "cf29c4ce633207ed6dc4a139daed72b78ddc7b7e37fe6d44e6cc641608407d0f",
+      "expected": {
+        "coordinates": "043D:0072:0D44:01BA"
+      }
+    },
+    {
+      "path": "eissentam/medneu/analysis-visor-1.png",
+      "setup": "xbox-1920x1080",
+      "screenType": "analysis-visor",
+      "contributor": "animalcracker",
+      "sha256": "c3392d9c097e5770393ae5c2cdece876adbe2853b66fae66336c14d2a064165b",
+      "expected": {
+        "discoverer": "Bufalo04",
+        "discoveredAt": "2020-09-30T10:43"
+      }
+    },
+    {
+      "path": "eissentam/liniation/discoveries-1.png",
+      "setup": "xbox-1920x1080",
+      "screenType": "discoveries",
+      "contributor": "animalcracker",
+      "sha256": "8549efd30c4246508f10a53b836cfd324d55b013af6c1e01e7a6c17e3e082c62",
+      "expected": {
+        "name": "AGT Liniation ETF",
+        "planets": 2,
+        "moons": 0,
+        "planetNames": [
+          "Middlese",
+          "Gooleswo"
+        ],
+        "moonNames": []
+      }
+    },
+    {
+      "path": "eissentam/medneu/galaxy-map-1.png",
+      "setup": "xbox-1920x1080",
+      "screenType": "galaxy-map",
+      "contributor": "animalcracker",
+      "sha256": "314806ac93dd6526bb68336bf32a2985c598da6ef2083376e06407415b298cde",
+      "expected": {
+        "selected": "current",
+        "name": "AGT Medneu-Arj ETF",
+        "galaxy": "Eissentam",
+        "region": "Nehsie",
+        "stellarClass": "G0pf",
+        "water": true,
+        "dissonant": false,
+        "dominantLifeform": "Vy'keen",
+        "economy": "Power Generation",
+        "wealth": "Black Market",
+        "conflict": "Pirate Controlled",
+        "sellPercent": 42.2,
+        "buyPercent": -23.9,
+        "coreDistanceLy": 6529
+      }
+    },
+    {
+      "path": "eissentam/liniation/photo-mode-1.png",
+      "setup": "xbox-1920x1080",
+      "screenType": "photo-mode",
+      "contributor": "animalcracker",
+      "sha256": "f73de53145da33a6561cd53dd0572481d5ca523d7a53b8b33bca050914902f02",
+      "expected": {
+        "portalAddress": "11A8F3009FFE",
+        "galaxy": "Eissentam"
+      }
+    }
+  ]
+}

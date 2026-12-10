@@ -1,0 +1,61 @@
+// Runs the reading pipeline on the committed fixtures (tests/fixtures/screens/, docs/PLAN.md §10): the same checks as
+// `npm run test:corpus`, against the same baseline, without the corpus checkout.
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, it } from 'node:test';
+import type { ScreenType } from '../../src/lib/scanner';
+import { BASELINE_FILE, lockedCommit } from './corpus';
+import { decodeScreenshot } from './decode';
+import { checkResults, runCase, type Baseline, type Case, type ExpectedEntry } from './harness';
+
+const DIR = 'tests/fixtures/screens';
+const fixtures = JSON.parse(readFileSync(join(DIR, 'fixtures.json'), 'utf8')) as {
+  corpusCommit: string;
+  screenshots: { path: string; setup: string; screenType: ScreenType; sha256: string; expected: ExpectedEntry }[];
+};
+const baseline = JSON.parse(readFileSync(BASELINE_FILE, 'utf8')) as Baseline;
+
+describe('screenshot fixtures', () => {
+  it('come from the locked corpus commit', () => {
+    assert.equal(fixtures.corpusCommit, lockedCommit());
+    assert.equal(baseline.corpusCommit, lockedCommit());
+  });
+
+  it('cover every setup and screen type of the corpus test', () => {
+    const covered = new Set(fixtures.screenshots.map((s) => `${s.setup} ${s.screenType}`));
+    assert.equal(covered.size, 17);
+  });
+
+  it('decode to RGBA at their full size', () => {
+    for (const shot of fixtures.screenshots) {
+      const image = decodeScreenshot(join(DIR, shot.path));
+      assert.equal(image.data.length, image.width * image.height * 4, shot.path);
+      assert.ok(image.width >= 1000 && image.height >= 700, shot.path);
+    }
+  });
+
+  it('read as the baseline records, with no wrong type and no wrong value', () => {
+    const results = fixtures.screenshots.map((shot) => {
+      const testCase: Case = { path: shot.path, setup: shot.setup, screenType: shot.screenType, expected: shot.expected };
+      return runCase(testCase, decodeScreenshot(join(DIR, shot.path)));
+    });
+    for (const result of results) {
+      assert.notEqual(result.type, 'wrong', result.path);
+      for (const [field, outcome] of Object.entries(result.fields)) assert.notEqual(outcome.outcome, 'wrong', `${result.path} ${field}`);
+    }
+    const { failures, regressions, changes } = checkResults(results, baseline, { rates: false });
+    assert.deepEqual(failures, []);
+    assert.deepEqual(regressions, []);
+    assert.deepEqual(changes, []);
+  });
+
+  it('are the corpus files as recorded, listed once each', () => {
+    const paths = fixtures.screenshots.map((s) => s.path);
+    assert.equal(new Set(paths).size, paths.length);
+    for (const shot of fixtures.screenshots) {
+      assert.equal(createHash('sha256').update(readFileSync(join(DIR, shot.path))).digest('hex'), shot.sha256, shot.path);
+    }
+  });
+});

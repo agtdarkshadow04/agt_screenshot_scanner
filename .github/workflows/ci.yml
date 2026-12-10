@@ -56,6 +56,39 @@ jobs:
             test-results/
           retention-days: 7
 
+  corpus:
+    name: npm run test:corpus
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
+      - name: Read the locked corpus commit
+        id: lock
+        run: echo "commit=$(cat tests/corpus/corpus.lock)" >> "$GITHUB_OUTPUT"
+      # The corpus is public (CC0 1.0): no credentials, no key or secret. The cache keeps the checkout of the locked
+      # commit, so runs download it (about 650 MB) only when the lock changes (docs/PLAN.md §10).
+      - name: Restore the corpus checkout
+        id: cache
+        uses: actions/cache@v6
+        with:
+          path: corpus
+          key: corpus-${{ steps.lock.outputs.commit }}
+      - name: Check out the corpus at the locked commit
+        if: steps.cache.outputs.cache-hit != 'true'
+        uses: actions/checkout@v7
+        with:
+          repository: agtdarkshadow04/agt_screenshot_scanner_corpus
+          ref: ${{ steps.lock.outputs.commit }}
+          path: corpus
+          fetch-depth: 1
+          persist-credentials: false
+      - run: npm run test:corpus
+
   docker:
     name: Docker Compose stack (TEST-8)
     runs-on: ubuntu-24.04
