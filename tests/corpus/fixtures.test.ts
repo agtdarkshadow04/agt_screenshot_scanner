@@ -64,6 +64,24 @@ describe('screenshot fixtures', () => {
     }
   });
 
+  it('read the galaxy and the core distance, and leave them missing without the recognizer', () => {
+    const recognizer = loadRecognizer();
+    const texts = fixtures.screenshots.filter((s) => s.screenType === 'photo-mode' || s.screenType === 'galaxy-map');
+    let read = 0;
+    for (const shot of texts) {
+      const image = decodeScreenshot(join(DIR, shot.path));
+      const { fields } = scanScreenshot(image, { recognizer });
+      for (const field of ['galaxy', 'coreDistanceLy'] as const) {
+        if (fields[field] === undefined) continue;
+        assert.equal(fields[field].value, shot.expected[field], `${shot.path} ${field}`);
+        read += 1;
+      }
+      assert.equal(scanScreenshot(image).fields.galaxy, undefined, shot.path);
+      assert.equal(scanScreenshot(image).fields.coreDistanceLy, undefined, shot.path);
+    }
+    assert.ok(read >= 14, `${read} read`);
+  });
+
   it('are the corpus files as recorded, listed once each', () => {
     const paths = fixtures.screenshots.map((s) => s.path);
     assert.equal(new Set(paths).size, paths.length);
