@@ -19,22 +19,30 @@ export interface FieldReading {
 }
 
 export interface ScanResult {
-  /** The detected screen type, or null when the app must ask the player for it. */
+  /**
+   * The detected screen type, or the one the player chose (`ScanOptions.screenType`, always kept); null only when
+   * the app must ask the player for it.
+   */
   screenType: ScreenType | null;
-  /** The landmarks that confirmed the type and locate its panel. */
+  /**
+   * Whether the type's landmarks were found. A chosen type can come back unconfirmed: the app goes on with it and
+   * offers the crop boxes (docs/PLAN.md §5 step 3) instead of asking again.
+   */
+  confirmed: boolean;
+  /** The landmarks that confirmed the type and locate its panel, or null. */
   landmarks: Landmarks | null;
   /** The fields read, by name. */
   fields: Partial<Record<string, FieldReading>>;
 }
 
 export interface ScanOptions {
-  /** A type the player chose: it skips the classifier but still needs its landmarks. */
+  /** A type the player chose: it skips the classifier and is kept; its landmarks are still looked for. */
   screenType?: ScreenType;
 }
 
 /** Reads one screenshot. */
 export function scanScreenshot(image: RgbaImage, options: ScanOptions = {}): ScanResult {
   checkImage(image);
-  const { screenType, landmarks } = detectScreen(image, options.screenType);
-  return { screenType, landmarks, fields: {} };
+  const { screenType, confirmed, landmarks } = detectScreen(image, options.screenType);
+  return { screenType, confirmed, landmarks, fields: {} };
 }

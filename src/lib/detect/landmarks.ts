@@ -277,22 +277,38 @@ interface TextLine extends Box {
   marks: number;
 }
 
-/** Lines of text: character-sized marks in a row, close to each other. */
+/**
+ * Lines of text: character-sized marks in a row, close to each other. Marks are taken left to right, so a line whose
+ * right edge is more than 12 u behind the current mark can never grow again: it leaves the active list, which keeps
+ * the cost near linear on scenes full of specks (snow, stars) where every mark starts a line.
+ */
 export function textLines(mask: BinaryImage, u: number, { minHeight = 6, maxHeight = 24 } = {}): TextLine[] {
   const marks = components(mask, { minArea: Math.max(2, 3 * u * u) }).filter(
     (c) => c.y1 - c.y0 <= maxHeight * u && c.x1 - c.x0 <= 24 * u && c.y1 - c.y0 >= 2 * u,
   );
   marks.sort((a, b) => a.x0 - b.x0);
-  const lines: (TextLine & { tall: number })[] = [];
+  type Line = TextLine & { tall: number };
+  const lines: Line[] = [];
+  let active: Line[] = [];
+  let pruned = Number.NEGATIVE_INFINITY;
   for (const m of marks) {
+    // Prune once the marks have moved on by a few units, not at every mark.
+    if (m.x0 - pruned > 4 * u) {
+      active = active.filter((l) => m.x0 - l.x1 <= 12 * u);
+      pruned = m.x0;
+    }
     const cy = (m.y0 + m.y1) / 2;
     const tall = m.y1 - m.y0 >= minHeight * u;
-    const line = lines.find((l) => cy >= l.y0 - 2 * u && cy <= l.y1 + 2 * u && m.x0 - l.x1 <= 12 * u && m.x0 >= l.x0);
+    const line = active.find((l) => cy >= l.y0 - 2 * u && cy <= l.y1 + 2 * u && m.x0 - l.x1 <= 12 * u && m.x0 >= l.x0);
     if (line) {
       Object.assign(line, union([line, m]));
       line.marks += 1;
       if (tall) line.tall += 1;
-    } else lines.push({ x0: m.x0, y0: m.y0, x1: m.x1, y1: m.y1, marks: 1, tall: tall ? 1 : 0 });
+    } else {
+      const added: Line = { x0: m.x0, y0: m.y0, x1: m.x1, y1: m.y1, marks: 1, tall: tall ? 1 : 0 };
+      lines.push(added);
+      active.push(added);
+    }
   }
   return lines.filter((l) => l.tall >= 2);
 }
@@ -317,12 +333,14 @@ export function boosterLabel(image: RgbaImage): { title: Box; coordinates: Box }
   const full = { x0: 0, y0: 0, x1: image.width, y1: image.height };
   const mask = colorMask(image, full, isLabelText);
   const lines = textLines(mask, u);
-  for (const a of lines) {
+  const titles = lines.filter((a) => {
     const aw = a.x1 - a.x0;
-    if (a.marks < 9 || a.marks > 20 || aw < 80 * u || aw > 170 * u || a.y1 - a.y0 > 26 * u) continue;
-    for (const b of lines) {
-      const bw = b.x1 - b.x0;
-      if (b === a || b.marks < 14 || bw < 120 * u || bw > 280 * u) continue;
+    return a.marks >= 9 && a.marks <= 20 && aw >= 80 * u && aw <= 170 * u && a.y1 - a.y0 <= 26 * u;
+  });
+  const coordinates = lines.filter((b) => b.marks >= 14 && b.x1 - b.x0 >= 120 * u && b.x1 - b.x0 <= 280 * u);
+  for (const a of titles) {
+    for (const b of coordinates) {
+      if (b === a) continue;
       const gap = b.y0 - a.y1;
       if (gap < -2 * u || gap > 18 * u || Math.abs(b.x0 - a.x0) > 34 * u) continue;
       if (colons(mask, b, u) !== 4) continue;

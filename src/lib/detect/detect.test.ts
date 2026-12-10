@@ -10,7 +10,7 @@ import { SCREEN_TYPES, type ScreenType } from '../screenTypes';
 import model from './classifierModel.json';
 import { classify, loadClassifier, type ClassifierModel } from './classifier';
 import { detectScreen, MIN_SIZE } from './detect';
-import { findLandmarks, VERIFIERS } from './landmarks';
+import { findLandmarks, textLines, VERIFIERS } from './landmarks';
 import { FEATURES, thumbnailFeatures } from './thumbnail';
 
 const DIR = 'tests/fixtures/screens';
@@ -46,6 +46,7 @@ describe('the classifier', () => {
     assert.ok(Math.abs(ranked.reduce((sum, r) => sum + r.probability, 0) - 1) < 1e-6);
   });
 
+  // The fixtures are part of the training set (docs/PLAN.md §5): this checks the model file, not how it generalizes.
   it('ranks each fixture’s type first', () => {
     for (const shot of fixtures) {
       assert.equal(classify(thumbnailFeatures(shot.image))[0].screenType, shot.screenType, shot.path);
@@ -62,6 +63,7 @@ describe('screen type detection', () => {
         assert.equal(landmarks, null, shot.path);
         continue;
       }
+      assert.equal(detectScreen(shot.image).confirmed, true, shot.path);
       assert.equal(screenType, shot.screenType, shot.path);
       assert.equal(landmarks?.screenType, screenType, shot.path);
       confirmed += 1;
@@ -76,23 +78,65 @@ describe('screen type detection', () => {
     }
   });
 
-  it('checks a type the player chose against its landmarks', () => {
+  it('keeps a type the player chose, confirmed only by its own landmarks', () => {
     for (const shot of fixtures) {
       for (const type of Object.keys(VERIFIERS) as ScreenType[]) {
         if (type === shot.screenType) continue;
         assert.equal(findLandmarks(shot.image, type), null, `${shot.path} as ${type}`);
-        assert.equal(detectScreen(shot.image, type).screenType, null, `${shot.path} as ${type}`);
+        assert.deepEqual(detectScreen(shot.image, type), { screenType: type, confirmed: false, landmarks: null }, `${shot.path} as ${type}`);
       }
+      const own = detectScreen(shot.image, shot.screenType);
+      assert.equal(own.screenType, shot.screenType, shot.path);
+      assert.equal(own.confirmed, own.landmarks !== null, shot.path);
+      if (VERIFIERS[shot.screenType]) assert.equal(own.confirmed, detectScreen(shot.image).screenType !== null, shot.path);
     }
   });
 
-  it('asks for blank and small images', () => {
+  it('keeps a chosen type that has no verifier, unconfirmed', () => {
+    const shot = fixtures.find((s) => s.screenType === 'discoveries');
+    assert.ok(shot);
+    for (const type of ['trade-terminal', 'system-view'] as const) {
+      assert.deepEqual(detectScreen(shot.image, type), { screenType: type, confirmed: false, landmarks: null });
+    }
+  });
+
+  it('asks for blank and small images, and keeps a chosen type unconfirmed', () => {
     assert.equal(detectScreen(blank(1920, 1080)).screenType, null);
     assert.equal(detectScreen(blank(1920, 1080, 255)).screenType, null);
     const shot = fixtures.find((s) => s.screenType === 'discoveries');
     assert.ok(shot);
     const small = crop(shot.image, { x0: 0, y0: 0, x1: MIN_SIZE.width - 1, y1: MIN_SIZE.height });
     assert.equal(detectScreen(small).screenType, null);
-    assert.equal(detectScreen(small, 'discoveries').screenType, null);
+    assert.deepEqual(detectScreen(small, 'discoveries'), { screenType: 'discoveries', confirmed: false, landmarks: null });
+  });
+});
+
+describe('text lines', () => {
+  it('stay fast on a scene of specks that each start a line', () => {
+    // 2560 × 1440 at 4/3 HUD units: a 3 × 4 px speck every 20 px across and 7 px down, about 26,000 marks, none
+    // close enough to the next to join it.
+    const width = 2560;
+    const height = 1440;
+    const data = new Uint8Array(width * height);
+    for (let y = 0; y + 4 < height; y += 7) {
+      for (let x = 0; x + 3 < width; x += 20) {
+        for (let dy = 0; dy < 4; dy += 1) data.fill(1, (y + dy) * width + x, (y + dy) * width + x + 3);
+      }
+    }
+    const started = performance.now();
+    assert.deepEqual(textLines({ width, height, data }, 4 / 3), []);
+    assert.ok(performance.now() - started < 500, `${(performance.now() - started).toFixed(0)} ms`);
+  });
+
+  it('join marks in a row and keep separate rows apart', () => {
+    const width = 200;
+    const height = 60;
+    const data = new Uint8Array(width * height);
+    const mark = (x: number, y: number) => { for (let dy = 0; dy < 8; dy += 1) data.fill(1, (y + dy) * width + x, (y + dy) * width + x + 4); };
+    for (let x = 10; x < 100; x += 8) mark(x, 5);
+    for (let x = 10; x < 60; x += 8) mark(x, 40);
+    mark(150, 5);
+    const lines = textLines({ width, height, data }, 1).map(({ x0, y0, x1, y1, marks }) => [x0, y0, x1, y1, marks]);
+    assert.deepEqual(lines, [[10, 5, 102, 13, 12], [10, 40, 62, 48, 7]]);
   });
 });

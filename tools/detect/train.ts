@@ -25,7 +25,7 @@ if (isMainThread) {
   const lock = lockedCommit();
   if (checkoutCommit(dir) !== lock) throw new Error(`${dir} must be a checkout of the corpus at ${lock}`);
   const index = JSON.parse(readFileSync(join(dir, 'corpus.json'), 'utf8')) as { screenshots: Shot[] };
-  const shots = index.screenshots.filter((s) => !s.crop).sort((a, b) => a.path.localeCompare(b.path));
+  const shots = index.screenshots.filter((s) => !s.crop).sort((a, b) => (a.path < b.path ? -1 : a.path > b.path ? 1 : 0)); // Code units: the same order in every locale.
   const features: Float32Array[] = new Array(shots.length);
   const n = availableParallelism();
   await Promise.all(Array.from({ length: n }, (_, k) => new Promise<void>((resolve, reject) => {
