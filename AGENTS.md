@@ -44,6 +44,7 @@ npm run build           # Vite build → dist/, server bundle → dist-server/in
 npm run test:corpus     # the reading pipeline over the corpus checkout in corpus/ (README, Test corpus); not part of check
 npm run train:classifier  # retrain src/lib/detect/classifierModel.json on the corpus checkout (when the lock moves)
 npm run cut:templates   # cut public/glyphs/templates.json from the corpus checkout, after a held-out report (when the lock moves)
+npm run train:recognizer  # train public/recognizer/model.json and model.bin on the corpus checkout, after a held-out report (when the lock moves or a reader changes)
 npm run check:licenses  # every package in package-lock.json has an AGPL-compatible licence (CI runs it)
 npm run dev:server      # build and run the server on 127.0.0.1:8085 (reads ./config.yaml if present; data in ./data/)
 npm run dev             # Vite dev server on :5173, proxies /api/ to :8085
@@ -99,12 +100,16 @@ per commit, no credentials), on pull requests and pushes to `main`.
 | `src/agt-base.css`, `src/styles.css` | The AGT base stylesheet, copied unmodified (UI-16); the app's own rules |
 | `public/` | The AGT logo, the fonts and their licence files, copied unmodified from the spec's `assets/` (UI-15); `server/test/assets.test.ts` checks them by SHA-256 |
 | `scripts/check-licenses.mjs` | The licence check: every package's SPDX expression must be satisfiable from the allowlist (`CC-BY-4.0` only for dev packages) |
-| `src/lib/scanner.ts`, `src/lib/screenTypes.ts` | The reading pipeline's entry point (`docs/PLAN.md` §5): `scanScreenshot()` on an RGBA image returns the screen type (or null to ask the player; a chosen type is kept, with `confirmed` false when its landmarks are missing), its landmarks, and the fields read with their status (`portalAddress` in photo mode and `coordinates` on a signal booster, given `templates`); `SCREEN_TYPES` |
+| `src/lib/scanner.ts`, `src/lib/screenTypes.ts` | The reading pipeline's entry point (`docs/PLAN.md` §5): `scanScreenshot()` on an RGBA image returns the screen type (or null to ask the player; a chosen type is kept, with `confirmed` false when its landmarks are missing), its landmarks, and the fields read with their status (`portalAddress` in photo mode and `coordinates` on a signal booster, given `templates`; `galaxy` in photo mode and on the galaxy map and `coreDistanceLy`, given `recognizer`); `SCREEN_TYPES` |
 | `src/lib/location/` | Location (§5 step 6): `address.ts` (portal address ⇄ coordinates, the format and region checks of §6), `templates.ts` (`parseTemplates()` for templates.json, `sampleWindow()` at one pixel per HUD unit, `matchWindow()`: normalized cross-correlation at the best offset, with score and margin; `fieldStatus()`: every character above the thresholds or the field is missing), `glyphs.ts` (the 12 glyph cells fitted to the strip's ink, `readPortalAddress()`, `PORTAL_THRESHOLDS`), `coordinates.ts` (the booster line split at its empty columns and colons, `readCoordinates()`, `HEX_THRESHOLDS`) |
 | `public/glyphs/` | `templates.json` (the portal glyph and coordinate character templates; never edit or bundle it) and its `LICENSE` |
+| `src/lib/recognizer/` | The text recognizer (§5 steps 4–5, §6): `segment.ts` (a line of light text thresholded on its brightest channel, split into characters by connected components, marks sharing columns joined, marks off the line and specks dropped; each character's 16 × 16 picture and its size and place against the cap height, and its two halves when it is wide enough to be two touching characters), `model.ts` (`parseRecognizer()`, the network's inference on `Float32Array`), `decode.ts` (`matchText()` and `chooseText()`, the constrained decode of a closed list: every allowed text scored against the line, split characters and set-apart end marks allowed, the best value with its margin; `readFormat()` for formats), `galaxy.ts` (the galaxy under the photo mode strip and on the galaxy map, the core distance, their thresholds) |
+| `src/lib/vocabulary.ts` | The closed lists (§6), compiled from the corpus's expected values: `GALAXIES` |
+| `public/recognizer/` | `model.json` (the manifest: features, layers, character set, SHA-256) and `model.bin` (the weights; never edit or bundle them) and their `LICENSE` |
 | `src/lib/image/` | The image core: `rgba.ts` (`RgbaImage`, boxes, `uiScale()`: one HUD unit in pixels, `toGray()`, `resizeArea()`), `mask.ts` (Otsu, plain and adaptive thresholds, colour masks, row and column counts, `runs()`), `components.ts` (connected components) |
 | `src/lib/detect/` | Screen type detection (§5 step 2): `detect.ts` (`detectScreen()`: every type with a verifier in classifier order, the first confirmed wins; a type the player chose is kept, with `confirmed` saying whether its landmarks were found), `landmarks.ts` (one verifier per type in `VERIFIERS`, every size in HUD units; a type without one is never confirmed), `classifier.ts` and `thumbnail.ts` (the softmax model over 32×18 RGB features), `classifierModel.json` (generated by `npm run train:classifier`; never edit by hand) |
 | `tools/templates/` | `cut.ts` (`npm run cut:templates`): cuts the glyph and character windows out of the corpus with the readers' own code, reports their accuracy with each system held out (5 folds), and writes `public/glyphs/templates.json` |
+| `tools/train/` | `train.ts` (`npm run train:recognizer`): cuts the text lines with the readers' own code, labels their characters from `expected.json` (the widest characters split when the text is longer), adds copies shrunk to 0.8 and 0.62, trains the network (Adam, jittered pictures, seeded) in worker threads, reports the text fields with each system held out (5 folds), and writes `public/recognizer/` |
 | `tools/detect/` | Dev tools on the corpus checkout: `train.ts` (`npm run train:classifier`) and `measure.ts`, which runs every verifier on every uncropped screenshot and lists misses, false accepts and each verifier's slowest screenshot (build with esbuild as in `train:classifier`, run with the corpus directory and optionally one type) |
 | `tests/corpus/` | The corpus harness (`docs/PLAN.md` §10): `corpus.lock` (the corpus commit), `corpus.ts` (reads `corpus.json` and the `expected.json` files), `decode.ts` (`jpeg-js`, `pngjs`), `harness.ts` (`runCase()`, the summary, `TARGETS`, `checkResults()` against `baseline.json`), `run.ts` (`npm run test:corpus`), `fixtures.test.ts` and `harness.test.ts` (run by `npm test`) |
 | `tests/fixtures/screens/` | Screenshot fixtures copied unchanged from the corpus at the locked commit, with `fixtures.json` (setup, screen type, SHA-256, expected values) |
@@ -124,13 +129,15 @@ per commit, no credentials), on pull requests and pushes to `main`.
   the game's typeface Hello Games') are served as their own file and fetched at run time: never import them or
   anything derived from them into `src/`, so no bundle mixes the game's designs with AGPL code
   (`src/lib/location/location.test.ts` checks it). Never edit the file by hand: `npm run cut:templates` writes it.
+  The text recognizer's model (`public/recognizer/`, trained on the game's typeface) is kept the same way:
+  `npm run train:recognizer` writes it, nothing under `src/` imports it (`src/lib/recognizer/recognizer.test.ts`).
 - **Test corpus:** the corpus is its own public repository under CC0 1.0 (`docs/PLAN.md` §10), read by CI with no
   credentials. Fixtures in this repository come from it, metadata stripped; never commit a screenshot that is not
   in the corpus. A change that reads more correctly records `tests/corpus/baseline.json` with
   `npm run test:corpus -- --update` in the same PR (it refuses a missed target or a regression); never edit the
   baseline by hand to make a run pass (TEST-5). A lock move is a PR of its own that updates `corpus.lock`, the fixtures
-  (`fixtures.json`), the classifier (`npm run train:classifier`), the templates (`npm run cut:templates`, whose
-  held-out report goes in the PR) and the baseline; `--accept-regressions` is only for
+  (`fixtures.json`), the classifier (`npm run train:classifier`), the templates (`npm run cut:templates`) and the
+  recognizer (`npm run train:recognizer`), whose held-out reports go in the PR, and the baseline; `--accept-regressions` is only for
   its changed expected values. A landmark change runs `tools/detect/measure.ts` over the corpus: a verifier must accept
   no screenshot of another type (the scanner must never name a wrong type).
 - **Versioning (§21):** the app is pre-1.0 (VER-7): a change that VER-3 calls major bumps the minor version, everything

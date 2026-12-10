@@ -1,10 +1,10 @@
 {
   "corpusCommit": "cdf9780a462166fad477ede608d3d12ae56e6d4a",
   "fillRate": {
-    "pc-1920x1080": 0.069652,
-    "pc-1920x1200": 0.059072,
-    "pc-2560x1440": 0.077685,
-    "xbox-1920x1080": 0.085859
+    "pc-1920x1080": 0.186567,
+    "pc-1920x1200": 0.198312,
+    "pc-2560x1440": 0.183525,
+    "xbox-1920x1080": 0.217172
   },
   "screenshots": {
     "eissentam/agt-osukagoy-etf/analysis-visor-1.png": {
@@ -19,15 +19,23 @@
     },
     "eissentam/agt-osukagoy-etf/galaxy-map-1.png": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "eissentam/agt-osukagoy-etf/photo-mode-1.png": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -43,15 +51,23 @@
     },
     "eissentam/anonom-ahik-xiv/galaxy-map-1.png": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "eissentam/anonom-ahik-xiv/photo-mode-1.png": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -67,24 +83,32 @@
     },
     "eissentam/derbent-mon/galaxy-map-1.png": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy"
+      ],
+      "filled": [
+        "coreDistanceLy"
+      ]
     },
     "eissentam/derbent-mon/photo-mode-1.png": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
     "eissentam/derbent-mon/photo-mode-2.png": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -100,15 +124,23 @@
     },
     "eissentam/kazumio-wuh/galaxy-map-1.png": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "eissentam/kazumio-wuh/photo-mode-1.png": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -124,24 +156,34 @@
     },
     "eissentam/ledaniv/galaxy-map-1.png": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "eissentam/ledaniv/photo-mode-1.png": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
     "eissentam/ledaniv/photo-mode-2.png": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -157,24 +199,32 @@
     },
     "eissentam/libiro/galaxy-map-1.png": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy"
+      ],
+      "filled": [
+        "coreDistanceLy"
+      ]
     },
     "eissentam/libiro/photo-mode-1.png": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
     "eissentam/libiro/photo-mode-2.png": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -190,24 +240,32 @@
     },
     "eissentam/liniation/galaxy-map-1.png": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy"
+      ],
+      "filled": [
+        "coreDistanceLy"
+      ]
     },
     "eissentam/liniation/photo-mode-1.png": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
     "eissentam/liniation/photo-mode-2.png": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -223,24 +281,32 @@
     },
     "eissentam/medneu/galaxy-map-1.png": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy"
+      ],
+      "filled": [
+        "coreDistanceLy"
+      ]
     },
     "eissentam/medneu/photo-mode-1.png": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
     "eissentam/medneu/photo-mode-2.png": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -256,15 +322,23 @@
     },
     "eissentam/michiz/galaxy-map-1.png": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "eissentam/michiz/photo-mode-1.png": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -280,15 +354,23 @@
     },
     "eissentam/oakehar-jer/galaxy-map-1.png": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "eissentam/oakehar-jer/photo-mode-1.png": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -304,24 +386,32 @@
     },
     "eissentam/rogozh-oku/galaxy-map-1.png": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy"
+      ],
+      "filled": [
+        "coreDistanceLy"
+      ]
     },
     "eissentam/rogozh-oku/photo-mode-1.png": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
     "eissentam/rogozh-oku/photo-mode-2.png": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -338,9 +428,11 @@
     "eissentam/satsus-ix/photo-mode-1.png": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -356,15 +448,23 @@
     },
     "eissentam/sukihamur-ii/galaxy-map-1.png": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "eissentam/sukihamur-ii/photo-mode-1.png": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -380,24 +480,32 @@
     },
     "eissentam/tiemengc/galaxy-map-1.png": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy"
+      ],
+      "filled": [
+        "coreDistanceLy"
+      ]
     },
     "eissentam/tiemengc/photo-mode-1.png": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
     "eissentam/tiemengc/photo-mode-2.png": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -413,24 +521,32 @@
     },
     "eissentam/toyevsk-detas/galaxy-map-1.png": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy"
+      ],
+      "filled": [
+        "coreDistanceLy"
+      ]
     },
     "eissentam/toyevsk-detas/photo-mode-1.png": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
     "eissentam/toyevsk-detas/photo-mode-2.png": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -446,24 +562,34 @@
     },
     "eissentam/uefuku/galaxy-map-1.png": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "eissentam/uefuku/photo-mode-1.png": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
     "eissentam/uefuku/photo-mode-2.png": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -479,15 +605,23 @@
     },
     "eissentam/ushino-ebig-vi/galaxy-map-1.png": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "eissentam/ushino-ebig-vi/photo-mode-1.png": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -503,24 +637,32 @@
     },
     "eissentam/usmotr/galaxy-map-1.png": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy"
+      ],
+      "filled": [
+        "coreDistanceLy"
+      ]
     },
     "eissentam/usmotr/photo-mode-1.png": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
     "eissentam/usmotr/photo-mode-2.png": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -536,15 +678,21 @@
     },
     "eissentam/vinymitas/galaxy-map-1.png": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy"
+      ],
+      "filled": [
+        "coreDistanceLy"
+      ]
     },
     "eissentam/vinymitas/photo-mode-1.png": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -560,24 +708,32 @@
     },
     "eissentam/zumishima/galaxy-map-1.png": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "galaxy"
+      ],
+      "filled": [
+        "galaxy"
+      ]
     },
     "eissentam/zumishima/photo-mode-1.png": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
     "eissentam/zumishima/photo-mode-2.png": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -603,15 +759,23 @@
     },
     "hyades/agt-admini-ogdon-htf/galaxy-map-6.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "hyades/agt-admini-ogdon-htf/photo-mode-1.jpg": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -646,15 +810,23 @@
     },
     "hyades/agt-ahtima-xviii-htf/galaxy-map-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "hyades/agt-ahtima-xviii-htf/photo-mode-1.jpg": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -689,15 +861,23 @@
     },
     "hyades/agt-almgaen-htf/galaxy-map-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "hyades/agt-almgaen-htf/photo-mode-1.jpg": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -732,15 +912,23 @@
     },
     "hyades/agt-amramf-htf/galaxy-map-6.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "hyades/agt-amramf-htf/photo-mode-1.jpg": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -775,15 +963,23 @@
     },
     "hyades/agt-ankanes-htf/galaxy-map-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "hyades/agt-ankanes-htf/photo-mode-1.jpg": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -808,15 +1004,23 @@
     },
     "hyades/agt-ardveist-htf/galaxy-map-6.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "hyades/agt-ardveist-htf/photo-mode-1.jpg": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -851,15 +1055,23 @@
     },
     "hyades/agt-aruppl-htf/galaxy-map-6.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "hyades/agt-aruppl-htf/photo-mode-1.jpg": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -895,9 +1107,11 @@
     "hyades/agt-bevais-phantom-i-htf/photo-mode-1.jpg": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -933,9 +1147,11 @@
     "hyades/agt-bevais-phantom-ii-htf/photo-mode-1.jpg": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -971,9 +1187,11 @@
     "hyades/agt-bevais-phantom-iii-htf/photo-mode-1.jpg": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -1009,9 +1227,11 @@
     "hyades/agt-bevais-phantom-iv-htf/photo-mode-1.jpg": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -1046,15 +1266,23 @@
     },
     "hyades/agt-biogra-idutg-xiv-htf/galaxy-map-6.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "hyades/agt-biogra-idutg-xiv-htf/photo-mode-1.jpg": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -1089,15 +1317,23 @@
     },
     "hyades/agt-brordu-htf/galaxy-map-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "hyades/agt-brordu-htf/photo-mode-1.jpg": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -1132,15 +1368,23 @@
     },
     "hyades/agt-cherle-htf/galaxy-map-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "hyades/agt-cherle-htf/photo-mode-1.jpg": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -1181,9 +1425,11 @@
     "hyades/agt-dadrafh-hexam-htf/photo-mode-1.jpg": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -1218,15 +1464,23 @@
     },
     "hyades/agt-depotk-htf/galaxy-map-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "hyades/agt-depotk-htf/photo-mode-1.jpg": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -1261,15 +1515,23 @@
     },
     "hyades/agt-detagitt-htf/galaxy-map-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "hyades/agt-detagitt-htf/photo-mode-1.jpg": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -1304,15 +1566,23 @@
     },
     "hyades/agt-efordse-viii-htf/galaxy-map-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "hyades/agt-efordse-viii-htf/photo-mode-1.jpg": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -1347,15 +1617,23 @@
     },
     "hyades/agt-eltjars-htf/galaxy-map-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "hyades/agt-eltjars-htf/photo-mode-1.jpg": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -1390,15 +1668,23 @@
     },
     "hyades/agt-emneska-htf/galaxy-map-6.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "hyades/agt-emneska-htf/photo-mode-1.jpg": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -1439,9 +1725,11 @@
     "hyades/agt-eoalve-htf/photo-mode-1.jpg": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -1476,15 +1764,23 @@
     },
     "hyades/agt-erjoit-ii-htf/galaxy-map-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "hyades/agt-erjoit-ii-htf/photo-mode-1.jpg": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -1519,15 +1815,23 @@
     },
     "hyades/agt-etsfilm-lali-htf/galaxy-map-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "hyades/agt-etsfilm-lali-htf/photo-mode-1.jpg": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -1562,15 +1866,23 @@
     },
     "hyades/agt-eyrinegsba-htf/galaxy-map-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "hyades/agt-eyrinegsba-htf/photo-mode-1.jpg": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -1605,15 +1917,23 @@
     },
     "hyades/agt-fugtni-cuoma-htf/galaxy-map-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "hyades/agt-fugtni-cuoma-htf/photo-mode-1.jpg": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -1648,15 +1968,23 @@
     },
     "hyades/agt-gafjarm-qita-xvi-htf/galaxy-map-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "hyades/agt-gafjarm-qita-xvi-htf/photo-mode-1.jpg": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -1691,15 +2019,21 @@
     },
     "hyades/agt-geyrafhe-vii-htf/galaxy-map-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy"
+      ],
+      "filled": [
+        "coreDistanceLy"
+      ]
     },
     "hyades/agt-geyrafhe-vii-htf/photo-mode-1.jpg": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -1734,15 +2068,23 @@
     },
     "hyades/agt-griptu-ino-htf/galaxy-map-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "hyades/agt-griptu-ino-htf/photo-mode-1.jpg": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -1777,15 +2119,21 @@
     },
     "hyades/agt-ifiche-htf/galaxy-map-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy"
+      ],
+      "filled": [
+        "coreDistanceLy"
+      ]
     },
     "hyades/agt-ifiche-htf/photo-mode-1.jpg": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -1826,9 +2174,11 @@
     "hyades/agt-invenina-htf/photo-mode-1.jpg": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -1863,15 +2213,23 @@
     },
     "hyades/agt-irbunike-htf/galaxy-map-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "hyades/agt-irbunike-htf/photo-mode-1.jpg": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -1912,9 +2270,11 @@
     "hyades/agt-isuellion-htf/photo-mode-1.jpg": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -1949,15 +2309,23 @@
     },
     "hyades/agt-iuskopi-htf/galaxy-map-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "hyades/agt-iuskopi-htf/photo-mode-1.jpg": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -1992,15 +2360,23 @@
     },
     "hyades/agt-ivelis-htf/galaxy-map-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "hyades/agt-ivelis-htf/photo-mode-1.jpg": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -2035,15 +2411,23 @@
     },
     "hyades/agt-ivredsfij-htf/galaxy-map-6.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "hyades/agt-ivredsfij-htf/photo-mode-1.jpg": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -2078,15 +2462,23 @@
     },
     "hyades/agt-kojumig-htf/galaxy-map-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "hyades/agt-kojumig-htf/photo-mode-1.jpg": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -2121,15 +2513,23 @@
     },
     "hyades/agt-kukopiol-htf/galaxy-map-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "hyades/agt-kukopiol-htf/photo-mode-1.jpg": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -2164,15 +2564,23 @@
     },
     "hyades/agt-lelinnvo-v-htf/galaxy-map-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "hyades/agt-lelinnvo-v-htf/photo-mode-1.jpg": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -2207,15 +2615,23 @@
     },
     "hyades/agt-lofalds-anka-htf/galaxy-map-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "hyades/agt-lofalds-anka-htf/photo-mode-1.jpg": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -2250,15 +2666,23 @@
     },
     "hyades/agt-lufossif-htf/galaxy-map-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "hyades/agt-lufossif-htf/photo-mode-1.jpg": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -2293,15 +2717,23 @@
     },
     "hyades/agt-lukert-uktya-htf/galaxy-map-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "hyades/agt-lukert-uktya-htf/photo-mode-1.jpg": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -2336,15 +2768,21 @@
     },
     "hyades/agt-lurodod-vi-htf/galaxy-map-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy"
+      ],
+      "filled": [
+        "coreDistanceLy"
+      ]
     },
     "hyades/agt-lurodod-vi-htf/photo-mode-1.jpg": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -2379,15 +2817,23 @@
     },
     "hyades/agt-marcus-htf/galaxy-map-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "hyades/agt-marcus-htf/photo-mode-1.jpg": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -2422,15 +2868,21 @@
     },
     "hyades/agt-namoin-htf/galaxy-map-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "galaxy"
+      ],
+      "filled": [
+        "galaxy"
+      ]
     },
     "hyades/agt-namoin-htf/photo-mode-1.jpg": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -2465,15 +2917,23 @@
     },
     "hyades/agt-nedbind-iii-htf/galaxy-map-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "hyades/agt-nedbind-iii-htf/photo-mode-1.jpg": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -2508,15 +2968,23 @@
     },
     "hyades/agt-nensep-syott-htf/galaxy-map-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "hyades/agt-nensep-syott-htf/photo-mode-1.jpg": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -2551,15 +3019,23 @@
     },
     "hyades/agt-nivolsky-i-htf/galaxy-map-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "hyades/agt-nivolsky-i-htf/photo-mode-1.jpg": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -2594,15 +3070,23 @@
     },
     "hyades/agt-oknuts-htf/galaxy-map-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "hyades/agt-oknuts-htf/photo-mode-1.jpg": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -2637,15 +3121,23 @@
     },
     "hyades/agt-olduda-mozh-htf/galaxy-map-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "hyades/agt-olduda-mozh-htf/photo-mode-1.jpg": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -2680,15 +3172,23 @@
     },
     "hyades/agt-oncept-ikeu-xv-htf/galaxy-map-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "hyades/agt-oncept-ikeu-xv-htf/photo-mode-1.jpg": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -2723,15 +3223,23 @@
     },
     "hyades/agt-onomgor-gahong-xv-htf/galaxy-map-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "hyades/agt-onomgor-gahong-xv-htf/photo-mode-1.jpg": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -2766,15 +3274,23 @@
     },
     "hyades/agt-opstusk-ureyr-iii-htf/galaxy-map-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "hyades/agt-opstusk-ureyr-iii-htf/photo-mode-1.jpg": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -2809,15 +3325,23 @@
     },
     "hyades/agt-ordnetaar-htf/galaxy-map-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "hyades/agt-ordnetaar-htf/photo-mode-1.jpg": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -2852,15 +3376,23 @@
     },
     "hyades/agt-peltofn-xviii-htf/galaxy-map-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "hyades/agt-peltofn-xviii-htf/photo-mode-1.jpg": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -2895,15 +3427,23 @@
     },
     "hyades/agt-poppes-deyru-htf/galaxy-map-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "hyades/agt-poppes-deyru-htf/photo-mode-1.jpg": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -2938,15 +3478,23 @@
     },
     "hyades/agt-prundu-res-htf/galaxy-map-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "hyades/agt-prundu-res-htf/photo-mode-1.jpg": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -2981,15 +3529,23 @@
     },
     "hyades/agt-radlagfre-htf/galaxy-map-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "hyades/agt-radlagfre-htf/photo-mode-1.jpg": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -3024,15 +3580,23 @@
     },
     "hyades/agt-ragkvisni-htf/galaxy-map-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "hyades/agt-ragkvisni-htf/photo-mode-1.jpg": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -3067,15 +3631,21 @@
     },
     "hyades/agt-raymmer-xii-htf/galaxy-map-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy"
+      ],
+      "filled": [
+        "coreDistanceLy"
+      ]
     },
     "hyades/agt-raymmer-xii-htf/photo-mode-1.jpg": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -3110,15 +3680,23 @@
     },
     "hyades/agt-renumme-akk-htf/galaxy-map-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "hyades/agt-renumme-akk-htf/photo-mode-1.jpg": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -3153,15 +3731,23 @@
     },
     "hyades/agt-ridjac-htf/galaxy-map-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "hyades/agt-ridjac-htf/photo-mode-1.jpg": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -3196,15 +3782,23 @@
     },
     "hyades/agt-rucussion-htf/galaxy-map-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "hyades/agt-rucussion-htf/photo-mode-1.jpg": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -3239,15 +3833,23 @@
     },
     "hyades/agt-sasedde-htf/galaxy-map-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "hyades/agt-sasedde-htf/photo-mode-1.jpg": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -3282,15 +3884,23 @@
     },
     "hyades/agt-skranin-rosa-htf/galaxy-map-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "hyades/agt-skranin-rosa-htf/photo-mode-1.jpg": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -3330,15 +3940,23 @@
     },
     "hyades/agt-soguma-tok-htf/galaxy-map-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "hyades/agt-soguma-tok-htf/photo-mode-1.jpg": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -3373,15 +3991,23 @@
     },
     "hyades/agt-sosuelt-htf/galaxy-map-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "hyades/agt-sosuelt-htf/photo-mode-1.jpg": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -3416,15 +4042,23 @@
     },
     "hyades/agt-sugaare-helek-htf/galaxy-map-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "hyades/agt-sugaare-helek-htf/photo-mode-1.jpg": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -3459,15 +4093,23 @@
     },
     "hyades/agt-supprun-htf/galaxy-map-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "hyades/agt-supprun-htf/photo-mode-1.jpg": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -3502,15 +4144,23 @@
     },
     "hyades/agt-tamask-htf/galaxy-map-6.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "hyades/agt-tamask-htf/photo-mode-1.jpg": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -3545,15 +4195,23 @@
     },
     "hyades/agt-uobraal-htf/galaxy-map-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "hyades/agt-uobraal-htf/photo-mode-1.jpg": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -3588,15 +4246,23 @@
     },
     "hyades/agt-vejeon-nako-ii-htf/galaxy-map-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "hyades/agt-vejeon-nako-ii-htf/photo-mode-1.jpg": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -3631,15 +4297,23 @@
     },
     "hyades/agt-vofaldu-dim-vi-htf/galaxy-map-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "hyades/agt-vofaldu-dim-vi-htf/photo-mode-1.jpg": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -3674,8 +4348,14 @@
     },
     "hyades/agt-vudokum-ribh-htf/galaxy-map-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "hyades/agt-vudokum-ribh-htf/signal-booster-1.jpg": {
       "type": "correct",
@@ -3708,15 +4388,23 @@
     },
     "hyades/agt-yappipo-htf/galaxy-map-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "hyades/agt-yappipo-htf/photo-mode-1.jpg": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -3751,15 +4439,23 @@
     },
     "hyades/agt-yolkinn-eakso-htf/galaxy-map-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "hyades/agt-yolkinn-eakso-htf/photo-mode-1.jpg": {
       "type": "correct",
       "correct": [
+        "galaxy",
         "portalAddress"
       ],
       "filled": [
+        "galaxy",
         "portalAddress"
       ]
     },
@@ -3779,8 +4475,14 @@
     },
     "isdoraijung/agelemat-x/galaxy-map-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "isdoraijung/agelemat-x/signal-booster-1.jpg": {
       "type": "correct",
@@ -3798,8 +4500,14 @@
     },
     "isdoraijung/artissaa/galaxy-map-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "isdoraijung/artissaa/signal-booster-1.jpg": {
       "type": "correct",
@@ -3817,8 +4525,14 @@
     },
     "isdoraijung/atverd-fush-x/galaxy-map-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "isdoraijung/atverd-fush-x/signal-booster-1.jpg": {
       "type": "correct",
@@ -3855,8 +4569,14 @@
     },
     "isdoraijung/duplanesj/galaxy-map-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "isdoraijung/duplanesj/signal-booster-1.jpg": {
       "type": "correct",
@@ -3874,8 +4594,14 @@
     },
     "isdoraijung/gavelses/galaxy-map-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "isdoraijung/gavelses/signal-booster-1.jpg": {
       "type": "correct",
@@ -3893,8 +4619,12 @@
     },
     "isdoraijung/gissokjah/galaxy-map-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "galaxy"
+      ],
+      "filled": [
+        "galaxy"
+      ]
     },
     "isdoraijung/gissokjah/signal-booster-1.jpg": {
       "type": "correct",
@@ -3931,8 +4661,14 @@
     },
     "isdoraijung/kabindbi/galaxy-map-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "isdoraijung/kabindbi/signal-booster-1.jpg": {
       "type": "correct",
@@ -3950,8 +4686,14 @@
     },
     "isdoraijung/krifik-viii/galaxy-map-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "isdoraijung/krifik-viii/signal-booster-1.jpg": {
       "type": "correct",
@@ -3969,8 +4711,14 @@
     },
     "isdoraijung/leysan-i/galaxy-map-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "isdoraijung/leysan-i/signal-booster-1.jpg": {
       "type": "correct",
@@ -3988,8 +4736,14 @@
     },
     "isdoraijung/liarver-uyi/galaxy-map-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "isdoraijung/liarver-uyi/signal-booster-1.jpg": {
       "type": "correct",
@@ -4007,8 +4761,14 @@
     },
     "isdoraijung/malaste-etsu-xviii/galaxy-map-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "isdoraijung/malaste-etsu-xviii/signal-booster-1.jpg": {
       "type": "correct",
@@ -4026,8 +4786,14 @@
     },
     "isdoraijung/miqviste/galaxy-map-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "isdoraijung/miqviste/signal-booster-1.jpg": {
       "type": "correct",
@@ -4045,8 +4811,14 @@
     },
     "isdoraijung/nalagdursk/galaxy-map-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "isdoraijung/nalagdursk/signal-booster-1.jpg": {
       "type": "correct",
@@ -4064,8 +4836,14 @@
     },
     "isdoraijung/niminna/galaxy-map-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "isdoraijung/niminna/signal-booster-1.jpg": {
       "type": "correct",
@@ -4083,8 +4861,14 @@
     },
     "isdoraijung/ofastr/galaxy-map-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "isdoraijung/ofastr/signal-booster-1.jpg": {
       "type": "correct",
@@ -4102,8 +4886,14 @@
     },
     "isdoraijung/puoleis-aiki-xvi/galaxy-map-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "isdoraijung/puoleis-aiki-xvi/signal-booster-1.jpg": {
       "type": "correct",
@@ -4121,8 +4911,14 @@
     },
     "isdoraijung/rosmhova/galaxy-map-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "isdoraijung/rosmhova/signal-booster-1.jpg": {
       "type": "correct",
@@ -4159,8 +4955,14 @@
     },
     "isdoraijung/ruosfe-ussa-xiv/galaxy-map-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "isdoraijung/ruosfe-ussa-xiv/signal-booster-1.jpg": {
       "type": "correct",
@@ -4197,8 +4999,14 @@
     },
     "isdoraijung/uellee-x/galaxy-map-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "isdoraijung/uellee-x/signal-booster-1.jpg": {
       "type": "correct",
@@ -4216,8 +5024,14 @@
     },
     "isdoraijung/veaush/galaxy-map-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "isdoraijung/veaush/signal-booster-1.jpg": {
       "type": "correct",
@@ -4235,8 +5049,14 @@
     },
     "isdoraijung/yebrinn-obos/galaxy-map-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "isdoraijung/yebrinn-obos/signal-booster-1.jpg": {
       "type": "correct",
@@ -4254,8 +5074,14 @@
     },
     "isdoraijung/yeklusa-gobor-xvi/galaxy-map-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "isdoraijung/yeklusa-gobor-xvi/signal-booster-1.jpg": {
       "type": "correct",
@@ -4273,8 +5099,14 @@
     },
     "isdoraijung/yosigognu/galaxy-map-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "isdoraijung/yosigognu/signal-booster-1.jpg": {
       "type": "correct",
@@ -4292,8 +5124,14 @@
     },
     "odyalutai/ohlsusk/galaxy-map-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "coreDistanceLy",
+        "galaxy"
+      ],
+      "filled": [
+        "coreDistanceLy",
+        "galaxy"
+      ]
     },
     "odyalutai/ohlsusk/signal-booster-1.jpg": {
       "type": "correct",

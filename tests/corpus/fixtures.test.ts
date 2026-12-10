@@ -6,7 +6,10 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, it } from 'node:test';
 import { scanScreenshot, type ScreenType } from '../../src/lib/scanner';
-import { BASELINE_FILE, loadTemplates, lockedCommit } from './corpus';
+import { classifyLine } from '../../src/lib/recognizer/decode';
+import { coreGalaxyTexts, coreLineBox, lineIn, photoGalaxyBox, photoGalaxyTexts, readGalaxy } from '../../src/lib/recognizer/galaxy';
+import { GALAXIES } from '../../src/lib/vocabulary';
+import { BASELINE_FILE, loadRecognizer, loadTemplates, lockedCommit } from './corpus';
 import { decodeScreenshot } from './decode';
 import { checkResults, runCase, type Baseline, type Case, type ExpectedEntry } from './harness';
 
@@ -37,10 +40,10 @@ describe('screenshot fixtures', () => {
   });
 
   it('read as the baseline records, with no wrong type and no wrong value', () => {
-    const templates = loadTemplates();
+    const reading = { templates: loadTemplates(), recognizer: loadRecognizer() };
     const results = fixtures.screenshots.map((shot) => {
       const testCase: Case = { path: shot.path, setup: shot.setup, screenType: shot.screenType, expected: shot.expected };
-      return runCase(testCase, decodeScreenshot(join(DIR, shot.path)), templates);
+      return runCase(testCase, decodeScreenshot(join(DIR, shot.path)), reading);
     });
     for (const result of results) {
       assert.notEqual(result.type, 'wrong', result.path);
@@ -62,6 +65,43 @@ describe('screenshot fixtures', () => {
       assert.equal(scanScreenshot(image, { templates }).fields[field]?.value, shot.expected[field], shot.path);
       assert.deepEqual(scanScreenshot(image).fields, {}, shot.path);
     }
+  });
+
+  it('read the galaxy and the core distance, and leave them missing without the recognizer', () => {
+    const recognizer = loadRecognizer();
+    const texts = fixtures.screenshots.filter((s) => s.screenType === 'photo-mode' || s.screenType === 'galaxy-map');
+    let read = 0;
+    for (const shot of texts) {
+      const image = decodeScreenshot(join(DIR, shot.path));
+      const { fields } = scanScreenshot(image, { recognizer });
+      for (const field of ['galaxy', 'coreDistanceLy'] as const) {
+        if (fields[field] === undefined) continue;
+        assert.equal(fields[field].value, shot.expected[field], `${shot.path} ${field}`);
+        read += 1;
+      }
+      assert.equal(scanScreenshot(image).fields.galaxy, undefined, shot.path);
+      assert.equal(scanScreenshot(image).fields.coreDistanceLy, undefined, shot.path);
+    }
+    assert.ok(read >= 14, `${read} read`);
+  });
+
+  it('read no galaxy once their own is taken out of the list', () => {
+    const recognizer = loadRecognizer();
+    let lines = 0;
+    for (const shot of fixtures.screenshots) {
+      if (shot.screenType !== 'photo-mode' && shot.screenType !== 'galaxy-map') continue;
+      const image = decodeScreenshot(join(DIR, shot.path));
+      const anchors = scanScreenshot(image).landmarks?.anchors ?? {};
+      const [box, texts] = shot.screenType === 'photo-mode'
+        ? [photoGalaxyBox(image, Array.from({ length: 12 }, (_, i) => anchors[`glyph${i}`]).filter((b) => !!b)), photoGalaxyTexts]
+        : [anchors.core ? coreLineBox(image, anchors.core) : null, coreGalaxyTexts];
+      const line = lineIn(image, box);
+      if (!line?.glyphs.length) continue;
+      lines += 1;
+      const others = GALAXIES.filter((g) => g !== shot.expected.galaxy);
+      assert.equal(readGalaxy(classifyLine(recognizer, line), texts, others), null, shot.path);
+    }
+    assert.ok(lines >= 8, `${lines} lines`);
   });
 
   it('are the corpus files as recorded, listed once each', () => {

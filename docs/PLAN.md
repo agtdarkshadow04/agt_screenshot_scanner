@@ -206,9 +206,16 @@ left out for the same reason (§8).
 - `tools/label/` bootstraps the expected values of every corpus screenshot. Tesseract.js runs here in Node as a
   dev dependency to propose text; the multi-screen consensus and the closed lists catch its mistakes; the
   maintainer reviews the rest. The result is the corpus's `expected.json` files (§10).
-- `tools/train/` cuts the characters out of the corpus's field crops, labels them from the expected text, adds
-  variations (scale, blur, JPEG quality, contrast), trains the network and writes its weights to
-  `src/lib/recognizer/model.bin` with a manifest (input size, character set, SHA-256).
+- `tools/train/` (`npm run train:recognizer`) cuts the text lines out of the corpus with the readers' own code,
+  labels their characters from the expected text (a character wide enough to be two touching ones is split, and
+  also learned whole as a "pair" class the decoder never reads), adds copies of each line shrunk to 0.8 and 0.62
+  (smaller screens and HUD scales) and jittered pictures (a pixel's shift, contrast), trains the network and
+  writes its weights to `public/recognizer/model.bin` with a manifest, `model.json` (input size, layers,
+  character set, SHA-256). It first reports the text fields with each system held out (5 folds by system), and
+  reads every closed-list line once more with its expected value left out of the list, which must read nothing.
+- The model is trained on the game's typeface, so it is kept like the glyph templates: served as its own files
+  (`public/recognizer/`, CC0 1.0 for the contributors' rights, `public/recognizer/LICENSE`), fetched at run time
+  and never bundled with the AGPL code.
 - The glyph templates were planned from **NMS Glyphs Mono**, rendered once in Playwright Chromium. Measured on
   the corpus in step 5, the font's glyphs are outlines where the game draws filled shapes: with its best scale,
   thickening and blur it read 99.2% of the 1,260 corpus glyphs, but it barely told `C` from `F` (91 right `C`
@@ -322,8 +329,9 @@ reason.
 **Client** (React 19 + Vite, `index.html` → `src/`): the scan page (drop zone or file picker, screen type
 dropdown, the screenshot with its detected regions, the review form with statuses and crops, the checklist), the
 records list, a record's page, export, and the settings dialog (language, time zone, text size, date order,
-layout profiles). No router (`?page=records`, `?record=<id>`, FE-4). The recognizer's worker and model files load
-only on the scan page and are cached as hashed `/assets/` files (SRV-9).
+layout profiles). No router (`?page=records`, `?record=<id>`, FE-4). The recognizer's worker loads only on the scan page
+and is cached as a hashed `/assets/` file (SRV-9); it fetches the model (`/recognizer/model.json`, `model.bin`)
+and the glyph templates (`/glyphs/templates.json`), which are served as their own files, never bundled.
 
 **Server** (Fastify 5, `server/`): the spec's skeleton and nothing more:
 

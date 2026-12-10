@@ -34,3 +34,12 @@ minor version, and everything else the patch version (VER-7).
   screenshots the templates are cut from, reads 105 of 107 and all 103. The templates
   are a separate file (`public/glyphs/templates.json`, CC0 1.0 for the contributors' rights; the glyph designs are
   Hello Games'), fetched at run time.
+- **Text recognizer** (not yet on the page): the galaxy under the photo mode glyph strip and on the galaxy map, and
+  the distance to the galaxy's core. A small neural network trained on the test corpus reads each character, and a
+  closed list (the corpus's galaxies, `src/lib/vocabulary.ts`) or a format constrains what a line may say, so a value
+  is read only when it clearly beats every other allowed value, otherwise it stays missing. With each system's
+  screenshots held out of training (5 folds), it reads 93 of 119 galaxy-map galaxies (83 confirmed), 98 of 117 core
+  distances (90 confirmed) and 103 of 107 photo mode galaxies (94 confirmed), none wrong, and no line reads a value
+  once its own is taken out of the list. Lines whose letters run together, as on the Xbox captures of the galaxy map,
+  stay missing. The model is a separate pair of files (`public/recognizer/`, CC0 1.0 for the contributors' rights; it
+  is trained on Hello Games' typeface), fetched at run time.

@@ -9,12 +9,17 @@ export interface Component extends Box {
 
 /**
  * The connected components of the set pixels, 8-connected (or 4-connected), in the order their first pixel is met
- * scanning rows top to bottom. Components smaller than `minArea` pixels (specks) are left out.
+ * scanning rows top to bottom. Components smaller than `minArea` pixels (specks) are left out. With `labels` (one
+ * entry per pixel, zero-filled), each kept component's pixels are set to its index in the result plus one.
  */
-export function components(mask: BinaryImage, { connectivity = 8, minArea = 1 }: { connectivity?: 4 | 8; minArea?: number } = {}): Component[] {
+export function components(
+  mask: BinaryImage,
+  { connectivity = 8, minArea = 1, labels }: { connectivity?: 4 | 8; minArea?: number; labels?: Int32Array } = {},
+): Component[] {
   const { width, height, data } = mask;
   const seen = new Uint8Array(width * height);
   const stack = new Int32Array(width * height);
+  const pixels = labels ? new Int32Array(width * height) : null;
   const out: Component[] = [];
   for (let start = 0; start < data.length; start += 1) {
     if (!data[start] || seen[start]) continue;
@@ -28,6 +33,7 @@ export function components(mask: BinaryImage, { connectivity = 8, minArea = 1 }:
     let y1 = 0;
     while (top > 0) {
       const p = stack[--top];
+      if (pixels) pixels[area] = p;
       const x = p % width;
       const y = (p - x) / width;
       area += 1;
@@ -51,7 +57,10 @@ export function components(mask: BinaryImage, { connectivity = 8, minArea = 1 }:
         }
       }
     }
-    if (area >= minArea) out.push({ x0, y0, x1, y1, area });
+    if (area >= minArea) {
+      out.push({ x0, y0, x1, y1, area });
+      if (labels && pixels) for (let i = 0; i < area; i += 1) labels[pixels[i]] = out.length;
+    }
   }
   return out;
 }

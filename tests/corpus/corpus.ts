@@ -2,16 +2,23 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { join, posix } from 'node:path';
-import { parseTemplates, SCREEN_TYPES, type LocationTemplates, type ScreenType } from '../../src/lib/scanner';
+import { parseRecognizer, parseTemplates, SCREEN_TYPES, type LocationTemplates, type Recognizer, type ScreenType } from '../../src/lib/scanner';
 import type { Case, ExpectedEntry } from './harness';
 
 export const LOCK_FILE = 'tests/corpus/corpus.lock';
 export const BASELINE_FILE = 'tests/corpus/baseline.json';
 export const TEMPLATES_FILE = 'public/glyphs/templates.json';
+export const MODEL_FILE = 'public/recognizer/model.json';
+export const WEIGHTS_FILE = 'public/recognizer/model.bin';
 
 /** The glyph and character templates, read from disk as the browser fetches them (never bundled). */
 export function loadTemplates(): LocationTemplates {
   return parseTemplates(JSON.parse(readFileSync(TEMPLATES_FILE, 'utf8')));
+}
+
+/** The text recognizer, read from disk as the browser fetches it (never bundled). */
+export function loadRecognizer(): Recognizer {
+  return parseRecognizer(JSON.parse(readFileSync(MODEL_FILE, 'utf8')), readFileSync(WEIGHTS_FILE));
 }
 
 /** The corpus commit this repository tests against. */
