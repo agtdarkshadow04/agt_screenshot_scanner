@@ -20,14 +20,16 @@ export interface Glyph {
   gapBefore: number;
   features: Float32Array;
   /**
-   * For a character wider than `SPLIT_WIDTH` cap heights, which may be two touching ones: the features of its two
-   * halves, cut at the column with the least ink in its middle part. The decoder chooses.
+   * For a character wider than `SPLIT_WIDTH` cap heights and at most `SPLIT_MAX` (wider still is a run of several, or
+   * not text), which may be two touching ones: the features of its two halves, cut at the column with the least ink in its middle part. The decoder chooses.
    */
   halves?: [Float32Array, Float32Array];
 }
 
 /** Characters wider than this many cap heights are offered split in two. */
 export const SPLIT_WIDTH = 0.85;
+/** Two touching characters are at most this many cap heights wide ("WW" is about 2.2). */
+export const SPLIT_MAX = 2.5;
 
 export interface Line {
   glyphs: Glyph[];
@@ -120,7 +122,7 @@ export function segmentLine(image: RgbaImage, box: Box, u: number, mode: GrayMod
       gapBefore: i > 0 ? (g.x0 - line[i - 1].x1) / capHeight : Infinity,
       features: features(g, g.labels),
     };
-    if (g.x1 - g.x0 > SPLIT_WIDTH * capHeight) {
+    if (g.x1 - g.x0 > SPLIT_WIDTH * capHeight && g.x1 - g.x0 <= SPLIT_MAX * capHeight) {
       const cut = leastInkColumn(labels, gray.width, g);
       const left = ownBox(labels, gray.width, { ...g, x1: cut }, g.labels);
       const right = ownBox(labels, gray.width, { ...g, x0: cut }, g.labels);

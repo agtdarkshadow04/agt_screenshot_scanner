@@ -33,9 +33,12 @@ export const GALAXY_THRESHOLDS: TextThresholds = {
   read: { weakest: 0, mean: Math.log(0.5), margin: 4 },
   confirmed: { weakest: 0.02, mean: Math.log(0.8), margin: 8 },
 };
-/** Light-years to the core (a format: each digit must be strong on its own). */
+/**
+ * Numbers: light-years to the core and the trade percentages (a format: each digit must be strong on its own). With
+ * each system held out, no number read wrong down to a floor of 0.65; 0.75 keeps a margin.
+ */
 export const DISTANCE_THRESHOLDS: TextThresholds = {
-  read: { weakest: 0.8, mean: 0, margin: 0 },
+  read: { weakest: 0.75, mean: 0, margin: 0 },
   confirmed: { weakest: 0.95, mean: 0, margin: 0 },
 };
 

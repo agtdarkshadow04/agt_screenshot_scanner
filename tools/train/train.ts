@@ -12,14 +12,13 @@ import { join, posix } from 'node:path';
 import { parseArgs } from 'node:util';
 import { isMainThread, parentPort, Worker, workerData } from 'node:worker_threads';
 import { galaxyIcon, glyphStrip } from '../../src/lib/detect/landmarks';
-import { resizeArea, uiScale, type Box, type RgbaImage } from '../../src/lib/image/rgba';
-import { classifyLine, matchText } from '../../src/lib/recognizer/decode';
+import { resizeArea, uiScale, type Box, type GrayMode, type RgbaImage } from '../../src/lib/image/rgba';
+import { classifyLine, skippable, type ClassifiedLine } from '../../src/lib/recognizer/decode';
 import {
   coreGalaxyTexts,
   coreLineBox,
   distanceText,
   GALAXY_TEXT,
-  lineIn,
   photoGalaxyBox,
   photoGalaxyTexts,
   readDistance,
@@ -28,13 +27,31 @@ import {
 } from '../../src/lib/recognizer/galaxy';
 import { FEATURES, GLYPH_SIZE, segmentLine, type Line } from '../../src/lib/recognizer/segment';
 import { modelSize, PAIR, parseRecognizer, type ModelManifest, type Recognizer } from '../../src/lib/recognizer/model';
-import { GALAXIES } from '../../src/lib/vocabulary';
+import {
+  findPanelRule,
+  listEntries,
+  panelLineBox,
+  PANEL_LINES,
+  readLifeform,
+  readList,
+  readPanel,
+  readSelected,
+  readStellar,
+  readTrade,
+  STELLAR_PATTERNS,
+  tradePatterns,
+  type PanelLine,
+  type PanelReading,
+  type PanelRule,
+  type Selected,
+} from '../../src/lib/recognizer/panel';
+import { CONFLICT_LEVELS, ECONOMIES, GALAXIES, LIFEFORMS, WEALTH_LEVELS } from '../../src/lib/vocabulary';
 import { checkoutCommit, lockedCommit } from '../../tests/corpus/corpus';
 import { decodeScreenshot } from '../../tests/corpus/decode';
 
 const OUT_DIR = 'public/recognizer';
 const FOLDS = 5;
-const HIDDEN = [96, 64];
+const HIDDEN = [128, 96];
 const EPOCHS = 30;
 const BATCH = 32;
 const RATE = 0.002;
@@ -44,69 +61,181 @@ const LICENCE =
   'CC0 1.0 for the contributors\' rights in the screenshots it was trained on (public/recognizer/LICENSE). The game ' +
   'font is Hello Games\' (No Man\'s Sky). Trained on the agt_screenshot_scanner_corpus screenshots by tools/train/.';
 
+type Entry = Record<string, any>;
+type Lines = Partial<Record<string, ClassifiedLine | null>>;
+
+/** A screenshot and its landmarks, each found once when a line needs it. */
+interface Shot {
+  image: RgbaImage;
+  strip: () => Box[] | null;
+  icon: () => ReturnType<typeof galaxyIcon>;
+  rule: () => PanelRule | null;
+}
+
+/** A text line the readers read: where it is, as they find it, and what it shows for the expected values. */
+interface LineKind {
+  name: string;
+  screenType: string;
+  cut: (shot: Shot) => { box: Box; mode: GrayMode } | null;
+  /** The texts it may show for the screenshot's expected values and the system's record; null when unknown. */
+  texts: (entry: Entry, record: Entry) => string[] | null;
+}
+
+/** A field as the scanner reads it from the lines (classified), and, for a closed list, without its expected value. */
 interface Field {
   name: string;
   screenType: string;
   field: string;
-  /** The line's box in the screenshot, as the reader finds it. */
-  box: (image: RgbaImage) => Box | null;
-  /** The texts the line may show for the expected value. */
-  texts: (value: unknown) => string[] | null;
-  /** The reader on a classified line. */
-  read: (line: ReturnType<typeof classifyLine>) => TextReading<unknown> | null;
-  /** For a closed list: the reader with the expected value left out of the list, which must read nothing. */
-  readUnknown?: (line: ReturnType<typeof classifyLine>, value: unknown) => TextReading<unknown> | null;
+  /** The closed list the expected value must be in. */
+  list?: readonly unknown[];
+  read: (lines: Lines) => TextReading<unknown> | null;
+  readUnknown?: (lines: Lines, value: unknown) => TextReading<unknown> | null;
 }
 
-const galaxyOf = (v: unknown) => (typeof v === 'string' ? v : null);
+const one = (text: string | null | undefined) => (text ? [text] : null);
+const percent = (v: number) => v.toFixed(1);
+/** Fields whose values a line shows: a line is not labelled when one of them is unreadable there. */
+const TRADE_FIELDS = ['economy', 'wealth', 'sellPercent', 'buyPercent'];
+function tradeText(entry: Entry, record: Entry): string | null {
+  if (entry.sellPercent === undefined || entry.buyPercent === undefined) return null;
+  if ((entry.unreadable ?? []).some((f: string) => TRADE_FIELDS.includes(f))) return null;
+  const unavailable = record.status === 'abandoned' || record.status === 'uncharted';
+  if (!unavailable && (!entry.economy || !entry.wealth)) return null;
+  return `${entry.economy ?? '- Data Unavailable -'} // Sell: ${percent(entry.sellPercent)}% Buy: ${percent(entry.buyPercent)}% // ${entry.wealth ?? ''}`;
+}
+const panelLine = (kind: PanelLine, texts: LineKind['texts']): LineKind => ({
+  name: `panel ${kind}`,
+  screenType: 'galaxy-map',
+  cut: (shot) => {
+    const rule = shot.rule();
+    return rule && { box: panelLineBox(shot.image, rule, kind), mode: PANEL_LINES[kind].mode };
+  },
+  texts,
+});
+
+const LINES: LineKind[] = [
+  {
+    name: 'photo-mode galaxy',
+    screenType: 'photo-mode',
+    cut: (shot) => {
+      const cells = shot.strip();
+      const box = cells && photoGalaxyBox(shot.image, cells);
+      return box && { box, mode: GALAXY_TEXT };
+    },
+    texts: (entry) => (entry.galaxy ? photoGalaxyTexts(entry.galaxy) : null),
+  },
+  {
+    name: 'core',
+    screenType: 'galaxy-map',
+    cut: (shot) => {
+      const icon = shot.icon();
+      return icon && { box: coreLineBox(shot.image, icon.core), mode: GALAXY_TEXT };
+    },
+    texts: (entry) => (entry.galaxy ? coreGalaxyTexts(entry.galaxy) : null),
+  },
+  {
+    name: 'distance',
+    screenType: 'galaxy-map',
+    cut: (shot) => {
+      const icon = shot.icon();
+      return icon && { box: coreLineBox(shot.image, icon.distance), mode: GALAXY_TEXT };
+    },
+    texts: (entry) => (typeof entry.coreDistanceLy === 'number' ? [distanceText(entry.coreDistanceLy)] : null),
+  },
+  panelLine('title', (e) => (e.name && e.selected ? [`${e.name} ${e.selected === 'current' ? '(Current Location)' : '(Visited)'}`] : null)),
+  // A system other than the current one shows its distance first, which no expected value gives.
+  panelLine('stellar', (e) => (e.stellarClass && e.selected === 'current' && e.water !== undefined && e.dissonant !== undefined
+    ? [[e.stellarClass, ...(e.water ? ['Water'] : []), ...(e.dissonant ? ['Dissonant'] : [])].join(' // ')] : null)),
+  panelLine('race', (e, r) => one(e.dominantLifeform && (r.status === 'abandoned' ? `${e.dominantLifeform} (Abandoned)` : e.dominantLifeform))),
+  panelLine('economy', (e, r) => one(e.economy ?? (r.status === 'abandoned' ? '- Data Unavailable -' : null))),
+  panelLine('conflict', (e) => one(e.conflict)),
+  panelLine('trade', (e, r) => (r.status === 'uncharted' ? null : one(tradeText(e, r)))),
+  panelLine('tradeHigh', (e, r) => (r.status === 'uncharted' ? one(tradeText(e, r)) : null)),
+];
+
+const without = <T>(list: readonly T[], value: unknown) => list.filter((v) => v !== value);
+/** The panel's lines under the names `readPanel()` takes. */
+const panelOf = (lines: Lines) => Object.fromEntries(
+  Object.entries(lines).filter(([k]) => k.startsWith('panel ')).map(([k, v]) => [k.slice(6), v]),
+) as Partial<Record<PanelLine, ClassifiedLine | null>>;
+const tradeOf = (lines: Lines, patterns: ReturnType<typeof tradePatterns>) => {
+  for (const line of [lines['panel trade'], lines['panel tradeHigh']]) {
+    const read = line ? readTrade(line, patterns) : {};
+    if (Object.keys(read).length) return read;
+  }
+  return {};
+};
+const panelField = (field: keyof PanelReading, extra: Partial<Field> = {}): Field => ({
+  name: `galaxy-map ${field}`,
+  screenType: 'galaxy-map',
+  field,
+  read: (lines) => readPanel(panelOf(lines))[field] ?? null,
+  ...extra,
+});
+
 const FIELDS: Field[] = [
   {
     name: 'photo-mode galaxy',
     screenType: 'photo-mode',
     field: 'galaxy',
-    box: (image) => {
-      const cells = glyphStrip(image);
-      return cells && photoGalaxyBox(image, cells);
-    },
-    texts: (v) => (galaxyOf(v) ? photoGalaxyTexts(v as string) : null),
-    read: (line) => readGalaxy(line, photoGalaxyTexts),
-    readUnknown: (line, value) => readGalaxy(line, photoGalaxyTexts, GALAXIES.filter((g) => g !== value)),
+    list: GALAXIES,
+    read: (l) => l['photo-mode galaxy'] ? readGalaxy(l['photo-mode galaxy'], photoGalaxyTexts) : null,
+    readUnknown: (l, v) => l['photo-mode galaxy'] ? readGalaxy(l['photo-mode galaxy'], photoGalaxyTexts, without(GALAXIES, v)) : null,
   },
   {
     name: 'galaxy-map galaxy',
     screenType: 'galaxy-map',
     field: 'galaxy',
-    box: (image) => {
-      const icon = galaxyIcon(image);
-      return icon && coreLineBox(image, icon.core);
-    },
-    texts: (v) => (galaxyOf(v) ? coreGalaxyTexts(v as string) : null),
-    read: (line) => readGalaxy(line, coreGalaxyTexts),
-    readUnknown: (line, value) => readGalaxy(line, coreGalaxyTexts, GALAXIES.filter((g) => g !== value)),
+    list: GALAXIES,
+    read: (l) => l.core ? readGalaxy(l.core, coreGalaxyTexts) : null,
+    readUnknown: (l, v) => l.core ? readGalaxy(l.core, coreGalaxyTexts, without(GALAXIES, v)) : null,
   },
   {
     name: 'galaxy-map coreDistanceLy',
     screenType: 'galaxy-map',
     field: 'coreDistanceLy',
-    box: (image) => {
-      const icon = galaxyIcon(image);
-      return icon && coreLineBox(image, icon.distance);
-    },
-    texts: (v) => (typeof v === 'number' ? [distanceText(v)] : null),
-    read: (line) => readDistance(line),
+    read: (l) => l.distance ? readDistance(l.distance) : null,
   },
+  panelField('selected', {
+    readUnknown: (l, v) => l['panel title'] ? readSelected(l['panel title'], without(['current', 'visited'] as Selected[], v)) : null,
+  }),
+  panelField('stellarClass', {
+    readUnknown: (l, v) => l['panel stellar']
+      ? readStellar(l['panel stellar'], STELLAR_PATTERNS.filter(([, s]) => s.stellarClass !== v)).stellarClass ?? null : null,
+  }),
+  panelField('water', {
+    readUnknown: (l, v) => l['panel stellar']
+      ? readStellar(l['panel stellar'], STELLAR_PATTERNS.filter(([, s]) => s.water !== v)).water ?? null : null,
+  }),
+  panelField('dissonant', {
+    readUnknown: (l, v) => l['panel stellar']
+      ? readStellar(l['panel stellar'], STELLAR_PATTERNS.filter(([, s]) => s.dissonant !== v)).dissonant ?? null : null,
+  }),
+  panelField('dominantLifeform', {
+    list: LIFEFORMS,
+    readUnknown: (l, v) => l['panel race'] ? readLifeform(l['panel race'], without(LIFEFORMS, v)) : null,
+  }),
+  panelField('economy', {
+    list: ECONOMIES,
+    readUnknown: (l, v) => (l['panel economy'] ? readList(l['panel economy'], listEntries(without(ECONOMIES, v))) : null)
+      ?? tradeOf(l, tradePatterns([...without(ECONOMIES, v), null], [...WEALTH_LEVELS, null])).economy ?? null,
+  }),
+  panelField('wealth', {
+    list: WEALTH_LEVELS,
+    readUnknown: (l, v) => tradeOf(l, tradePatterns([...ECONOMIES, null], [...without(WEALTH_LEVELS, v), null])).wealth ?? null,
+  }),
+  panelField('sellPercent'),
+  panelField('buyPercent'),
+  panelField('conflict', {
+    list: CONFLICT_LEVELS,
+    readUnknown: (l, v) => l['panel conflict'] ? readList(l['panel conflict'], listEntries(without(CONFLICT_LEVELS, v))) : null,
+  }),
 ];
 
 interface Sample { system: string; label: number; features: Float32Array }
 
 const byCode = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0); // Code units: the same order in every locale.
-interface Example { field: Field; system: string; path: string; value: unknown; line: Line | null }
-
-if (isMainThread) await main();
-else {
-  const { data, charset } = workerData as { data: Sample[]; charset: string };
-  parentPort!.postMessage(train(data, charset));
-}
+interface Example { system: string; path: string; screenType: string; entry: Entry; lines: Record<string, Line | null> }
 
 async function main(): Promise<void> {
   const { values } = parseArgs({ options: { corpus: { type: 'string', default: 'corpus' } } });
@@ -120,27 +249,42 @@ async function main(): Promise<void> {
   // Cut the lines and label their characters.
   const examples: Example[] = [];
   const labelled: { system: string; text: string; pictures: Float32Array[]; pairs: Float32Array[] }[] = [];
-  const shots = index.screenshots.filter((s) => s.use.includes('train') && FIELDS.some((f) => f.screenType === s.screenType));
+  const screenTypes = new Set(LINES.map((l) => l.screenType));
+  const shots = index.screenshots.filter((s) => s.use.includes('train') && screenTypes.has(s.screenType));
   for (const shot of shots.sort((a, b) => byCode(a.path, b.path))) {
     const system = posix.dirname(shot.path);
-    const expected = JSON.parse(readFileSync(join(dir, system, 'expected.json'), 'utf8')).screenshots[posix.basename(shot.path)];
-    const fields = FIELDS.filter((f) => f.screenType === shot.screenType && expected?.[f.field] !== undefined);
-    if (!fields.length) continue;
+    const file = JSON.parse(readFileSync(join(dir, system, 'expected.json'), 'utf8'));
+    const entry: Entry | undefined = file.screenshots[posix.basename(shot.path)];
+    if (!entry) continue; // A galaxy map showing another system: nothing is expected of it.
+    for (const field of FIELDS.filter((f) => f.screenType === shot.screenType && f.list && entry[f.field] !== undefined)) {
+      if (!field.list!.includes(entry[field.field])) throw new Error(`${shot.path}: ${entry[field.field]} is not in the ${field.field} list`);
+    }
     const image = decodeScreenshot(join(dir, shot.path));
-    for (const field of fields) {
-      const value = expected[field.field];
-      if (field.field === 'galaxy' && !GALAXIES.includes(value)) throw new Error(`${shot.path}: ${value} is not in GALAXIES`);
-      const box = field.box(image);
-      const texts = field.texts(value) ?? [];
-      examples.push({ field, system, path: shot.path, value, line: lineIn(image, box) });
-      if (!box) continue;
+    const memo = <T>(f: () => T) => { let v: T | undefined; let done = false; return () => (done ? v! : ((done = true), (v = f()))); };
+    const context: Shot = {
+      image,
+      strip: memo(() => glyphStrip(image)),
+      icon: memo(() => galaxyIcon(image)),
+      rule: memo(() => findPanelRule(image)),
+    };
+    const lines: Record<string, Line | null> = {};
+    for (const kind of LINES.filter((l) => l.screenType === shot.screenType)) {
+      const cut = kind.cut(context);
+      lines[kind.name] = cut && segmentLine(image, cut.box, uiScale(image), cut.mode);
+      const texts = cut && kind.texts(entry, file.system);
+      if (!cut || !texts) continue;
       for (const scale of SCALES) {
-        const line = scaledLine(image, box, scale);
-        const cut = line && texts.map((t) => characters(line, t.replace(/ /g, '').length)).find((p) => p);
-        const text = cut && texts.find((t) => t.replace(/ /g, '').length === cut.pictures.length);
-        if (cut && text) labelled.push({ system, text: text.replace(/ /g, ''), ...cut });
+        const line = scaledLine(image, cut.box, scale, cut.mode);
+        for (const text of texts) {
+          const found = line && labelLine(line, text.replace(/ /g, '').length);
+          if (found) {
+            labelled.push({ system, text: text.replace(/ /g, ''), ...found });
+            break;
+          }
+        }
       }
     }
+    examples.push({ system, path: shot.path, screenType: shot.screenType, entry, lines });
   }
   const charset = [...new Set(labelled.flatMap((l) => [...l.text]))].sort(byCode).join('') + PAIR;
   const samples: Sample[] = labelled.flatMap(({ system, text, pictures, pairs }) => [
@@ -166,34 +310,30 @@ async function main(): Promise<void> {
   for (let f = 0; f < FOLDS; f += 1) {
     const model = models[f];
     for (const e of examples.filter((x) => fold.get(x.system) === f)) {
-      const c = counts.get(e.field.name) ?? { confirmed: 0, read: 0, missing: 0, wrong: 0 };
-      counts.set(e.field.name, c);
-      const classified = e.line && classifyLine(model, e.line);
-      const reading = classified && e.field.read(classified);
-      const unknown = classified && e.field.readUnknown?.(classified, e.value);
-      if (unknown) {
-        unknowns += 1;
-        wrongs.push(`  read without its value in the list: ${e.path} ${e.field.field} ${String(e.value)} read ${String(unknown.value)} (${unknown.status})`);
+      const lines: Lines = Object.fromEntries(Object.entries(e.lines).map(([k, l]) => [k, l && l.glyphs.length ? classifyLine(model, l) : null]));
+      for (const field of FIELDS.filter((x) => x.screenType === e.screenType && e.entry[x.field] !== undefined)) {
+        const value = e.entry[field.field];
+        const c = counts.get(field.name) ?? { confirmed: 0, read: 0, missing: 0, wrong: 0 };
+        counts.set(field.name, c);
+        const reading = field.read(lines);
+        const unknown = field.readUnknown?.(lines, value);
+        if (unknown) {
+          unknowns += 1;
+          wrongs.push(`  read without its value in the list: ${e.path} ${field.field} ${String(value)} read ${String(unknown.value)} (${unknown.status})`);
+        }
+        if (process.env.TRAIN_DEBUG && !reading) process.stdout.write(`  missing: ${e.path} ${field.field} ${String(value)}\n`);
+        if (!reading) c.missing += 1;
+        else if (reading.value !== value) {
+          c.wrong += 1;
+          wrongs.push(`  wrong: ${e.path} ${field.field} ${String(value)} read ${String(reading.value)} (${reading.status})`);
+        } else c[reading.status] += 1;
       }
-      if (process.env.TRAIN_DEBUG && !reading) {
-        const texts = e.field.texts(e.value) ?? [];
-        const why = !e.line ? 'no line' : texts.map((t) => {
-          const m = matchText(classified!, t);
-          return `${t}: ${m ? `w ${m.weakest.toFixed(3)} s ${m.score.toFixed(1)}` : `no fit (${e.line!.glyphs.length} chars)`}`;
-        }).join('; ');
-        process.stdout.write(`  missing: ${e.path} ${e.field.field} ${why}\n`);
-      }
-      if (!reading) c.missing += 1;
-      else if (reading.value !== e.value) {
-        c.wrong += 1;
-        wrongs.push(`  wrong: ${e.path} ${e.field.field} ${String(e.value)} read ${String(reading.value)} (${reading.status})`);
-      } else c[reading.status] += 1;
     }
   }
   if (process.env.TRAIN_CACHE) {
     // For tuning the decode without retraining: the held-out lines and the folds' models.
-    const lines = examples.map((e) => ({ field: e.field.name, system: e.system, path: e.path, value: e.value, line: e.line, fold: fold.get(e.system) }));
-    writeFileSync(process.env.TRAIN_CACHE, serialize({ lines, models }));
+    const cached = examples.map((e) => ({ ...e, fold: fold.get(e.system) }));
+    writeFileSync(process.env.TRAIN_CACHE, serialize({ examples: cached, models }));
   }
   for (const [name, c] of counts) {
     process.stdout.write(`${name} held out: ${c.confirmed} confirmed, ${c.read} read, ${c.missing} missing, ${c.wrong} wrong\n`);
@@ -256,10 +396,23 @@ function characters(line: Line, count: number): { pictures: Float32Array[]; pair
   return { pictures: line.glyphs.flatMap((g) => (split.has(g) ? g.halves! : [g.features])), pairs: [...split].map((g) => g.features) };
 }
 
+/** `characters()` on the line, or on it without the marks `skippable()` allows at its ends (a star, a neighbour's label). */
+function labelLine(line: Line, count: number): ReturnType<typeof characters> {
+  const [start, end] = skippable(line.glyphs);
+  for (let total = 0; total <= start + end; total += 1) {
+    for (let s = Math.max(0, total - end); s <= Math.min(start, total); s += 1) {
+      const glyphs = line.glyphs.slice(s, line.glyphs.length - (total - s));
+      const found = characters({ ...line, glyphs }, count);
+      if (found) return found;
+    }
+  }
+  return null;
+}
+
 /** The line cut from a copy of the screenshot around it shrunk by `scale` (1: the screenshot itself). */
-function scaledLine(image: RgbaImage, box: Box, scale: number): Line | null {
+function scaledLine(image: RgbaImage, box: Box, scale: number, mode: GrayMode): Line | null {
   const u = uiScale(image);
-  if (scale === 1) return segmentLine(image, box, u, GALAXY_TEXT);
+  if (scale === 1) return segmentLine(image, box, u, mode);
   const pad = Math.round(16 * u);
   const x0 = Math.max(0, Math.floor(box.x0) - pad);
   const y0 = Math.max(0, Math.floor(box.y0) - pad);
@@ -280,7 +433,7 @@ function scaledLine(image: RgbaImage, box: Box, scale: number): Line | null {
   const sx = width / part.width;
   const sy = height / part.height;
   const scaled = { x0: (box.x0 - x0) * sx, y0: (box.y0 - y0) * sy, x1: (box.x1 - x0) * sx, y1: (box.y1 - y0) * sy };
-  return segmentLine(small, { x0: Math.floor(scaled.x0), y0: Math.floor(scaled.y0), x1: Math.ceil(scaled.x1), y1: Math.ceil(scaled.y1) }, u * scale, GALAXY_TEXT);
+  return segmentLine(small, { x0: Math.floor(scaled.x0), y0: Math.floor(scaled.y0), x1: Math.ceil(scaled.x1), y1: Math.ceil(scaled.y1) }, u * scale, mode);
 }
 
 /** A seeded generator (mulberry32), so training gives the same weights every time. */
@@ -295,7 +448,14 @@ function random(seed: number): () => number {
   };
 }
 
-/** A character picture moved by up to a pixel and with its contrast changed, as the network sees it in training. */
+/** How often a training picture gets a star: a bright dot behind the HUD text, which segmentation joins to the character. */
+const STAR_RATE = 0.1;
+
+/**
+ * A character picture moved by up to a pixel and with its contrast changed, as the network sees it in training, and
+ * now and then with a star on it (a dot of radius 1 to 2 pixels anywhere on the picture), so that a star inside a 0
+ * does not make it an 8.
+ */
 function jitter(features: Float32Array, rand: () => number): Float32Array {
   const out = new Float32Array(features);
   const dx = Math.floor(rand() * 3) - 1;
@@ -307,6 +467,17 @@ function jitter(features: Float32Array, rand: () => number): Float32Array {
       const sy = y - dy;
       const v = sx >= 0 && sx < GLYPH_SIZE && sy >= 0 && sy < GLYPH_SIZE ? features[sy * GLYPH_SIZE + sx] : 0;
       out[y * GLYPH_SIZE + x] = Math.min(1, v * gain);
+    }
+  }
+  if (rand() < STAR_RATE) {
+    const cx = rand() * GLYPH_SIZE;
+    const cy = rand() * GLYPH_SIZE;
+    const r = 1 + rand();
+    for (let y = Math.max(0, Math.floor(cy - r - 1)); y < Math.min(GLYPH_SIZE, cy + r + 1); y += 1) {
+      for (let x = Math.max(0, Math.floor(cx - r - 1)); x < Math.min(GLYPH_SIZE, cx + r + 1); x += 1) {
+        const v = Math.min(1, Math.max(0, r + 0.5 - Math.hypot(x + 0.5 - cx, y + 0.5 - cy)));
+        out[y * GLYPH_SIZE + x] = Math.max(out[y * GLYPH_SIZE + x], v);
+      }
     }
   }
   return out;
@@ -406,4 +577,11 @@ function train(data: Sample[], classes: string): Recognizer {
     }
   }
   return { charset: classes, layers };
+}
+
+// Last, so that every constant above is set before the main thread or a worker uses it.
+if (isMainThread) await main();
+else {
+  const { data, charset } = workerData as { data: Sample[]; charset: string };
+  parentPort!.postMessage(train(data, charset));
 }
