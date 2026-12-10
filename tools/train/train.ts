@@ -454,7 +454,14 @@ function random(seed: number): () => number {
   };
 }
 
-/** A character picture moved by up to a pixel and with its contrast changed, as the network sees it in training. */
+/** How often a training picture gets a star: a bright dot behind the HUD text, which segmentation joins to the character. */
+const STAR_RATE = 0.25;
+
+/**
+ * A character picture moved by up to a pixel and with its contrast changed, as the network sees it in training, and
+ * now and then with a star on it (a dot of radius 1 to 2 pixels anywhere on the picture), so that a star inside a 0
+ * does not make it an 8.
+ */
 function jitter(features: Float32Array, rand: () => number): Float32Array {
   const out = new Float32Array(features);
   const dx = Math.floor(rand() * 3) - 1;
@@ -466,6 +473,17 @@ function jitter(features: Float32Array, rand: () => number): Float32Array {
       const sy = y - dy;
       const v = sx >= 0 && sx < GLYPH_SIZE && sy >= 0 && sy < GLYPH_SIZE ? features[sy * GLYPH_SIZE + sx] : 0;
       out[y * GLYPH_SIZE + x] = Math.min(1, v * gain);
+    }
+  }
+  if (rand() < STAR_RATE) {
+    const cx = rand() * GLYPH_SIZE;
+    const cy = rand() * GLYPH_SIZE;
+    const r = 1 + rand();
+    for (let y = Math.max(0, Math.floor(cy - r - 1)); y < Math.min(GLYPH_SIZE, cy + r + 1); y += 1) {
+      for (let x = Math.max(0, Math.floor(cx - r - 1)); x < Math.min(GLYPH_SIZE, cx + r + 1); x += 1) {
+        const v = Math.min(1, Math.max(0, r + 0.5 - Math.hypot(x + 0.5 - cx, y + 0.5 - cy)));
+        out[y * GLYPH_SIZE + x] = Math.max(out[y * GLYPH_SIZE + x], v);
+      }
     }
   }
   return out;

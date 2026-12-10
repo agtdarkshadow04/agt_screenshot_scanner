@@ -227,10 +227,11 @@ export interface PatternMatch extends Match {
 /**
  * How well the line fits a pattern: `matchText()` for a sequence of literal texts and character slots (a number
  * between fixed words), with the same splits, end skips and specks, and each slot's characters chosen on the best
- * alignment, its probability taken among the slot's characters. Null when no alignment reads the whole pattern, or a
+ * alignment, its probability taken among the slot's characters. With `specks` false, no speck inside the line is left
+ * out (where a speck can be a character, such as a minus sign). Null when no alignment reads the whole pattern, or a
  * literal has a character the model does not know.
  */
-export function matchPattern(line: ClassifiedLine, pattern: readonly PatternPart[]): PatternMatch | null {
+export function matchPattern(line: ClassifiedLine, pattern: readonly PatternPart[], { specks = true } = {}): PatternMatch | null {
   // The pattern as positions: each takes one character from its allowed ones, then moves to one of its successors.
   const allowed: number[][] = [];
   const partOf: number[] = [];
@@ -284,7 +285,7 @@ export function matchPattern(line: ClassifiedLine, pattern: readonly PatternPart
   const log = (p: number) => Math.log(Math.max(FLOOR, p));
   for (let i = 0; i < m; i += 1) {
     const unit = line.units[i];
-    const isSpeck = speck(line.glyphs[i]);
+    const isSpeck = specks && speck(line.glyphs[i]);
     for (let q = 0; q <= end; q += 1) {
       const s = score[at(i, q)];
       if (s === -Infinity) continue;

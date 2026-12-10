@@ -30,6 +30,12 @@ function glyph(classIndex: number, { height = 1, gap = 0.1 } = {}): Line['glyphs
 const CHARSET = "%'(),-./0123456789:ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
 const model = echoModel(CHARSET);
 const lineOf = (text: string): Line => ({ capHeight: 10, glyphs: [...text].map((ch, i) => glyph(CHARSET.indexOf(ch), { gap: i ? 0.1 : Infinity })) });
+/** A line whose character at `at` is a speck (small in both directions), as a minus sign is. */
+function specked(text: string, at: number): Line {
+  const line = lineOf(text);
+  line.glyphs[at].features[GLYPH_SIZE * GLYPH_SIZE + 1] = 0.1;
+  return line;
+}
 
 describe('text recognizer', () => {
   it('parses a manifest and its weights, and refuses ones that do not fit', () => {
@@ -101,6 +107,11 @@ describe('text recognizer', () => {
     const pair = lineOf('LY25');
     pair.glyphs.splice(1, 2, { ...pair.glyphs[1], halves: [glyph(CHARSET.indexOf('Y')).features, glyph(CHARSET.indexOf('2')).features] });
     assert.deepEqual(matchPattern(classifyLine(model, pair), ['LY', { chars: '0123456789', min: 2, max: 3 }])?.parts.map((p) => p.text), ['LY', '25']);
+    // A speck inside the line is left out, unless specks are characters there (a minus sign).
+    const minus = classifyLine(model, specked('Buy:-29', 4));
+    assert.deepEqual(matchPattern(minus, ['Buy:', digits])?.parts.map((p) => p.text), ['Buy:', '29']);
+    assert.ok(matchPattern(minus, ['Buy:', digits], { specks: false })!.weakest < 0.01);
+    assert.ok(matchPattern(minus, ['Buy:-', digits], { specks: false })!.weakest > 0.99);
   });
 
   it('reads the galaxy map panel\'s lines, and nothing that is not in their lists', () => {
@@ -124,6 +135,13 @@ describe('text recognizer', () => {
       sellPercent: { value: 79.5, status: 'confirmed' },
       buyPercent: { value: -19.3, status: 'confirmed' },
     });
+    assert.deepEqual(readTrade(classifyLine(model, lineOf('Mercantile//Sell:53.9%Buy:29.7%//Comfortable'))).buyPercent, { value: 29.7, status: 'confirmed' });
+    const text = 'Mercantile//Sell:53.9%Buy:-29.7%//Comfortable';
+    assert.deepEqual(readTrade(classifyLine(model, specked(text, text.indexOf('-')))).buyPercent, { value: -29.7, status: 'confirmed' });
+    // A digit taken for the colon before it: that number is not read.
+    const noColon = readTrade(classifyLine(model, lineOf('Mercantile//Sell66.3%Buy:-29.7%//Comfortable')));
+    assert.equal(noColon.sellPercent, undefined);
+    assert.deepEqual(noColon.buyPercent, { value: -29.7, status: 'confirmed' });
     // A wealth level outside the list reads no wealth.
     const noComfort = tradePatterns(['Mercantile', null], ['Balanced', null]);
     assert.equal(readTrade(classifyLine(model, lineOf('Mercantile//Sell:53.9%Buy:-29.7%//Comfortable')), noComfort).wealth, undefined);

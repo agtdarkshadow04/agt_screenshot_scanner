@@ -118,14 +118,16 @@ export interface PatternChoice<T> {
   value: T;
   match: PatternMatch;
   margins: Record<keyof T, number>;
+  /** Every pattern that matched, with its value. */
+  scored: { value: T; match: PatternMatch }[];
 }
 
 /** The constrained decode of a line against patterns that each mean a value made of several fields. */
 export function choosePattern<T extends object>(
-  line: ClassifiedLine, entries: readonly (readonly [readonly PatternPart[], T])[],
+  line: ClassifiedLine, entries: readonly (readonly [readonly PatternPart[], T])[], options: { specks?: boolean } = {},
 ): PatternChoice<T> | null {
   const scored = entries
-    .map(([pattern, value]) => ({ value, match: matchPattern(line, pattern) }))
+    .map(([pattern, value]) => ({ value, match: matchPattern(line, pattern, options) }))
     .filter((e): e is { value: T; match: PatternMatch } => !!e.match);
   if (!scored.length) return null;
   const best = scored.reduce((a, b) => (b.match.score > a.match.score ? b : a));
@@ -134,7 +136,7 @@ export function choosePattern<T extends object>(
     const other = scored.filter((e) => e.value[key] !== best.value[key]).reduce((m, e) => Math.max(m, e.match.score), -Infinity);
     margins[key] = best.match.score - other;
   }
-  return { value: best.value, match: best.match, margins };
+  return { value: best.value, match: best.match, margins, scored };
 }
 
 /** The weakest character of a match's literal parts, and their mean log-probability (slots are judged on their own). */
@@ -190,7 +192,8 @@ export const STELLAR_PATTERNS: (readonly [PatternPart[], Stellar])[] = (() => {
 export function readStellar(line: ClassifiedLine, patterns: readonly (readonly [PatternPart[], Stellar])[] = STELLAR_PATTERNS): {
   stellarClass?: TextReading<string>; water?: TextReading<boolean>; dissonant?: TextReading<boolean>;
 } {
-  const choice = choosePattern(line, patterns);
+  // No speck is left out: a minus sign is one.
+  const choice = choosePattern(line, patterns, { specks: false });
   if (!choice) return {};
   const pattern = patterns.find(([, v]) => v === choice.value)![0];
   const out: ReturnType<typeof readStellar> = {};
@@ -237,6 +240,8 @@ export function tradePatterns(economies: readonly (string | null)[], wealthLevel
   }
   return out;
 }
+/** The least probability of the characters around a trade percentage, and of its point. */
+const NUMBER_EDGE = 0.2;
 const TRADE_PATTERNS = tradePatterns([...ECONOMIES, null], [...WEALTH_LEVELS, null]);
 
 export interface TradeReading {
@@ -251,7 +256,8 @@ export interface TradeReading {
  * The percentages are read only when their digits are strong and their sign is clear.
  */
 export function readTrade(line: ClassifiedLine, patterns: readonly (readonly [PatternPart[], Trade])[] = TRADE_PATTERNS): TradeReading {
-  const choice = choosePattern(line, patterns);
+  // No speck is left out: a minus sign is one.
+  const choice = choosePattern(line, patterns, { specks: false });
   if (!choice) return {};
   const pattern = patterns.find(([, v]) => v === choice.value)![0];
   const out: TradeReading = {};
@@ -264,8 +270,17 @@ export function readTrade(line: ClassifiedLine, patterns: readonly (readonly [Pa
   // Parts: words, digits, '.', digit, words, digits, '.', digit, words.
   const number = (at: number, sign: 'sellSign' | 'buySign'): TextReading<number> | null => {
     const digits = [choice.match.parts[at], choice.match.parts[at + 2]];
-    const status = textStatus({ weakest: Math.min(...digits.flatMap((d) => d.probabilities)) }, DISTANCE_THRESHOLDS);
-    if (!status || textStatus({ ...literalStats(choice.match, pattern), margin: choice.margins[sign] }, GALAXY_THRESHOLDS) === null) return null;
+    // The characters around the number ("l:" or ":-" before it, "%" after it) must be firm too, or a digit may have
+    // been taken for one of them.
+    const edges = [...choice.match.parts[at - 1].probabilities.slice(-2), choice.match.parts[at + 3].probabilities[0]];
+    if (Math.min(...edges, choice.match.parts[at + 1].probabilities[0]) < NUMBER_EDGE) return null;
+    const strong = (match: PatternMatch) => textStatus({ weakest: Math.min(...[match.parts[at], match.parts[at + 2]].flatMap((d) => d.probabilities)) }, DISTANCE_THRESHOLDS);
+    const status = strong(choice.match);
+    // The sign's margin is over the other sign's patterns that read a number too: one that takes the minus for a weak
+    // digit reads none.
+    const rival = choice.scored.filter((e) => e.value[sign] !== choice.value[sign] && strong(e.match)).reduce((m, e) => Math.max(m, e.match.score), -Infinity);
+    const margin = choice.match.score - rival;
+    if (!status || textStatus({ ...literalStats(choice.match, pattern), margin }, GALAXY_THRESHOLDS) === null) return null;
     const value = Number(`${digits[0].text}.${digits[1].text}`) * (choice.value[sign] ? -1 : 1);
     return { value, status };
   };
