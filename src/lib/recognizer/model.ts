@@ -4,6 +4,12 @@
 // glyph templates: they are fetched at run time and never bundled.
 import { FEATURES, GLYPH_SIZE } from './segment';
 
+/**
+ * The class of a segmented character that is two touching ones: trained on the pairs split for labelling, so such
+ * a character scores low as any one character and the decoder reads its halves. It is never read as text.
+ */
+export const PAIR = '¦';
+
 /** `public/recognizer/model.json`: what the weights in `model.bin` are. */
 export interface ModelManifest {
   version: 1;

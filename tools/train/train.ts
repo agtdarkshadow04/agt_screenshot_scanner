@@ -27,7 +27,7 @@ import {
   type TextReading,
 } from '../../src/lib/recognizer/galaxy';
 import { FEATURES, GLYPH_SIZE, segmentLine, type Line } from '../../src/lib/recognizer/segment';
-import { modelSize, parseRecognizer, type ModelManifest, type Recognizer } from '../../src/lib/recognizer/model';
+import { modelSize, PAIR, parseRecognizer, type ModelManifest, type Recognizer } from '../../src/lib/recognizer/model';
 import { GALAXIES } from '../../src/lib/vocabulary';
 import { checkoutCommit, lockedCommit } from '../../tests/corpus/corpus';
 import { decodeScreenshot } from '../../tests/corpus/decode';
@@ -119,7 +119,7 @@ async function main(): Promise<void> {
   
   // Cut the lines and label their characters.
   const examples: Example[] = [];
-  const labelled: { system: string; text: string; pictures: Float32Array[] }[] = [];
+  const labelled: { system: string; text: string; pictures: Float32Array[]; pairs: Float32Array[] }[] = [];
   const shots = index.screenshots.filter((s) => s.use.includes('train') && FIELDS.some((f) => f.screenType === s.screenType));
   for (const shot of shots.sort((a, b) => byCode(a.path, b.path))) {
     const system = posix.dirname(shot.path);
@@ -136,16 +136,17 @@ async function main(): Promise<void> {
       if (!box) continue;
       for (const scale of SCALES) {
         const line = scaledLine(image, box, scale);
-        const pictures = line && texts.map((t) => characters(line, t.replace(/ /g, '').length)).find((p) => p);
-        const text = pictures && texts.find((t) => t.replace(/ /g, '').length === pictures.length);
-        if (pictures && text) labelled.push({ system, text: text.replace(/ /g, ''), pictures });
+        const cut = line && texts.map((t) => characters(line, t.replace(/ /g, '').length)).find((p) => p);
+        const text = cut && texts.find((t) => t.replace(/ /g, '').length === cut.pictures.length);
+        if (cut && text) labelled.push({ system, text: text.replace(/ /g, ''), ...cut });
       }
     }
   }
-  const charset = [...new Set(labelled.flatMap((l) => [...l.text]))].sort(byCode).join('');
-  const samples: Sample[] = labelled.flatMap(({ system, text, pictures }) =>
-    pictures.map((features, i) => ({ system, label: charset.indexOf(text[i]), features })),
-  );
+  const charset = [...new Set(labelled.flatMap((l) => [...l.text]))].sort(byCode).join('') + PAIR;
+  const samples: Sample[] = labelled.flatMap(({ system, text, pictures, pairs }) => [
+    ...pictures.map((features, i) => ({ system, label: charset.indexOf(text[i]), features })),
+    ...pairs.map((features) => ({ system, label: charset.indexOf(PAIR), features })),
+  ]);
   const systems = [...new Set(examples.map((e) => e.system))].sort(byCode);
   process.stdout.write(
     `${samples.length} characters (${charset.length} classes: ${charset}) from ${labelled.length} lines of ${systems.length} systems\n`,
@@ -238,15 +239,16 @@ function trainInWorker(data: Sample[], charset: string): Promise<Recognizer> {
 
 /**
  * The pictures of a line's characters when it shows `count` characters: one per segmented character, or, when the
- * text is longer, the widest characters that can be split read as their two halves. Null when they cannot match.
+ * text is longer, the widest characters that can be split read as their two halves (and kept whole as `pairs`).
+ * Null when they cannot match.
  */
-function characters(line: Line, count: number): Float32Array[] | null {
+function characters(line: Line, count: number): { pictures: Float32Array[]; pairs: Float32Array[] } | null {
   const extra = count - line.glyphs.length;
-  if (extra === 0) return line.glyphs.map((g) => g.features);
+  if (extra === 0) return { pictures: line.glyphs.map((g) => g.features), pairs: [] };
   const splittable = line.glyphs.filter((g) => g.halves).sort((a, b) => b.box.x1 - b.box.x0 - (a.box.x1 - a.box.x0));
   if (extra < 0 || extra > splittable.length) return null;
   const split = new Set(splittable.slice(0, extra));
-  return line.glyphs.flatMap((g) => (split.has(g) ? g.halves! : [g.features]));
+  return { pictures: line.glyphs.flatMap((g) => (split.has(g) ? g.halves! : [g.features])), pairs: [...split].map((g) => g.features) };
 }
 
 /** The line cut from a copy of the screenshot around it shrunk by `scale` (1: the screenshot itself). */
