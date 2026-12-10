@@ -8,7 +8,16 @@ import { describe, it } from 'node:test';
 import { scanScreenshot, type ScreenType } from '../../src/lib/scanner';
 import { classifyLine } from '../../src/lib/recognizer/decode';
 import { coreGalaxyTexts, coreLineBox, lineIn, photoGalaxyBox, photoGalaxyTexts, readGalaxy } from '../../src/lib/recognizer/galaxy';
-import { GALAXIES } from '../../src/lib/vocabulary';
+import { CONFLICT_LEVELS, ECONOMIES, GALAXIES, LIFEFORMS, WEALTH_LEVELS } from '../../src/lib/vocabulary';
+import { uiScale } from '../../src/lib/image/rgba';
+import {
+  findPanelRule, listEntries, panelLineBox, PANEL_LINES, readLifeform, readList, readTrade, tradePatterns, type PanelLine,
+} from '../../src/lib/recognizer/panel';
+import { segmentLine } from '../../src/lib/recognizer/segment';
+
+const PANEL_FIELDS = [
+  'selected', 'stellarClass', 'water', 'dissonant', 'dominantLifeform', 'economy', 'wealth', 'sellPercent', 'buyPercent', 'conflict',
+] as const;
 import { BASELINE_FILE, loadRecognizer, loadTemplates, lockedCommit } from './corpus';
 import { decodeScreenshot } from './decode';
 import { checkResults, runCase, type Baseline, type Case, type ExpectedEntry } from './harness';
@@ -102,6 +111,41 @@ describe('screenshot fixtures', () => {
       assert.equal(readGalaxy(classifyLine(recognizer, line), texts, others), null, shot.path);
     }
     assert.ok(lines >= 8, `${lines} lines`);
+  });
+
+  it('read the galaxy map panel, never a wrong value, and no closed-list value once their own is taken out', () => {
+    const recognizer = loadRecognizer();
+    const maps = fixtures.screenshots.filter((s) => s.screenType === 'galaxy-map');
+    let read = 0;
+    for (const shot of maps) {
+      const image = decodeScreenshot(join(DIR, shot.path));
+      const { fields } = scanScreenshot(image, { recognizer });
+      for (const field of PANEL_FIELDS) {
+        if (fields[field] === undefined) continue;
+        assert.equal(fields[field].value, shot.expected[field], `${shot.path} ${field}`);
+        read += 1;
+      }
+      const rule = findPanelRule(image);
+      if (!rule) continue;
+      const line = (kind: PanelLine) => {
+        const cut = segmentLine(image, panelLineBox(image, rule, kind), uiScale(image), PANEL_LINES[kind].mode);
+        return cut?.glyphs.length ? classifyLine(recognizer, cut) : null;
+      };
+      const others = (list: readonly string[], field: string) => list.filter((v) => v !== shot.expected[field]);
+      const race = line('race');
+      if (race) assert.equal(readLifeform(race, others(LIFEFORMS, 'dominantLifeform')), null, shot.path);
+      const economy = line('economy');
+      if (economy) assert.equal(readList(economy, listEntries(others(ECONOMIES, 'economy'))), null, shot.path);
+      const conflict = line('conflict');
+      if (conflict) assert.equal(readList(conflict, listEntries(others(CONFLICT_LEVELS, 'conflict'))), null, shot.path);
+      for (const trade of [line('trade'), line('tradeHigh')]) {
+        if (!trade) continue;
+        const reading = readTrade(trade, tradePatterns([...others(ECONOMIES, 'economy'), null], [...others(WEALTH_LEVELS, 'wealth'), null]));
+        assert.equal(reading.economy, undefined, shot.path);
+        assert.equal(reading.wealth, undefined, shot.path);
+      }
+    }
+    assert.ok(read >= maps.length * 5, `${read} read`);
   });
 
   it('are the corpus files as recorded, listed once each', () => {

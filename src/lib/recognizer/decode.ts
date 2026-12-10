@@ -196,3 +196,117 @@ export function readFormat(line: ClassifiedLine, allowed: string, format: RegExp
   }
   return null;
 }
+
+/**
+ * One part of a pattern: a literal text (spaces ignored) or a slot of `min` (at least 1) to `max` characters from
+ * `chars`.
+ */
+export type PatternPart = string | { chars: string; min: number; max: number };
+
+export interface PatternMatch extends Match {
+  /** Each part as read, in the pattern's order: a literal part as given (without spaces), a slot as its best fit. */
+  parts: CharsReading[];
+}
+
+/**
+ * How well the line fits a pattern: `matchText()` for a sequence of literal texts and character slots (a number
+ * between fixed words), with the same splits, end skips and specks, and each slot's characters chosen on the best
+ * alignment. Null when no alignment reads the whole pattern, or a literal has a character the model does not know.
+ */
+export function matchPattern(line: ClassifiedLine, pattern: readonly PatternPart[]): PatternMatch | null {
+  // The pattern as positions: each takes one character from its allowed ones, then moves to one of its successors.
+  const allowed: number[][] = [];
+  const partOf: number[] = [];
+  const next: number[][] = [];
+  for (const [k, part] of pattern.entries()) {
+    const base = allowed.length;
+    if (typeof part === 'string') {
+      const ids = [...part.replace(/ /g, '')].map((c) => line.index.get(c));
+      if (!ids.length || ids.some((c) => c === undefined)) return null;
+      for (const [t, id] of ids.entries()) {
+        allowed.push([id as number]);
+        partOf.push(k);
+        next.push([base + t + 1]);
+      }
+    } else {
+      const ids = [...part.chars].map((c) => line.index.get(c)).filter((c): c is number => c !== undefined);
+      if (!ids.length || part.min < 1 || part.max < part.min) return null;
+      for (let t = 0; t < part.max; t += 1) {
+        allowed.push(ids);
+        partOf.push(k);
+        next.push(t + 1 >= part.min && t + 1 < part.max ? [base + t + 1, base + part.max] : [base + t + 1]);
+      }
+    }
+  }
+  const end = allowed.length;
+  const m = line.units.length;
+  const width = end + 1;
+  const [skipStart, skipEnd] = skippable(line.glyphs);
+  const score = new Float64Array((m + 1) * width).fill(-Infinity);
+  const weakest = new Float64Array((m + 1) * width);
+  const count = new Int32Array((m + 1) * width);
+  // How each state was reached from the previous unit: its position, and the characters read (class, position, probability).
+  const from = new Int32Array((m + 1) * width).fill(-1);
+  const read = Array.from({ length: (m + 1) * width }, (): [number, number, number][] => []);
+  const at = (i: number, q: number) => i * width + q;
+  for (let i = 0; i <= skipStart; i += 1) {
+    score[at(i, 0)] = i * SKIP_COST;
+    weakest[at(i, 0)] = 1;
+    if (i) from[at(i, 0)] = 0;
+  }
+  const offer = (i: number, q: number, prev: number, s: number, chars: [number, number, number][]) => {
+    const state = at(i, q);
+    if (s <= score[state]) return;
+    score[state] = s;
+    weakest[state] = Math.min(weakest[at(i - 1, prev)], ...chars.map((c) => c[2]));
+    count[state] = count[at(i - 1, prev)] + chars.length;
+    from[state] = prev;
+    read[state] = chars;
+  };
+  const best = (p: Float32Array, ids: number[]) => ids.reduce((b, c) => (p[c] > p[b] ? c : b), ids[0]);
+  const log = (p: number) => Math.log(Math.max(FLOOR, p));
+  for (let i = 0; i < m; i += 1) {
+    const unit = line.units[i];
+    const isSpeck = speck(line.glyphs[i]);
+    for (let q = 0; q <= end; q += 1) {
+      const s = score[at(i, q)];
+      if (s === -Infinity) continue;
+      if (isSpeck && q > 0) offer(i + 1, q, q, s + SKIP_COST, []);
+      if (q === end) continue;
+      const c = best(unit.whole, allowed[q]);
+      for (const r of next[q]) offer(i + 1, r, q, s + log(unit.whole[c]), [[c, q, unit.whole[c]]]);
+      if (!unit.halves) continue;
+      const a = best(unit.halves[0], allowed[q]);
+      for (const r of next[q]) {
+        if (r === end) continue;
+        const b = best(unit.halves[1], allowed[r]);
+        const pa = unit.halves[0][a];
+        const pb = unit.halves[1][b];
+        for (const t of next[r]) offer(i + 1, t, q, s + SPLIT_COST + log(pa) + log(pb), [[a, q, pa], [b, r, pb]]);
+      }
+    }
+  }
+  let last = -1;
+  let total = -Infinity;
+  for (let i = m - skipEnd; i <= m; i += 1) {
+    const s = score[at(i, end)] + (m - i) * SKIP_COST;
+    if (s > total) {
+      total = s;
+      last = i;
+    }
+  }
+  if (last < 0 || total === -Infinity) return null;
+  const charset = [...line.index.keys()];
+  const parts = pattern.map((): CharsReading => ({ text: '', probabilities: [] }));
+  const path: [number, number, number][] = [];
+  for (let i = last, q = end; i > 0 && from[at(i, q)] >= 0; i -= 1) {
+    path.unshift(...read[at(i, q)]);
+    q = from[at(i, q)];
+  }
+  for (const [c, q, p] of path) {
+    parts[partOf[q]].text += charset[c];
+    parts[partOf[q]].probabilities.push(p);
+  }
+  const n = count[at(last, end)];
+  return { score: total, weakest: weakest[at(last, end)], mean: total / n, parts };
+}

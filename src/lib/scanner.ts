@@ -1,11 +1,11 @@
 // The reading pipeline's entry point (docs/PLAN.md §5). Framework-free: it runs in a Web Worker in the browser and in
 // plain Node in the tests and the corpus harness (`tests/corpus/`). It detects the screen type and locates its
 // landmarks (step 4), then reads the fields of the screens it knows: the portal address in photo mode and the
-// coordinates on a signal booster (step 5), and with the text recognizer the galaxy (photo mode and galaxy map) and
-// the distance to the galaxy's core (step 6). The other text fields follow.
+// coordinates on a signal booster (step 5), and with the text recognizer the galaxy (photo mode and galaxy map), the
+// distance to the galaxy's core and the galaxy map panel's closed-list and number fields (step 6). Names follow.
 import { detectScreen } from './detect/detect';
 import type { Landmarks } from './detect/landmarks';
-import { checkImage, type Box, type RgbaImage } from './image/rgba';
+import { checkImage, uiScale, type Box, type RgbaImage } from './image/rgba';
 import { readCoordinates } from './location/coordinates';
 import { readPortalAddress } from './location/glyphs';
 import type { LocationTemplates } from './location/templates';
@@ -19,6 +19,8 @@ import {
   readDistance,
   readGalaxy,
 } from './recognizer/galaxy';
+import { findPanelRule, panelLineBox, PANEL_LINES, readPanel, type PanelLine } from './recognizer/panel';
+import { segmentLine } from './recognizer/segment';
 import type { Recognizer } from './recognizer/model';
 import type { ScreenType } from './screenTypes';
 
@@ -111,5 +113,15 @@ function readText(image: RgbaImage, landmarks: Landmarks, recognizer: Recognizer
     const distance = anchors.distance && read(coreLineBox(image, anchors.distance));
     const ly = distance && readDistance(distance);
     if (ly) fields.coreDistanceLy = ly;
+    const rule = findPanelRule(image);
+    if (rule) {
+      const lines = Object.fromEntries(
+        (Object.keys(PANEL_LINES) as PanelLine[]).map((kind) => {
+          const line = segmentLine(image, panelLineBox(image, rule, kind), uiScale(image), PANEL_LINES[kind].mode);
+          return [kind, line && line.glyphs.length ? classifyLine(recognizer, line) : null];
+        }),
+      );
+      for (const [field, reading] of Object.entries(readPanel(lines))) if (reading) fields[field] = reading;
+    }
   }
 }

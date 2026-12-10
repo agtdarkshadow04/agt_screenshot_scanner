@@ -4,9 +4,10 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, it } from 'node:test';
 import type { RgbaImage } from '../image/rgba';
-import { GALAXIES } from '../vocabulary';
-import { chooseText, classifyLine, matchText, readFormat } from './decode';
+import { CONFLICT_LEVELS, ECONOMIES, GALAXIES, LIFEFORMS, PECULIARITIES, SPECTRAL_CLASSES, WEALTH_LEVELS } from '../vocabulary';
+import { chooseText, classifyLine, matchPattern, matchText, readFormat } from './decode';
 import { coreGalaxyTexts, distanceText, photoGalaxyTexts, readDistance, readGalaxy, textStatus } from './galaxy';
+import { readLifeform, readSelected, readStellar, readTrade, tradePatterns } from './panel';
 import { classify, modelSize, parseRecognizer, type ModelManifest, type Recognizer } from './model';
 import { FEATURES, GLYPH_SIZE, segmentLine, type Line } from './segment';
 
@@ -26,7 +27,7 @@ function glyph(classIndex: number, { height = 1, gap = 0.1 } = {}): Line['glyphs
   return { box: { x0: 0, y0: 0, x1: 1, y1: 1 }, gapBefore: gap, features };
 }
 
-const CHARSET = '(),0123456789CGHLYacdeilorstxy';
+const CHARSET = "%'(),-./0123456789:ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
 const model = echoModel(CHARSET);
 const lineOf = (text: string): Line => ({ capHeight: 10, glyphs: [...text].map((ch, i) => glyph(CHARSET.indexOf(ch), { gap: i ? 0.1 : Infinity })) });
 
@@ -47,12 +48,16 @@ describe('text recognizer', () => {
     assert.throws(() => parseRecognizer(manifest, bytes.subarray(4)), /wrong size/);
   });
 
-  it('ships a model that parses, matches its SHA-256 and knows the galaxies\' and distances\' characters', () => {
+  it('ships a model that parses, matches its SHA-256 and knows the characters of every closed list and format', () => {
     const manifest = JSON.parse(readFileSync('public/recognizer/model.json', 'utf8')) as ModelManifest;
     const bytes = readFileSync('public/recognizer/model.bin');
     assert.equal(createHash('sha256').update(bytes).digest('hex'), manifest.sha256);
     const r = parseRecognizer(manifest, bytes);
-    const texts = [...GALAXIES.flatMap((g) => [...photoGalaxyTexts(g), ...coreGalaxyTexts(g)]), distanceText(1234567)];
+    const texts = [
+      ...GALAXIES.flatMap((g) => [...photoGalaxyTexts(g), ...coreGalaxyTexts(g)]), distanceText(1234567),
+      ...LIFEFORMS, ...ECONOMIES, ...WEALTH_LEVELS, ...CONFLICT_LEVELS, ...SPECTRAL_CLASSES, ...PECULIARITIES,
+      '0123456789 (Abandoned) (Current Location) (Visited) Water Dissonant - Data Unavailable - // Sell: % Buy: -.',
+    ];
     for (const ch of new Set(texts.join('').replace(/ /g, ''))) assert.ok(r.charset.includes(ch), ch);
   });
 
@@ -79,6 +84,49 @@ describe('text recognizer', () => {
     assert.ok(matchText(classifyLine(model, star), 'Ly'));
     const close = lineOf('Lyc');
     assert.equal(matchText(classifyLine(model, close), 'Ly'), null);
+  });
+
+  it('matches patterns of words and character slots, with each slot read on the best alignment', () => {
+    const line = classifyLine(model, lineOf('Sell:53.9%Buy:-29.7%'));
+    const digits = { chars: '0123456789', min: 1, max: 3 };
+    const digit = { chars: '0123456789', min: 1, max: 1 };
+    const match = matchPattern(line, ['Sell:', digits, '.', digit, '%Buy:-', digits, '.', digit, '%']);
+    assert.deepEqual(match?.parts.map((p) => p.text), ['Sell:', '53', '.', '9', '%Buy:-', '29', '.', '7', '%']);
+    assert.ok(match!.weakest > 0.99);
+    // Too many characters for a slot, or a different word: only weak alignments; too few positions: none.
+    assert.ok(matchPattern(line, ['Sell:', digit, '.', digit, '%Buy:-', digits, '.', digit, '%'])!.weakest < 0.01);
+    assert.ok(matchPattern(line, ['Sell:', digits, '.', digit, '%Buy:', digits, '.', digit, '%'])!.weakest < 0.01);
+    assert.equal(matchPattern(line, ['Sell:', digit, '.', digit, '%']), null);
+    // A touching pair split across a word and a slot.
+    const pair = lineOf('LY25');
+    pair.glyphs.splice(1, 2, { ...pair.glyphs[1], halves: [glyph(CHARSET.indexOf('Y')).features, glyph(CHARSET.indexOf('2')).features] });
+    assert.deepEqual(matchPattern(classifyLine(model, pair), ['LY', { chars: '0123456789', min: 2, max: 3 }])?.parts.map((p) => p.text), ['LY', '25']);
+  });
+
+  it('reads the galaxy map panel\'s lines, and nothing that is not in their lists', () => {
+    assert.deepEqual(readSelected(classifyLine(model, lineOf("AGTVy'keen(Visited)"))), { value: 'visited', status: 'confirmed' });
+    assert.equal(readSelected(classifyLine(model, lineOf("AGTVy'keen(Visited)")), ['current']), null);
+    assert.deepEqual(readStellar(classifyLine(model, lineOf('25LY//G5pf//Dissonant'))), {
+      stellarClass: { value: 'G5pf', status: 'confirmed' },
+      water: { value: false, status: 'confirmed' },
+      dissonant: { value: true, status: 'confirmed' },
+    });
+    assert.deepEqual(readStellar(classifyLine(model, lineOf('A5//Water'))), {});
+    assert.deepEqual(readLifeform(classifyLine(model, lineOf('Korvax(Abandoned)'))), { value: 'Korvax', status: 'confirmed' });
+    assert.equal(readLifeform(classifyLine(model, lineOf('Korvax')), ['Gek']), null);
+    assert.deepEqual(readTrade(classifyLine(model, lineOf('Mercantile//Sell:53.9%Buy:-29.7%//Comfortable'))), {
+      economy: { value: 'Mercantile', status: 'confirmed' },
+      wealth: { value: 'Comfortable', status: 'confirmed' },
+      sellPercent: { value: 53.9, status: 'confirmed' },
+      buyPercent: { value: -29.7, status: 'confirmed' },
+    });
+    assert.deepEqual(readTrade(classifyLine(model, lineOf('-DataUnavailable-//Sell:79.5%Buy:-19.3%//'))), {
+      sellPercent: { value: 79.5, status: 'confirmed' },
+      buyPercent: { value: -19.3, status: 'confirmed' },
+    });
+    // A wealth level outside the list reads no wealth.
+    const noComfort = tradePatterns(['Mercantile', null], ['Balanced', null]);
+    assert.equal(readTrade(classifyLine(model, lineOf('Mercantile//Sell:53.9%Buy:-29.7%//Comfortable')), noComfort).wealth, undefined);
   });
 
   it('chooses one value of a closed list with a margin, or none', () => {
