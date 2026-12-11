@@ -279,7 +279,11 @@ Rules:
   letter made larger (C, O, S, V, W, X, Z) count as one shape each too, and their height picks the case: a capital
   rises at least `CASE_RISE` (1.15) times the line's x-height above the baseline, which the line's other letters,
   digits and slash tell (in the corpus, capitals rise at least 1.27 x-heights and lowercase letters at most 1.00);
-  where nothing tells it, the network's case stands. Digits are never split by a space nor a slash set apart
+  where nothing tells it, the network's case stands. The stroke and the dotless i are one group by height too: a
+  short stem is an i, a tall one the stroke (I or l by the name rule), and a stem joined with a mark above it is a
+  dotted i. A space is read from the gap between two letters less what each letter's sides add (`SIDES`: the open
+  side of an r or a y, the bare stem of an l), and a gap that could be either (`UNSURE_GAP`) leaves the name
+  unread. Digits are never split by a space nor a slash set apart
   (`Ibata 17/G8`). Every name in the corpus follows these rules. A name too long for
   its place scrolls in it: a reading that may be part of a scrolling name is not read (§5). Planet and moon names
   are read only when the discoveries list shows as many of each as its counts line says.

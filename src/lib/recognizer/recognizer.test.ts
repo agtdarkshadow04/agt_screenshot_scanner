@@ -26,7 +26,7 @@ function glyph(classIndex: number, { height = 1, gap = 0.1 } = {}): Line['glyphs
   const features = new Float32Array(FEATURES);
   features[classIndex] = 1;
   features[GLYPH_SIZE * GLYPH_SIZE + 1] = height;
-  return { box: { x0: 0, y0: 0, x1: 1, y1: 1 }, gapBefore: gap, features };
+  return { box: { x0: 0, y0: 0, x1: 1, y1: 1 }, gapBefore: gap, features, marks: 1 };
 }
 
 const CHARSET = "%'(),-./0123456789:ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
@@ -214,8 +214,26 @@ describe('text recognizer', () => {
     }
     // An i or j whose dot is joined to it stands as tall as a capital, and tells nothing about the x-height.
     const dotted = wordsOf('wiki', 'Wiki');
-    for (const at of [1, 3]) dotted.glyphs[at].features[GLYPH_SIZE * GLYPH_SIZE + 1] = 1;
+    for (const at of [1, 3]) {
+      dotted.glyphs[at].features[GLYPH_SIZE * GLYPH_SIZE + 1] = 1;
+      dotted.glyphs[at].marks = 2;
+    }
     assert.equal(readName(classifyLine(model, dotted))?.value, 'Wiki');
+    // A stroke is an i when it is short, and an I or an l when it is tall and one mark, whichever the network reads.
+    for (const [read, shown] of [
+      ['Nubri Viii', 'Nubri VIII'],
+      ['Kumbi XViii', 'Kumbi XVIII'],
+      ['MIddlese', 'Middlese'],
+      ['Ruhll A23', 'Ruhil A23'],
+      ['Iiiangel', 'Iliangel'],
+    ]) {
+      assert.equal(readName(classifyLine(model, wordsOf(read, shown)))?.value, shown);
+    }
+    // A tall stroke the network reads as an i, where the marks are unknown (a half), stays unread.
+    const half = wordsOf('Kumbi X');
+    half.glyphs.push({ ...glyph(-1), halves: [glyph(CHARSET.indexOf('V')).features, glyph(CHARSET.indexOf('i')).features] });
+    assert.equal(readName(classifyLine(model, half)), null);
+    assert.equal(readName(classifyLine(model, half), { read: { weakest: 0, mean: 0, margin: 0 }, confirmed: { weakest: 1, mean: 0, margin: 0 } })?.value, 'Kumbi XVI');
     // Where no other character tells the x-height, the network's case stands.
     assert.equal(readName(classifyLine(model, wordsOf('ZOO')))?.value, 'ZOO');
     assert.equal(readName(classifyLine(model, wordsOf('zoo')))?.value, 'zoo');
@@ -262,10 +280,18 @@ describe('text recognizer', () => {
       return readName({ ...line, units: line.units.map((unit, i) => (i === 2 ? { whole } : unit)) });
     };
     assert.deepEqual([weak(0.97)?.status, weak(0.93)?.status, weak(0.8)], ['confirmed', 'read', null]);
-    // A gap that could be a space or a letter gap leaves the name unread.
-    const unsure = wordsOf('Erjoit II');
-    unsure.glyphs[7].gapBefore = 0.3;
-    assert.equal(readName(classifyLine(model, unsure)), null);
+    // A gap is told from a space once its sides' own spacing is taken out: a stem's side carries more, a slanted side
+    // less. One that could still be either leaves the name unread.
+    const gapped = (text: string, at: number, gap: number) => {
+      const line = wordsOf(text);
+      line.glyphs[at].gapBefore = gap;
+      return readName(classifyLine(model, line))?.value ?? null;
+    };
+    assert.equal(gapped('Hapet Minor', 6, 0.4), 'Hapet Minor');
+    assert.equal(gapped('Nubri VIII', 5, 0.38), 'Nubri VIII');
+    assert.equal(gapped('Ab de', 2, 0.33), null);
+    assert.equal(gapped('Ab de', 2, 0.29), 'Abde');
+    assert.equal(gapped('Ab de', 2, 0.36), 'Ab de');
     assert.equal(readName(sliceLine(classifyLine(model, wordsOf('ab de')), 2, 4))?.value, 'de');
   });
 
@@ -283,6 +309,17 @@ describe('text recognizer', () => {
       planets: { value: 1, status: 'confirmed' },
       moons: { value: 1, status: 'confirmed' },
     });
+    // A singular word says the number: a 1 the network shares with I and i still counts.
+    const stem = (text: string, at: number) => {
+      const line = classifyLine(model, wordsOf(text));
+      const whole = new Float32Array(CHARSET.length);
+      whole[CHARSET.indexOf('1')] = 0.4;
+      whole[CHARSET.indexOf('I')] = 0.35;
+      whole[CHARSET.indexOf('i')] = 0.25;
+      return { ...line, units: line.units.map((unit, i) => (i === at ? { whole } : unit)) };
+    };
+    assert.deepEqual(readCounts(stem('4 PLANETS / 1 MOON', 9)).moons, { value: 1, status: 'confirmed' });
+    assert.equal(readCounts(stem('4 PLANETS / 1 MOONS', 9)).moons, undefined);
     assert.deepEqual(readCounts(classifyLine(model, wordsOf('3 PLANETS'))), {
       planets: { value: 3, status: 'confirmed' },
       moons: { value: 0, status: 'confirmed' },
@@ -373,6 +410,8 @@ describe('text recognizer', () => {
     assert.equal(line.glyphs.length, 3);
     assert.equal(line.capHeight, 10);
     assert.deepEqual(line.glyphs[1].box, { x0: 12, y0: 10, x1: 15, y1: 20 });
+    // The i is its stem and its dot joined: two marks; an l is one.
+    assert.deepEqual(line.glyphs.map((g) => g.marks), [1, 2, 1]);
     assert.equal(line.glyphs[0].gapBefore, Infinity);
     assert.equal(line.glyphs[1].gapBefore, 0.4);
     // Touching characters are offered in halves; a bar wider than two characters is not.

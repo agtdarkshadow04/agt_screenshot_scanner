@@ -49,8 +49,11 @@ export function findHeaderBar(image: RgbaImage): HeaderBar | null {
 export const DISCOVERIES_LAYOUT = {
   /** The header's title: where its text starts (after the pencil icon) and where it is clipped. */
   title: { x0: 90, start: 104, x1: 664, y0: -8, y1: 38 },
-  /** "4 PLANETS / 2 MOONS" (or "3 PLANETS"), under the name and the "Discovered … by" line. */
-  counts: { x0: 5, x1: 500, y0: 88, y1: 117 },
+  /**
+   * "4 PLANETS / 2 MOONS" (or "3 PLANETS"), under the name and the "Discovered … by" line: from past the frame line
+   * some pages show at the left (to 1 unit in from 5), well before the text (16 units in).
+   */
+  counts: { x0: 10, x1: 500, y0: 88, y1: 117 },
   /** The list's first row's top, the distance between rows, a row's height and the number of rows shown. */
   list: { top: 86, pitch: 60, height: 51, rows: 11 },
   /** Where a system row and a planet or moon row (indented) start. */
@@ -257,10 +260,12 @@ export function readCounts(line: ClassifiedLine): CountsReading {
   if (!words) return {};
   const number = (at: number, plural: boolean): TextReading<number> | null => {
     const digits = choice.match.parts[at];
+    // A singular word says the number: "1 MOON". A 1 is a bare stem, which the network shares with I, l and i.
+    if (!plural) return digits.text === '1' ? { value: 1, status: words } : null;
     const status = textStatus({ weakest: Math.min(...digits.probabilities) }, DISTANCE_THRESHOLDS);
     const value = Number(digits.text);
-    // The word must agree with the number: "1 PLANET", "2 PLANETS".
-    if (!status || /^0./.test(digits.text) || (value === 1) === plural) return null;
+    // A plural word never follows 1: "2 PLANETS".
+    if (!status || /^0./.test(digits.text) || value === 1) return null;
     return { value, status: status === 'confirmed' && words === 'confirmed' ? 'confirmed' : 'read' };
   };
   const out: CountsReading = {};

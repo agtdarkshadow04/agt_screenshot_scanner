@@ -44,7 +44,8 @@ minor version, and everything else the patch version (VER-7).
   every digit strong and the characters around them firm. Names are free text: every character must be strong, a
   gap that could be a space or a letter gap leaves the name missing, the name rule picks between I and l (one
   stroke in the game's font), and the case of C, O, S, V, W, X and Z (each its lowercase letter made larger) comes
-  from their height against the line's x-height. A name that scrolls because it is too long
+  from their height against the line's x-height, as does the choice between i and the stroke (a stem with its dot
+  is an i). A space is read from the gap less what each letter's sides add. A name that scrolls because it is too long
   for its row is not read, and planet and moon names only when the list shows every planet and moon the counts line
   announces. With each system's screenshots held out of training (5 folds), none of these reads a wrong value, and
   no line reads a value once its own is taken out of the list. Held out, it reads 95 of 119 galaxy-map galaxies (83

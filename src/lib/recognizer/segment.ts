@@ -19,6 +19,8 @@ export interface Glyph {
   /** The gap before it in cap heights (Infinity for the first): word spaces are told from letter gaps later. */
   gapBefore: number;
   features: Float32Array;
+  /** How many marks make it: more than one where marks sharing columns were joined (an i and its dot, a %). */
+  marks: number;
   /**
    * For a character wider than `SPLIT_WIDTH` cap heights and at most `SPLIT_MAX` (wider still is a run of several, or
    * not text), which may be two touching ones: the features of its two halves, cut at the column with the least ink in its middle part. The decoder chooses.
@@ -121,6 +123,7 @@ export function segmentLine(image: RgbaImage, box: Box, u: number, mode: GrayMod
       box: { x0: g.x0 + b.x0, y0: g.y0 + b.y0, x1: g.x1 + b.x0, y1: g.y1 + b.y0 },
       gapBefore: i > 0 ? (g.x0 - line[i - 1].x1) / capHeight : Infinity,
       features: features(g, g.labels),
+      marks: g.labels.length,
     };
     if (g.x1 - g.x0 > SPLIT_WIDTH * capHeight && g.x1 - g.x0 <= SPLIT_MAX * capHeight) {
       const cut = leastInkColumn(labels, gray.width, g);
