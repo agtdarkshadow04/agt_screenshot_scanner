@@ -309,7 +309,7 @@ describe('text recognizer', () => {
       whole[CHARSET.indexOf('c')] = 1 - p;
       return readName({ ...line, units: line.units.map((unit, i) => (i === 2 ? { whole } : unit)) });
     };
-    assert.deepEqual([weak(0.97)?.status, weak(0.93)?.status, weak(0.8)], ['confirmed', 'read', null]);
+    assert.deepEqual([weak(0.97)?.status, weak(0.85)?.status, weak(0.75)], ['confirmed', 'read', null]);
     // A gap is told from a space once its sides' own spacing is taken out: a stem's side carries more, a slanted side
     // less. One that could still be either leaves the name unread.
     const gapped = (text: string, at: number, gap: number) => {

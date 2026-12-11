@@ -53,10 +53,10 @@ const SIDES = (() => {
 
 /**
  * Every character must be this likely: free text has no list to back a weak one (as numbers, `DISTANCE_THRESHOLDS`).
- * Held out, an i read as an l or a numeral's case read wrong stays below 0.9.
+ * Held out, the corpus's wrong readings all stay below 0.6, and 0.8 leaves a margin over them.
  */
 export const NAME_THRESHOLDS: TextThresholds = {
-  read: { weakest: 0.92, mean: 0, margin: 0 },
+  read: { weakest: 0.8, mean: 0, margin: 0 },
   confirmed: { weakest: 0.95, mean: 0, margin: 0 },
 };
 

@@ -2,9 +2,9 @@
   "corpusCommit": "cdf9780a462166fad477ede608d3d12ae56e6d4a",
   "fillRate": {
     "pc-1920x1080": 0.646766,
-    "pc-1920x1200": 0.616034,
-    "pc-2560x1440": 0.611053,
-    "xbox-1920x1080": 0.570707
+    "pc-1920x1200": 0.632911,
+    "pc-2560x1440": 0.705944,
+    "xbox-1920x1080": 0.626263
   },
   "screenshots": {
     "eissentam/agt-osukagoy-etf/analysis-visor-1.png": {
@@ -180,11 +180,15 @@
     "eissentam/kazumio-wuh/discoveries-1.png": {
       "type": "correct",
       "correct": [
+        "moonNames",
         "moons",
+        "planetNames",
         "planets"
       ],
       "filled": [
+        "moonNames",
         "moons",
+        "planetNames",
         "planets"
       ]
     },
@@ -294,10 +298,12 @@
       "type": "correct",
       "correct": [
         "moons",
+        "name",
         "planets"
       ],
       "filled": [
         "moons",
+        "name",
         "planets"
       ]
     },
@@ -356,11 +362,17 @@
     "eissentam/liniation/discoveries-1.png": {
       "type": "correct",
       "correct": [
+        "moonNames",
         "moons",
+        "name",
+        "planetNames",
         "planets"
       ],
       "filled": [
+        "moonNames",
         "moons",
+        "name",
+        "planetNames",
         "planets"
       ]
     },
@@ -574,11 +586,15 @@
     "eissentam/rogozh-oku/discoveries-1.png": {
       "type": "correct",
       "correct": [
+        "moonNames",
         "moons",
+        "planetNames",
         "planets"
       ],
       "filled": [
+        "moonNames",
         "moons",
+        "planetNames",
         "planets"
       ]
     },
@@ -718,13 +734,17 @@
     "eissentam/tiemengc/discoveries-1.png": {
       "type": "correct",
       "correct": [
+        "moonNames",
         "moons",
         "name",
+        "planetNames",
         "planets"
       ],
       "filled": [
+        "moonNames",
         "moons",
         "name",
+        "planetNames",
         "planets"
       ]
     },
@@ -834,11 +854,15 @@
     "eissentam/uefuku/discoveries-1.png": {
       "type": "correct",
       "correct": [
+        "moonNames",
         "moons",
+        "planetNames",
         "planets"
       ],
       "filled": [
+        "moonNames",
         "moons",
+        "planetNames",
         "planets"
       ]
     },
@@ -953,11 +977,15 @@
     "eissentam/usmotr/discoveries-1.png": {
       "type": "correct",
       "correct": [
+        "moonNames",
         "moons",
+        "planetNames",
         "planets"
       ],
       "filled": [
+        "moonNames",
         "moons",
+        "planetNames",
         "planets"
       ]
     },
@@ -1017,10 +1045,12 @@
       "type": "correct",
       "correct": [
         "moons",
+        "name",
         "planets"
       ],
       "filled": [
         "moons",
+        "name",
         "planets"
       ]
     },
@@ -1123,22 +1153,32 @@
     "hyades/agt-admini-ogdon-htf/discoveries-1.jpg": {
       "type": "correct",
       "correct": [
+        "moonNames",
         "moons",
+        "name",
+        "planetNames",
         "planets"
       ],
       "filled": [
+        "moonNames",
         "moons",
+        "name",
+        "planetNames",
         "planets"
       ]
     },
     "hyades/agt-admini-ogdon-htf/discoveries-2.jpg": {
       "type": "correct",
       "correct": [
+        "moonNames",
         "moons",
+        "planetNames",
         "planets"
       ],
       "filled": [
+        "moonNames",
         "moons",
+        "planetNames",
         "planets"
       ]
     },
@@ -1199,10 +1239,12 @@
       "type": "correct",
       "correct": [
         "moons",
+        "name",
         "planets"
       ],
       "filled": [
         "moons",
+        "name",
         "planets"
       ]
     },
@@ -1277,24 +1319,32 @@
     "hyades/agt-almgaen-htf/discoveries-1.jpg": {
       "type": "correct",
       "correct": [
+        "moonNames",
         "moons",
         "name",
+        "planetNames",
         "planets"
       ],
       "filled": [
+        "moonNames",
         "moons",
         "name",
+        "planetNames",
         "planets"
       ]
     },
     "hyades/agt-almgaen-htf/discoveries-2.jpg": {
       "type": "correct",
       "correct": [
+        "moonNames",
         "moons",
+        "planetNames",
         "planets"
       ],
       "filled": [
+        "moonNames",
         "moons",
+        "planetNames",
         "planets"
       ]
     },
@@ -1346,13 +1396,17 @@
     "hyades/agt-amramf-htf/discoveries-1.jpg": {
       "type": "correct",
       "correct": [
+        "moonNames",
         "moons",
         "name",
+        "planetNames",
         "planets"
       ],
       "filled": [
+        "moonNames",
         "moons",
         "name",
+        "planetNames",
         "planets"
       ]
     },
@@ -1423,12 +1477,14 @@
       "correct": [
         "moonNames",
         "moons",
+        "name",
         "planetNames",
         "planets"
       ],
       "filled": [
         "moonNames",
         "moons",
+        "name",
         "planetNames",
         "planets"
       ]
@@ -1510,11 +1566,15 @@
     "hyades/agt-ardveist-htf/discoveries-1.jpg": {
       "type": "correct",
       "correct": [
+        "moonNames",
         "moons",
+        "planetNames",
         "planets"
       ],
       "filled": [
+        "moonNames",
         "moons",
+        "planetNames",
         "planets"
       ]
     },
@@ -1642,11 +1702,17 @@
     "hyades/agt-bevais-phantom-i-htf/discoveries-1.jpg": {
       "type": "correct",
       "correct": [
+        "moonNames",
         "moons",
+        "name",
+        "planetNames",
         "planets"
       ],
       "filled": [
+        "moonNames",
         "moons",
+        "name",
+        "planetNames",
         "planets"
       ]
     },
@@ -1746,22 +1812,32 @@
     "hyades/agt-bevais-phantom-iii-htf/discoveries-1.jpg": {
       "type": "correct",
       "correct": [
+        "moonNames",
         "moons",
+        "name",
+        "planetNames",
         "planets"
       ],
       "filled": [
+        "moonNames",
         "moons",
+        "name",
+        "planetNames",
         "planets"
       ]
     },
     "hyades/agt-bevais-phantom-iii-htf/discoveries-2.jpg": {
       "type": "correct",
       "correct": [
+        "moonNames",
         "moons",
+        "planetNames",
         "planets"
       ],
       "filled": [
+        "moonNames",
         "moons",
+        "planetNames",
         "planets"
       ]
     },
@@ -1798,13 +1874,17 @@
     "hyades/agt-bevais-phantom-iv-htf/discoveries-1.jpg": {
       "type": "correct",
       "correct": [
+        "moonNames",
         "moons",
         "name",
+        "planetNames",
         "planets"
       ],
       "filled": [
+        "moonNames",
         "moons",
         "name",
+        "planetNames",
         "planets"
       ]
     },
@@ -1857,10 +1937,12 @@
       "type": "correct",
       "correct": [
         "moons",
+        "name",
         "planets"
       ],
       "filled": [
         "moons",
+        "name",
         "planets"
       ]
     },
@@ -2090,10 +2172,12 @@
       "type": "correct",
       "correct": [
         "moons",
+        "name",
         "planets"
       ],
       "filled": [
         "moons",
+        "name",
         "planets"
       ]
     },
@@ -2164,11 +2248,17 @@
     "hyades/agt-depotk-htf/discoveries-1.jpg": {
       "type": "correct",
       "correct": [
+        "moonNames",
         "moons",
+        "name",
+        "planetNames",
         "planets"
       ],
       "filled": [
+        "moonNames",
         "moons",
+        "name",
+        "planetNames",
         "planets"
       ]
     },
@@ -2241,24 +2331,32 @@
     "hyades/agt-detagitt-htf/discoveries-1.jpg": {
       "type": "correct",
       "correct": [
+        "moonNames",
         "moons",
         "name",
+        "planetNames",
         "planets"
       ],
       "filled": [
+        "moonNames",
         "moons",
         "name",
+        "planetNames",
         "planets"
       ]
     },
     "hyades/agt-detagitt-htf/discoveries-2.jpg": {
       "type": "correct",
       "correct": [
+        "moonNames",
         "moons",
+        "planetNames",
         "planets"
       ],
       "filled": [
+        "moonNames",
         "moons",
+        "planetNames",
         "planets"
       ]
     },
@@ -2311,10 +2409,12 @@
       "type": "correct",
       "correct": [
         "moons",
+        "name",
         "planets"
       ],
       "filled": [
         "moons",
+        "name",
         "planets"
       ]
     },
@@ -2462,22 +2562,32 @@
     "hyades/agt-emneska-htf/discoveries-1.jpg": {
       "type": "correct",
       "correct": [
+        "moonNames",
         "moons",
+        "name",
+        "planetNames",
         "planets"
       ],
       "filled": [
+        "moonNames",
         "moons",
+        "name",
+        "planetNames",
         "planets"
       ]
     },
     "hyades/agt-emneska-htf/discoveries-2.jpg": {
       "type": "correct",
       "correct": [
+        "moonNames",
         "moons",
+        "planetNames",
         "planets"
       ],
       "filled": [
+        "moonNames",
         "moons",
+        "planetNames",
         "planets"
       ]
     },
@@ -2541,13 +2651,17 @@
     "hyades/agt-eoalve-htf/discoveries-1.jpg": {
       "type": "correct",
       "correct": [
+        "moonNames",
         "moons",
         "name",
+        "planetNames",
         "planets"
       ],
       "filled": [
+        "moonNames",
         "moons",
         "name",
+        "planetNames",
         "planets"
       ]
     },
@@ -2691,22 +2805,32 @@
     "hyades/agt-etsfilm-lali-htf/discoveries-1.jpg": {
       "type": "correct",
       "correct": [
+        "moonNames",
         "moons",
+        "name",
+        "planetNames",
         "planets"
       ],
       "filled": [
+        "moonNames",
         "moons",
+        "name",
+        "planetNames",
         "planets"
       ]
     },
     "hyades/agt-etsfilm-lali-htf/discoveries-2.jpg": {
       "type": "correct",
       "correct": [
+        "moonNames",
         "moons",
+        "planetNames",
         "planets"
       ],
       "filled": [
+        "moonNames",
         "moons",
+        "planetNames",
         "planets"
       ]
     },
@@ -2766,26 +2890,34 @@
     "hyades/agt-eyrinegsba-htf/discoveries-1.jpg": {
       "type": "correct",
       "correct": [
+        "moonNames",
         "moons",
         "name",
+        "planetNames",
         "planets"
       ],
       "filled": [
+        "moonNames",
         "moons",
         "name",
+        "planetNames",
         "planets"
       ]
     },
     "hyades/agt-eyrinegsba-htf/discoveries-2.jpg": {
       "type": "correct",
       "correct": [
+        "moonNames",
         "moons",
         "name",
+        "planetNames",
         "planets"
       ],
       "filled": [
+        "moonNames",
         "moons",
         "name",
+        "planetNames",
         "planets"
       ]
     },
@@ -2845,12 +2977,14 @@
       "correct": [
         "moonNames",
         "moons",
+        "name",
         "planetNames",
         "planets"
       ],
       "filled": [
         "moonNames",
         "moons",
+        "name",
         "planetNames",
         "planets"
       ]
@@ -2926,12 +3060,14 @@
       "correct": [
         "moonNames",
         "moons",
+        "name",
         "planetNames",
         "planets"
       ],
       "filled": [
         "moonNames",
         "moons",
+        "name",
         "planetNames",
         "planets"
       ]
@@ -3003,22 +3139,32 @@
     "hyades/agt-geyrafhe-vii-htf/discoveries-1.jpg": {
       "type": "correct",
       "correct": [
+        "moonNames",
         "moons",
+        "name",
+        "planetNames",
         "planets"
       ],
       "filled": [
+        "moonNames",
         "moons",
+        "name",
+        "planetNames",
         "planets"
       ]
     },
     "hyades/agt-geyrafhe-vii-htf/discoveries-2.jpg": {
       "type": "correct",
       "correct": [
+        "moonNames",
         "moons",
+        "planetNames",
         "planets"
       ],
       "filled": [
+        "moonNames",
         "moons",
+        "planetNames",
         "planets"
       ]
     },
@@ -3084,22 +3230,32 @@
     "hyades/agt-griptu-ino-htf/discoveries-1.jpg": {
       "type": "correct",
       "correct": [
+        "moonNames",
         "moons",
+        "name",
+        "planetNames",
         "planets"
       ],
       "filled": [
+        "moonNames",
         "moons",
+        "name",
+        "planetNames",
         "planets"
       ]
     },
     "hyades/agt-griptu-ino-htf/discoveries-2.jpg": {
       "type": "correct",
       "correct": [
+        "moonNames",
         "moons",
+        "planetNames",
         "planets"
       ],
       "filled": [
+        "moonNames",
         "moons",
+        "planetNames",
         "planets"
       ]
     },
@@ -3163,24 +3319,32 @@
     "hyades/agt-ifiche-htf/discoveries-1.jpg": {
       "type": "correct",
       "correct": [
+        "moonNames",
         "moons",
         "name",
+        "planetNames",
         "planets"
       ],
       "filled": [
+        "moonNames",
         "moons",
         "name",
+        "planetNames",
         "planets"
       ]
     },
     "hyades/agt-ifiche-htf/discoveries-2.jpg": {
       "type": "correct",
       "correct": [
+        "moonNames",
         "moons",
+        "planetNames",
         "planets"
       ],
       "filled": [
+        "moonNames",
         "moons",
+        "planetNames",
         "planets"
       ]
     },
@@ -3234,26 +3398,34 @@
     "hyades/agt-invenina-htf/discoveries-1.jpg": {
       "type": "correct",
       "correct": [
+        "moonNames",
         "moons",
         "name",
+        "planetNames",
         "planets"
       ],
       "filled": [
+        "moonNames",
         "moons",
         "name",
+        "planetNames",
         "planets"
       ]
     },
     "hyades/agt-invenina-htf/discoveries-2.jpg": {
       "type": "correct",
       "correct": [
+        "moonNames",
         "moons",
         "name",
+        "planetNames",
         "planets"
       ],
       "filled": [
+        "moonNames",
         "moons",
         "name",
+        "planetNames",
         "planets"
       ]
     },
@@ -3308,10 +3480,12 @@
       "type": "correct",
       "correct": [
         "moons",
+        "name",
         "planets"
       ],
       "filled": [
         "moons",
+        "name",
         "planets"
       ]
     },
@@ -3461,22 +3635,32 @@
     "hyades/agt-iuskopi-htf/discoveries-1.jpg": {
       "type": "correct",
       "correct": [
+        "moonNames",
         "moons",
+        "name",
+        "planetNames",
         "planets"
       ],
       "filled": [
+        "moonNames",
         "moons",
+        "name",
+        "planetNames",
         "planets"
       ]
     },
     "hyades/agt-iuskopi-htf/discoveries-2.jpg": {
       "type": "correct",
       "correct": [
+        "moonNames",
         "moons",
+        "planetNames",
         "planets"
       ],
       "filled": [
+        "moonNames",
         "moons",
+        "planetNames",
         "planets"
       ]
     },
@@ -3613,13 +3797,17 @@
     "hyades/agt-ivredsfij-htf/discoveries-1.jpg": {
       "type": "correct",
       "correct": [
+        "moonNames",
         "moons",
         "name",
+        "planetNames",
         "planets"
       ],
       "filled": [
+        "moonNames",
         "moons",
         "name",
+        "planetNames",
         "planets"
       ]
     },
@@ -3777,22 +3965,32 @@
     "hyades/agt-kukopiol-htf/discoveries-1.jpg": {
       "type": "correct",
       "correct": [
+        "moonNames",
         "moons",
+        "name",
+        "planetNames",
         "planets"
       ],
       "filled": [
+        "moonNames",
         "moons",
+        "name",
+        "planetNames",
         "planets"
       ]
     },
     "hyades/agt-kukopiol-htf/discoveries-2.jpg": {
       "type": "correct",
       "correct": [
+        "moonNames",
         "moons",
+        "planetNames",
         "planets"
       ],
       "filled": [
+        "moonNames",
         "moons",
+        "planetNames",
         "planets"
       ]
     },
@@ -3854,12 +4052,14 @@
       "correct": [
         "moonNames",
         "moons",
+        "name",
         "planetNames",
         "planets"
       ],
       "filled": [
         "moonNames",
         "moons",
+        "name",
         "planetNames",
         "planets"
       ]
@@ -3939,22 +4139,32 @@
     "hyades/agt-lofalds-anka-htf/discoveries-1.jpg": {
       "type": "correct",
       "correct": [
+        "moonNames",
         "moons",
+        "name",
+        "planetNames",
         "planets"
       ],
       "filled": [
+        "moonNames",
         "moons",
+        "name",
+        "planetNames",
         "planets"
       ]
     },
     "hyades/agt-lofalds-anka-htf/discoveries-2.jpg": {
       "type": "correct",
       "correct": [
+        "moonNames",
         "moons",
+        "planetNames",
         "planets"
       ],
       "filled": [
+        "moonNames",
         "moons",
+        "planetNames",
         "planets"
       ]
     },
@@ -4095,22 +4305,30 @@
     "hyades/agt-lukert-uktya-htf/discoveries-1.jpg": {
       "type": "correct",
       "correct": [
+        "moonNames",
         "moons",
+        "planetNames",
         "planets"
       ],
       "filled": [
+        "moonNames",
         "moons",
+        "planetNames",
         "planets"
       ]
     },
     "hyades/agt-lukert-uktya-htf/discoveries-2.jpg": {
       "type": "correct",
       "correct": [
+        "moonNames",
         "moons",
+        "planetNames",
         "planets"
       ],
       "filled": [
+        "moonNames",
         "moons",
+        "planetNames",
         "planets"
       ]
     },
@@ -4175,21 +4393,27 @@
       "type": "correct",
       "correct": [
         "moons",
+        "name",
         "planets"
       ],
       "filled": [
         "moons",
+        "name",
         "planets"
       ]
     },
     "hyades/agt-lurodod-vi-htf/discoveries-2.jpg": {
       "type": "correct",
       "correct": [
+        "moonNames",
         "moons",
+        "planetNames",
         "planets"
       ],
       "filled": [
+        "moonNames",
         "moons",
+        "planetNames",
         "planets"
       ]
     },
@@ -4247,24 +4471,32 @@
     "hyades/agt-marcus-htf/discoveries-1.jpg": {
       "type": "correct",
       "correct": [
+        "moonNames",
         "moons",
         "name",
+        "planetNames",
         "planets"
       ],
       "filled": [
+        "moonNames",
         "moons",
         "name",
+        "planetNames",
         "planets"
       ]
     },
     "hyades/agt-marcus-htf/discoveries-2.jpg": {
       "type": "correct",
       "correct": [
+        "moonNames",
         "moons",
+        "planetNames",
         "planets"
       ],
       "filled": [
+        "moonNames",
         "moons",
+        "planetNames",
         "planets"
       ]
     },
@@ -4330,24 +4562,32 @@
     "hyades/agt-namoin-htf/discoveries-1.jpg": {
       "type": "correct",
       "correct": [
+        "moonNames",
         "moons",
         "name",
+        "planetNames",
         "planets"
       ],
       "filled": [
+        "moonNames",
         "moons",
         "name",
+        "planetNames",
         "planets"
       ]
     },
     "hyades/agt-namoin-htf/discoveries-2.jpg": {
       "type": "correct",
       "correct": [
+        "moonNames",
         "moons",
+        "planetNames",
         "planets"
       ],
       "filled": [
+        "moonNames",
         "moons",
+        "planetNames",
         "planets"
       ]
     },
@@ -4404,10 +4644,12 @@
       "type": "correct",
       "correct": [
         "moons",
+        "name",
         "planets"
       ],
       "filled": [
         "moons",
+        "name",
         "planets"
       ]
     },
@@ -4482,10 +4724,12 @@
       "type": "correct",
       "correct": [
         "moons",
+        "name",
         "planets"
       ],
       "filled": [
         "moons",
+        "name",
         "planets"
       ]
     },
@@ -4493,10 +4737,12 @@
       "type": "correct",
       "correct": [
         "moons",
+        "name",
         "planets"
       ],
       "filled": [
         "moons",
+        "name",
         "planets"
       ]
     },
@@ -4560,11 +4806,17 @@
     "hyades/agt-nivolsky-i-htf/discoveries-1.jpg": {
       "type": "correct",
       "correct": [
+        "moonNames",
         "moons",
+        "name",
+        "planetNames",
         "planets"
       ],
       "filled": [
+        "moonNames",
         "moons",
+        "name",
+        "planetNames",
         "planets"
       ]
     },
@@ -4637,24 +4889,32 @@
     "hyades/agt-oknuts-htf/discoveries-1.jpg": {
       "type": "correct",
       "correct": [
+        "moonNames",
         "moons",
         "name",
+        "planetNames",
         "planets"
       ],
       "filled": [
+        "moonNames",
         "moons",
         "name",
+        "planetNames",
         "planets"
       ]
     },
     "hyades/agt-oknuts-htf/discoveries-2.jpg": {
       "type": "correct",
       "correct": [
+        "moonNames",
         "moons",
+        "planetNames",
         "planets"
       ],
       "filled": [
+        "moonNames",
         "moons",
+        "planetNames",
         "planets"
       ]
     },
@@ -4787,12 +5047,14 @@
       "correct": [
         "moonNames",
         "moons",
+        "name",
         "planetNames",
         "planets"
       ],
       "filled": [
         "moonNames",
         "moons",
+        "name",
         "planetNames",
         "planets"
       ]
@@ -4872,22 +5134,30 @@
     "hyades/agt-onomgor-gahong-xv-htf/discoveries-1.jpg": {
       "type": "correct",
       "correct": [
+        "moonNames",
         "moons",
+        "planetNames",
         "planets"
       ],
       "filled": [
+        "moonNames",
         "moons",
+        "planetNames",
         "planets"
       ]
     },
     "hyades/agt-onomgor-gahong-xv-htf/discoveries-2.jpg": {
       "type": "correct",
       "correct": [
+        "moonNames",
         "moons",
+        "planetNames",
         "planets"
       ],
       "filled": [
+        "moonNames",
         "moons",
+        "planetNames",
         "planets"
       ]
     },
@@ -4951,12 +5221,14 @@
       "correct": [
         "moonNames",
         "moons",
+        "name",
         "planetNames",
         "planets"
       ],
       "filled": [
         "moonNames",
         "moons",
+        "name",
         "planetNames",
         "planets"
       ]
@@ -5120,10 +5392,12 @@
       "type": "correct",
       "correct": [
         "moons",
+        "name",
         "planets"
       ],
       "filled": [
         "moons",
+        "name",
         "planets"
       ]
     },
@@ -5194,22 +5468,32 @@
     "hyades/agt-poppes-deyru-htf/discoveries-1.jpg": {
       "type": "correct",
       "correct": [
+        "moonNames",
         "moons",
+        "name",
+        "planetNames",
         "planets"
       ],
       "filled": [
+        "moonNames",
         "moons",
+        "name",
+        "planetNames",
         "planets"
       ]
     },
     "hyades/agt-poppes-deyru-htf/discoveries-2.jpg": {
       "type": "correct",
       "correct": [
+        "moonNames",
         "moons",
+        "planetNames",
         "planets"
       ],
       "filled": [
+        "moonNames",
         "moons",
+        "planetNames",
         "planets"
       ]
     },
@@ -5273,11 +5557,17 @@
     "hyades/agt-prundu-res-htf/discoveries-1.jpg": {
       "type": "correct",
       "correct": [
+        "moonNames",
         "moons",
+        "name",
+        "planetNames",
         "planets"
       ],
       "filled": [
+        "moonNames",
         "moons",
+        "name",
+        "planetNames",
         "planets"
       ]
     },
@@ -5431,24 +5721,32 @@
     "hyades/agt-ragkvisni-htf/discoveries-1.jpg": {
       "type": "correct",
       "correct": [
+        "moonNames",
         "moons",
         "name",
+        "planetNames",
         "planets"
       ],
       "filled": [
+        "moonNames",
         "moons",
         "name",
+        "planetNames",
         "planets"
       ]
     },
     "hyades/agt-ragkvisni-htf/discoveries-2.jpg": {
       "type": "correct",
       "correct": [
+        "moonNames",
         "moons",
+        "planetNames",
         "planets"
       ],
       "filled": [
+        "moonNames",
         "moons",
+        "planetNames",
         "planets"
       ]
     },
@@ -5510,13 +5808,17 @@
     "hyades/agt-raymmer-xii-htf/discoveries-1.jpg": {
       "type": "correct",
       "correct": [
+        "moonNames",
         "moons",
         "name",
+        "planetNames",
         "planets"
       ],
       "filled": [
+        "moonNames",
         "moons",
         "name",
+        "planetNames",
         "planets"
       ]
     },
@@ -5594,10 +5896,12 @@
       "type": "correct",
       "correct": [
         "moons",
+        "name",
         "planets"
       ],
       "filled": [
         "moons",
+        "name",
         "planets"
       ]
     },
@@ -5741,13 +6045,17 @@
     "hyades/agt-rucussion-htf/discoveries-1.jpg": {
       "type": "correct",
       "correct": [
+        "moonNames",
         "moons",
         "name",
+        "planetNames",
         "planets"
       ],
       "filled": [
+        "moonNames",
         "moons",
         "name",
+        "planetNames",
         "planets"
       ]
     },
@@ -5909,11 +6217,17 @@
     "hyades/agt-skranin-rosa-htf/discoveries-1.jpg": {
       "type": "correct",
       "correct": [
+        "moonNames",
         "moons",
+        "name",
+        "planetNames",
         "planets"
       ],
       "filled": [
+        "moonNames",
         "moons",
+        "name",
+        "planetNames",
         "planets"
       ]
     },
@@ -5985,10 +6299,12 @@
       "type": "correct",
       "correct": [
         "moons",
+        "name",
         "planets"
       ],
       "filled": [
         "moons",
+        "name",
         "planets"
       ]
     },
@@ -5996,10 +6312,12 @@
       "type": "correct",
       "correct": [
         "moons",
+        "name",
         "planets"
       ],
       "filled": [
         "moons",
+        "name",
         "planets"
       ]
     },
@@ -6068,13 +6386,17 @@
     "hyades/agt-sosuelt-htf/discoveries-1.jpg": {
       "type": "correct",
       "correct": [
+        "moonNames",
         "moons",
         "name",
+        "planetNames",
         "planets"
       ],
       "filled": [
+        "moonNames",
         "moons",
         "name",
+        "planetNames",
         "planets"
       ]
     },
@@ -6143,22 +6465,32 @@
     "hyades/agt-sugaare-helek-htf/discoveries-1.jpg": {
       "type": "correct",
       "correct": [
+        "moonNames",
         "moons",
+        "name",
+        "planetNames",
         "planets"
       ],
       "filled": [
+        "moonNames",
         "moons",
+        "name",
+        "planetNames",
         "planets"
       ]
     },
     "hyades/agt-sugaare-helek-htf/discoveries-2.jpg": {
       "type": "correct",
       "correct": [
+        "moonNames",
         "moons",
+        "planetNames",
         "planets"
       ],
       "filled": [
+        "moonNames",
         "moons",
+        "planetNames",
         "planets"
       ]
     },
@@ -6295,22 +6627,32 @@
     "hyades/agt-tamask-htf/discoveries-1.jpg": {
       "type": "correct",
       "correct": [
+        "moonNames",
         "moons",
+        "name",
+        "planetNames",
         "planets"
       ],
       "filled": [
+        "moonNames",
         "moons",
+        "name",
+        "planetNames",
         "planets"
       ]
     },
     "hyades/agt-tamask-htf/discoveries-2.jpg": {
       "type": "correct",
       "correct": [
+        "moonNames",
         "moons",
+        "planetNames",
         "planets"
       ],
       "filled": [
+        "moonNames",
         "moons",
+        "planetNames",
         "planets"
       ]
     },
@@ -6360,24 +6702,32 @@
     "hyades/agt-uobraal-htf/discoveries-1.jpg": {
       "type": "correct",
       "correct": [
+        "moonNames",
         "moons",
         "name",
+        "planetNames",
         "planets"
       ],
       "filled": [
+        "moonNames",
         "moons",
         "name",
+        "planetNames",
         "planets"
       ]
     },
     "hyades/agt-uobraal-htf/discoveries-2.jpg": {
       "type": "correct",
       "correct": [
+        "moonNames",
         "moons",
+        "planetNames",
         "planets"
       ],
       "filled": [
+        "moonNames",
         "moons",
+        "planetNames",
         "planets"
       ]
     },
@@ -6441,22 +6791,32 @@
     "hyades/agt-vejeon-nako-ii-htf/discoveries-1.jpg": {
       "type": "correct",
       "correct": [
+        "moonNames",
         "moons",
+        "name",
+        "planetNames",
         "planets"
       ],
       "filled": [
+        "moonNames",
         "moons",
+        "name",
+        "planetNames",
         "planets"
       ]
     },
     "hyades/agt-vejeon-nako-ii-htf/discoveries-2.jpg": {
       "type": "correct",
       "correct": [
+        "moonNames",
         "moons",
+        "planetNames",
         "planets"
       ],
       "filled": [
+        "moonNames",
         "moons",
+        "planetNames",
         "planets"
       ]
     },
@@ -6514,22 +6874,32 @@
     "hyades/agt-vofaldu-dim-vi-htf/discoveries-1.jpg": {
       "type": "correct",
       "correct": [
+        "moonNames",
         "moons",
+        "name",
+        "planetNames",
         "planets"
       ],
       "filled": [
+        "moonNames",
         "moons",
+        "name",
+        "planetNames",
         "planets"
       ]
     },
     "hyades/agt-vofaldu-dim-vi-htf/discoveries-2.jpg": {
       "type": "correct",
       "correct": [
+        "moonNames",
         "moons",
+        "planetNames",
         "planets"
       ],
       "filled": [
+        "moonNames",
         "moons",
+        "planetNames",
         "planets"
       ]
     },
@@ -6593,22 +6963,32 @@
     "hyades/agt-vudokum-ribh-htf/discoveries-1.jpg": {
       "type": "correct",
       "correct": [
+        "moonNames",
         "moons",
+        "name",
+        "planetNames",
         "planets"
       ],
       "filled": [
+        "moonNames",
         "moons",
+        "name",
+        "planetNames",
         "planets"
       ]
     },
     "hyades/agt-vudokum-ribh-htf/discoveries-2.jpg": {
       "type": "correct",
       "correct": [
+        "moonNames",
         "moons",
+        "planetNames",
         "planets"
       ],
       "filled": [
+        "moonNames",
         "moons",
+        "planetNames",
         "planets"
       ]
     },
@@ -6651,24 +7031,32 @@
     "hyades/agt-yappipo-htf/discoveries-1.jpg": {
       "type": "correct",
       "correct": [
+        "moonNames",
         "moons",
         "name",
+        "planetNames",
         "planets"
       ],
       "filled": [
+        "moonNames",
         "moons",
         "name",
+        "planetNames",
         "planets"
       ]
     },
     "hyades/agt-yappipo-htf/discoveries-2.jpg": {
       "type": "correct",
       "correct": [
+        "moonNames",
         "moons",
+        "planetNames",
         "planets"
       ],
       "filled": [
+        "moonNames",
         "moons",
+        "planetNames",
         "planets"
       ]
     },
@@ -6719,21 +7107,27 @@
       "type": "correct",
       "correct": [
         "moons",
+        "name",
         "planets"
       ],
       "filled": [
         "moons",
+        "name",
         "planets"
       ]
     },
     "hyades/agt-yolkinn-eakso-htf/discoveries-2.jpg": {
       "type": "correct",
       "correct": [
+        "moonNames",
         "moons",
+        "planetNames",
         "planets"
       ],
       "filled": [
+        "moonNames",
         "moons",
+        "planetNames",
         "planets"
       ]
     },
