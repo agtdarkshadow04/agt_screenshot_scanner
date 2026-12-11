@@ -188,7 +188,12 @@ const LINES: LineKind[] = [
       const layout = shot.discoveries();
       return layout && { box: layout.counts, mode: DISCOVERIES_TEXT, runGap: COUNTS_RUN_GAP };
     },
-    texts: (e) => (typeof e.planets === 'number' && typeof e.moons === 'number' ? [countsText(e.planets, e.moons)] : null),
+    // This line's 1 is a bare stem, the shape of I and l: as a 1 it would weaken the 1 of every other line.
+    // `readCounts()` takes a 1 from its singular word.
+    texts: (e) => {
+      const text = typeof e.planets === 'number' && typeof e.moons === 'number' ? countsText(e.planets, e.moons) : null;
+      return text && !text.includes('1') ? [text] : null;
+    },
   },
   {
     name: 'discoveries system',
