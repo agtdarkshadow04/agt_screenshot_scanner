@@ -224,6 +224,8 @@ export type PatternPart = string | { chars: string; min: number; max: number };
 export interface PatternMatch extends Match {
   /** Each part as read, in the pattern's order: a literal part as given (without spaces), a slot as its best fit. */
   parts: CharsReading[];
+  /** The segmented characters each part was read from: the first one's index and the one after the last. */
+  spans: [number, number][];
 }
 
 /**
@@ -265,7 +267,8 @@ export function matchPattern(line: ClassifiedLine, pattern: readonly PatternPart
   const score = new Float64Array((m + 1) * width).fill(-Infinity);
   const weakest = new Float64Array((m + 1) * width);
   const count = new Int32Array((m + 1) * width);
-  // How each state was reached from the previous unit: its position, and the characters read (class, position, probability).
+  // How each state was reached from the previous unit: its position, and the characters read (class, position,
+  // probability).
   const from = new Int32Array((m + 1) * width).fill(-1);
   const read = Array.from({ length: (m + 1) * width }, (): [number, number, number][] => []);
   const at = (i: number, q: number) => i * width + q;
@@ -319,15 +322,19 @@ export function matchPattern(line: ClassifiedLine, pattern: readonly PatternPart
   if (last < 0 || total === -Infinity) return null;
   const charset = [...line.index.keys()];
   const parts = pattern.map((): CharsReading => ({ text: '', probabilities: [] }));
-  const path: [number, number, number][] = [];
+  const spans = pattern.map((): [number, number] => [-1, -1]);
+  const path: [number, number, number, number][] = [];
   for (let i = last, q = end; i > 0 && from[at(i, q)] >= 0; i -= 1) {
-    path.unshift(...read[at(i, q)]);
+    path.unshift(...read[at(i, q)].map(([c, r, p]): [number, number, number, number] => [c, r, p, i - 1]));
     q = from[at(i, q)];
   }
-  for (const [c, q, p] of path) {
-    parts[partOf[q]].text += charset[c];
-    parts[partOf[q]].probabilities.push(p);
+  for (const [c, q, p, unit] of path) {
+    const k = partOf[q];
+    parts[k].text += charset[c];
+    parts[k].probabilities.push(p);
+    if (spans[k][0] < 0) spans[k][0] = unit;
+    spans[k][1] = unit + 1;
   }
   const n = count[at(last, end)];
-  return { score: total, weakest: weakest[at(last, end)], mean: total / n, parts };
+  return { score: total, weakest: weakest[at(last, end)], mean: total / n, parts, spans };
 }
