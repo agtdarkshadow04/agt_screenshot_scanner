@@ -10,7 +10,7 @@ import { coreGalaxyTexts, distanceText, photoGalaxyTexts, readDistance, readGala
 import { readCounts, readDiscoveries } from './discoveries';
 import { nameRule, readName, sliceLine } from './names';
 import { readLifeform, readSelected, readStellar, readTrade, tradePatterns } from './panel';
-import { classify, modelSize, parseRecognizer, type ModelManifest, type Recognizer } from './model';
+import { classify, modelSize, PAIR, parseRecognizer, type ModelManifest, type Recognizer } from './model';
 import { FEATURES, GLYPH_SIZE, segmentLine, type Line } from './segment';
 
 /** A model whose output for a character picture is the class marked by its first inputs (one-hot, `glyph()`). */
@@ -196,13 +196,29 @@ describe('text recognizer', () => {
     assert.equal(nameRule('\u0001lo \u0001\u0001\u0001 Ka\u0001'), 'Ilo III Kal');
     // A capital that is its lowercase letter made larger is lowercase after a lowercase letter.
     assert.equal(nameRule('Dadrafh-HeXam OkSo VI'), 'Dadrafh-Hexam Okso VI');
-    // The gap after a narrow 1 or beside a slash is never a space.
+    // The gap after a narrow 1 or beside a slash is never a space, and never unsure either.
     assert.equal(readName(classifyLine(model, wordsOf('Ibata 1 7 /G8')))?.value, 'Ibata 17/G8');
+    const narrow = wordsOf('Ibata 17/G8');
+    narrow.glyphs[6].gapBefore = 0.3;
+    narrow.glyphs[7].gapBefore = 0.3;
+    assert.equal(readName(classifyLine(model, narrow))?.value, 'Ibata 17/G8');
+    // "v" and a stroke at a word's start are "VI", not "vl".
+    assert.equal(nameRule('Dex v\u0001'), 'Dex VI');
     assert.equal(readName(classifyLine(model, wordsOf('Saoton R1 3')))?.value, 'Saoton R13');
     // Two touching characters, offered split and unlike any one character, read as two.
     const pair = wordsOf('Ruleshupr');
     pair.glyphs.splice(7, 2, { ...glyph(-1), halves: [glyph(CHARSET.indexOf('p')).features, glyph(CHARSET.indexOf('r')).features] });
     assert.equal(readName(classifyLine(model, pair))?.value, 'Ruleshupr');
+    // A mark the network finds likelier two touching characters than one stays in doubt, even when every name
+    // character it might be is weaker still: "rn" read whole is not a confident "m".
+    const paired = echoModel(CHARSET + PAIR);
+    const turner = classifyLine(paired, wordsOf('Turner'));
+    turner.units.splice(3, 2, {
+      whole: Object.assign(new Float32Array(CHARSET.length + 1), { [CHARSET.indexOf('m')]: 0.4, [CHARSET.length]: 0.6 }),
+      halves: [turner.units[3].whole, turner.units[4].whole],
+    });
+    turner.glyphs.splice(3, 2, turner.glyphs[3]);
+    assert.equal(readName(turner)?.value, 'Turner');
     // A weak character: read below the confirmation threshold, nothing below the reading one.
     const weak = (p: number) => {
       const line = classifyLine(model, wordsOf('Uzenu'));
@@ -216,7 +232,7 @@ describe('text recognizer', () => {
     const unsure = wordsOf('Erjoit II');
     unsure.glyphs[7].gapBefore = 0.3;
     assert.equal(readName(classifyLine(model, unsure)), null);
-    assert.equal(readName(sliceLine(classifyLine(model, wordsOf('ab cd')), 2, 4))?.value, 'cd');
+    assert.equal(readName(sliceLine(classifyLine(model, wordsOf('ab de')), 2, 4))?.value, 'de');
   });
 
   it('gives the characters each part of a pattern was read from', () => {

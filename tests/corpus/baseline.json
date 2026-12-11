@@ -3,7 +3,7 @@
   "fillRate": {
     "pc-1920x1080": 0.666667,
     "pc-1920x1200": 0.624473,
-    "pc-2560x1440": 0.582377,
+    "pc-2560x1440": 0.580813,
     "xbox-1920x1080": 0.535354
   },
   "screenshots": {
@@ -4851,12 +4851,10 @@
       "type": "correct",
       "correct": [
         "moons",
-        "name",
         "planets"
       ],
       "filled": [
         "moons",
-        "name",
         "planets"
       ]
     },
@@ -6248,12 +6246,10 @@
       "type": "correct",
       "correct": [
         "moons",
-        "name",
         "planets"
       ],
       "filled": [
         "moons",
-        "name",
         "planets"
       ]
     },
@@ -6481,12 +6477,10 @@
       "type": "correct",
       "correct": [
         "moons",
-        "name",
         "planets"
       ],
       "filled": [
         "moons",
-        "name",
         "planets"
       ]
     },

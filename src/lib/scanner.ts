@@ -127,16 +127,17 @@ function readText(image: RgbaImage, landmarks: Landmarks, recognizer: Recognizer
   }
   if (landmarks.screenType === 'discoveries') {
     const layout = discoveriesLayout(image);
-    if (!layout) return;
-    const classify = (box: Box, runGap?: number) => {
-      const line = segmentLine(image, box, uiScale(image), DISCOVERIES_TEXT, runGap);
-      return line && line.glyphs.length ? classifyLine(recognizer, line) : null;
-    };
-    const reading = readDiscoveries({
-      counts: classify(layout.counts, COUNTS_RUN_GAP),
-      system: layout.system && !layout.system.scrolling ? classify(layout.system.box) : null,
-      bodies: layout.bodies.some((b) => b.scrolling) ? null : layout.bodies.map((b) => ({ kind: b.kind, line: classify(b.box) })),
-    });
-    for (const [field, r] of Object.entries(reading)) if (r) fields[field] = { value: r.value, status: r.status };
+    if (layout) {
+      const classify = (box: Box, runGap?: number) => {
+        const line = segmentLine(image, box, uiScale(image), DISCOVERIES_TEXT, runGap);
+        return line && line.glyphs.length ? classifyLine(recognizer, line) : null;
+      };
+      const reading = readDiscoveries({
+        counts: classify(layout.counts, COUNTS_RUN_GAP),
+        system: layout.system && !layout.system.scrolling ? classify(layout.system.box) : null,
+        bodies: layout.bodies.some((b) => b.scrolling) ? null : layout.bodies.map((b) => ({ kind: b.kind, line: classify(b.box) })),
+      });
+      for (const [field, r] of Object.entries(reading)) if (r) fields[field] = { value: r.value, status: r.status };
+    }
   }
 }

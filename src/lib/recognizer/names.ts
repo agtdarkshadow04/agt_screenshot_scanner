@@ -7,6 +7,7 @@
 // letter, as the game writes names. A gap after a narrow 1 can be as wide as a space, so digits are never split, and
 // the game puts no space beside the slash of "Ibata 17/G8".
 import type { ClassifiedLine } from './decode';
+import { PAIR } from './model';
 import { textStatus, type TextReading, type TextThresholds } from './galaxy';
 
 /** The characters a name may have. */
@@ -54,9 +55,11 @@ export function readName(line: ClassifiedLine, thresholds: TextThresholds = NAME
   const ids = [...NAME_CHARS].map((c) => line.index.get(c)).filter((i): i is number => i !== undefined);
   const capital = line.index.get('I');
   const lower = line.index.get('l');
-  // The likeliest name character of a mark (the I-or-l shape as one) and its share among the name characters.
+  const pair = line.index.get(PAIR);
+  // The likeliest name character of a mark (the I-or-l shape as one) and its share among the name characters and the
+  // two-characters class: a mark that may be two touching characters stays in doubt, so its halves can win.
   const best = (p: Float32Array): [string, number] => {
-    let sum = 0;
+    let sum = pair === undefined ? 0 : p[pair];
     for (const c of ids) sum += p[c];
     let char = '';
     let top = -1;
@@ -73,15 +76,19 @@ export function readName(line: ClassifiedLine, thresholds: TextThresholds = NAME
   const log = (p: number) => Math.log(Math.max(FLOOR, p));
   let text = '';
   const probabilities: number[] = [];
-  const append = (chars: string, gap: boolean) => {
-    const before = text.slice(-1);
-    if (gap && !(/[0-9]/.test(before) && /[0-9]/.test(chars[0])) && before !== '/' && chars[0] !== '/') text += ' ';
-    text += chars;
-  };
   let unsure = false;
+  // `gap`: the gap before the mark, in cap heights. A space only where one may be: never between digits or beside a slash.
+  const append = (chars: string, gap: number) => {
+    const before = text.slice(-1);
+    if (!before || (/[0-9]/.test(before) && /[0-9]/.test(chars[0])) || before === '/' || chars[0] === '/') {
+      text += chars;
+      return;
+    }
+    if (gap >= UNSURE_GAP[0] && gap < UNSURE_GAP[1]) unsure = true;
+    text += (gap >= SPACE_GAP ? ' ' : '') + chars;
+  };
   line.units.forEach((unit, i) => {
-    const gap = i > 0 && line.glyphs[i].gapBefore >= SPACE_GAP;
-    if (i > 0 && line.glyphs[i].gapBefore >= UNSURE_GAP[0] && line.glyphs[i].gapBefore < UNSURE_GAP[1]) unsure = true;
+    const gap = i > 0 ? line.glyphs[i].gapBefore : 0;
     const [one, p] = best(unit.whole);
     if (unit.halves) {
       const [a, pa] = best(unit.halves[0]);
@@ -105,11 +112,12 @@ const SAME_SHAPE = 'COSVWXZ';
 
 /**
  * The letter of each I-or-l shape (`STROKE`) in a name: a capital I at the start of a word or in a word without
- * lowercase letters, a lowercase l otherwise. A capital of `SAME_SHAPE` after a lowercase letter is lowercase. A word
- * is a run of letters.
+ * lowercase letters, a lowercase l otherwise. A letter of `SAME_SHAPE` is a capital at the start of a word (so "v"
+ * and a stroke make "VI", not "vl") and lowercase after a lowercase letter. A word is a run of letters.
  */
 export function nameRule(text: string): string {
-  return text.replace(/[A-Za-z\u0001]+/g, (word) => {
+  return text.replace(/[A-Za-z\u0001]+/g, (found) => {
+    const word = SAME_SHAPE.includes(found[0].toUpperCase()) ? found[0].toUpperCase() + found.slice(1) : found;
     const out: string[] = [];
     [...word].forEach((c, i) => {
       if (c === STROKE) out.push(i === 0 || !/[a-z]/.test(word) ? 'I' : 'l');

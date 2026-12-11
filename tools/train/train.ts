@@ -28,6 +28,7 @@ import {
 import { FEATURES, GLYPH_SIZE, segmentLine, type Line } from '../../src/lib/recognizer/segment';
 import {
   COUNTS_RUN_GAP,
+  DISCOVERIES_LAYOUT,
   DISCOVERIES_TEXT,
   discoveriesLayout,
   readDiscoveries,
@@ -124,8 +125,8 @@ const panelLine = (kind: PanelLine, texts: LineKind['texts']): LineKind => ({
   texts,
 });
 
-/** At most this many planet and moon rows show under a system (the list has 11 rows). */
-const BODY_ROWS = 10;
+/** At most this many planet and moon rows show under a system: every row of the list but the system's. */
+const BODY_ROWS = DISCOVERIES_LAYOUT.list.rows - 1;
 const countsText = (planets: number, moons: number) =>
   `${planets} PLANET${planets === 1 ? '' : 'S'}${moons ? ` / ${moons} MOON${moons === 1 ? '' : 'S'}` : ''}`;
 /** The names of the planet and moon rows in their order, from the expected names and the rows' icons; null when they do not fit. */

@@ -51,8 +51,8 @@ minor version, and everything else the patch version (VER-7).
   classes (2 confirmed), 91 of 119 water and dissonance flags (72 confirmed), 81 of 107 lifeforms (40 confirmed), 99
   of 103 economies (89 confirmed), 80 of 103 wealth levels (23 confirmed), 50 sell and 42 buy percentages of 118 (6
   and 8 confirmed), 92 of 103 conflict levels (84 confirmed), 103 of 107 photo mode galaxies (91 confirmed), and on
-  the discoveries page 163 planet counts (158 confirmed) and 166 moon counts (164 confirmed) of 170, 18 of 159 system
-  names (13 confirmed), and the planet and moon names of 2 of 170 pages: every name of a list must pass. The galaxy
+  the discoveries page 163 planet counts (158 confirmed) and 166 moon counts (164 confirmed) of 170, 16 of 159 system
+  names (10 confirmed), and the planet and moon names of 2 of 170 pages: every name of a list must pass. The galaxy
   map's system name and region are not read yet. Lines whose letters run together, as on the Xbox captures of the
   galaxy map, stay missing. The model is a separate pair of files (`public/recognizer/`, CC0 1.0 for the
   contributors' rights; it is trained on Hello Games' typeface), fetched at run time.
