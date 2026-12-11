@@ -3,7 +3,7 @@
   "fillRate": {
     "pc-1920x1080": 0.666667,
     "pc-1920x1200": 0.624473,
-    "pc-2560x1440": 0.580813,
+    "pc-2560x1440": 0.581856,
     "xbox-1920x1080": 0.535354
   },
   "screenshots": {
@@ -5177,11 +5177,15 @@
     "hyades/agt-prundu-res-htf/discoveries-2.jpg": {
       "type": "correct",
       "correct": [
+        "moonNames",
         "moons",
+        "planetNames",
         "planets"
       ],
       "filled": [
+        "moonNames",
         "moons",
+        "planetNames",
         "planets"
       ]
     },

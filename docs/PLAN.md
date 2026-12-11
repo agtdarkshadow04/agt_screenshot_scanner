@@ -276,8 +276,11 @@ Rules:
 - **Names in the game's font:** a capital I and a lowercase l are the same stroke, so names are read with the two as
   one shape, and the **name rule** picks the letter: a capital I at the start of a word and in a word of capitals
   only (`XVIII`, `HTF`), a lowercase l inside a word with lowercase letters. The capitals that are their lowercase
-  letter made larger (C, O, S, V, W, X, Z) are lowercase after a lowercase letter, and digits are never split by a
-  space nor a slash set apart (`Ibata 17/G8`). Every name in the corpus follows these rules. A name too long for
+  letter made larger (C, O, S, V, W, X, Z) count as one shape each too, and their height picks the case: a capital
+  rises at least `CASE_RISE` (1.15) times the line's x-height above the baseline, which the line's other letters,
+  digits and slash tell (in the corpus, capitals rise at least 1.27 x-heights and lowercase letters at most 1.00);
+  where nothing tells it, the network's case stands. Digits are never split by a space nor a slash set apart
+  (`Ibata 17/G8`). Every name in the corpus follows these rules. A name too long for
   its place scrolls in it: a reading that may be part of a scrolling name is not read (§5). Planet and moon names
   are read only when the discoveries list shows as many of each as its counts line says.
 - **Never guess:** a character or glyph below its threshold leaves the field `missing` with the crop shown,

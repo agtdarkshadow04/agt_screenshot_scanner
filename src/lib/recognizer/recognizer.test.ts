@@ -8,7 +8,7 @@ import { CONFLICT_LEVELS, ECONOMIES, GALAXIES, LIFEFORMS, PECULIARITIES, SPECTRA
 import { chooseText, classifyLine, matchPattern, matchText, readFormat } from './decode';
 import { coreGalaxyTexts, distanceText, photoGalaxyTexts, readDistance, readGalaxy, textStatus } from './galaxy';
 import { readCounts, readDiscoveries } from './discoveries';
-import { nameRule, readName, sliceLine } from './names';
+import { nameRule, readName, sliceLine, xHeight } from './names';
 import { readLifeform, readSelected, readStellar, readTrade, tradePatterns } from './panel';
 import { classify, modelSize, PAIR, parseRecognizer, type ModelManifest, type Recognizer } from './model';
 import { FEATURES, GLYPH_SIZE, segmentLine, type Line } from './segment';
@@ -32,17 +32,22 @@ function glyph(classIndex: number, { height = 1, gap = 0.1 } = {}): Line['glyphs
 const CHARSET = "%'(),-./0123456789:ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
 const model = echoModel(CHARSET);
 const lineOf = (text: string): Line => ({ capHeight: 10, glyphs: [...text].map((ch, i) => glyph(CHARSET.indexOf(ch), { gap: i ? 0.1 : Infinity })) });
-/** A line of words: a gap of half a cap height before each word, letter gaps inside them. */
-const wordsOf = (text: string): Line => {
+/** How tall a character stands in the game's font, in cap heights: lowercase letters without ascenders are shorter. */
+const heightOf = (ch: string) => (/[acegijm-suvwxyz]/.test(ch) ? 0.75 : 1);
+/**
+ * A line of words: a gap of half a cap height before each word, letter gaps inside them. Each character is as tall as
+ * in `shown`'s place, when given: a line the network reads in another case than its letters' heights show.
+ */
+const wordsOf = (text: string, shown = text): Line => {
   const glyphs: Line['glyphs'] = [];
   let gap = Infinity;
-  for (const ch of text) {
+  [...text].forEach((ch, i) => {
     if (ch === ' ') gap = 0.5;
     else {
-      glyphs.push(glyph(CHARSET.indexOf(ch), { gap }));
+      glyphs.push(glyph(CHARSET.indexOf(ch), { gap, height: heightOf(shown[i]) }));
       gap = 0.1;
     }
-  }
+  });
   return { capHeight: 10, glyphs };
 };
 /** The same line with every I and l drawn as the one stroke they share in the game's font. */
@@ -187,23 +192,41 @@ describe('text recognizer', () => {
     assert.equal(readTrade(classifyLine(model, lineOf('Mercantile//Sell:53.9%Buy:-29.7%//Comfortable')), noComfort).wealth, undefined);
   });
 
-  it('reads names as free text, with their spaces, and picks I or l by the name rule', () => {
+  it('reads names as free text, with their spaces, I or l by the name rule and the case by height', () => {
     assert.deepEqual(readName(classifyLine(model, wordsOf('AGT Ibata 17/G8')))?.value, 'AGT Ibata 17/G8');
     assert.equal(readName(classifyLine(model, wordsOf('AGT Ibata 17/G8')))?.status, 'confirmed');
     for (const name of ['Iliangel', 'AGT Ahtima XVIII HTF', 'Gaapo I19', 'Ibai 29/I9', 'Lulu04223', 'Bolli Prime', 'Doggy DCLXIV']) {
       assert.equal(readName(classifyLine(model, strokes(name)))?.value, name);
     }
     assert.equal(nameRule('\u0001lo \u0001\u0001\u0001 Ka\u0001'), 'Ilo III Kal');
-    // A capital that is its lowercase letter made larger is lowercase after a lowercase letter.
-    assert.equal(nameRule('Dadrafh-HeXam OkSo VI'), 'Dadrafh-Hexam Okso VI');
+    // A capital that is its lowercase letter made larger (C, O, S, V, W, X, Z) is told by its height, whichever case
+    // the network reads: against the line's x-height letters, or its capitals and digits where it has none.
+    for (const [read, shown] of [
+      ['Dadrafh-HeXam OkSo VI', 'Dadrafh-Hexam Okso VI'],
+      ['JOSO 26/I9', 'Joso 26/I9'],
+      ['LOSS', 'Loss'],
+      ['soguma-Toc', 'Soguma-Toc'],
+      ['Dex vI', 'Dex VI'],
+      ['Doggy DCLXIv', 'Doggy DCLXIV'],
+      ['opoll', 'Opoll'],
+    ]) {
+      assert.equal(readName(classifyLine(model, wordsOf(read, shown)))?.value, shown);
+    }
+    // An i or j whose dot is joined to it stands as tall as a capital, and tells nothing about the x-height.
+    const dotted = wordsOf('wiki', 'Wiki');
+    for (const at of [1, 3]) dotted.glyphs[at].features[GLYPH_SIZE * GLYPH_SIZE + 1] = 1;
+    assert.equal(readName(classifyLine(model, dotted))?.value, 'Wiki');
+    // Where no other character tells the x-height, the network's case stands.
+    assert.equal(readName(classifyLine(model, wordsOf('ZOO')))?.value, 'ZOO');
+    assert.equal(readName(classifyLine(model, wordsOf('zoo')))?.value, 'zoo');
+    assert.equal(xHeight([['a', 0.75], ['A', 1], ['n', 0.75]]), 0.75);
+    assert.equal(xHeight([['O', 1], ['-', 0.4]]), null);
     // The gap after a narrow 1 or beside a slash is never a space, and never unsure either.
     assert.equal(readName(classifyLine(model, wordsOf('Ibata 1 7 /G8')))?.value, 'Ibata 17/G8');
     const narrow = wordsOf('Ibata 17/G8');
     narrow.glyphs[6].gapBefore = 0.3;
     narrow.glyphs[7].gapBefore = 0.3;
     assert.equal(readName(classifyLine(model, narrow))?.value, 'Ibata 17/G8');
-    // "v" and a stroke at a word's start are "VI", not "vl".
-    assert.equal(nameRule('Dex v\u0001'), 'Dex VI');
     assert.equal(readName(classifyLine(model, wordsOf('Saoton R1 3')))?.value, 'Saoton R13');
     // Two touching characters, offered split and unlike any one character, read as two.
     const pair = wordsOf('Ruleshupr');
@@ -223,7 +246,11 @@ describe('text recognizer', () => {
         },
         ...plain.units.slice(5),
       ],
-      glyphs: [...plain.glyphs.slice(0, 4), ...plain.glyphs.slice(5)],
+      glyphs: [
+        ...plain.glyphs.slice(0, 3),
+        { ...plain.glyphs[3], halves: [plain.glyphs[3].features, plain.glyphs[4].features] as [Float32Array, Float32Array] },
+        ...plain.glyphs.slice(5),
+      ],
     };
     assert.equal(readName(turner)?.value, 'Turner');
     // A weak character: read below the confirmation threshold, nothing below the reading one.
