@@ -229,6 +229,110 @@ export interface PatternMatch extends Match {
 }
 
 /**
+ * One unit's best character among a set of allowed ones, and its share among them (`shareOf()`), for every unit of a
+ * line: whole, and each half where the unit has halves.
+ */
+interface Choices {
+  whole: Int32Array;
+  wholeShare: Float64Array;
+  first: Int32Array;
+  firstShare: Float64Array;
+  second: Int32Array;
+  secondShare: Float64Array;
+}
+
+/** What `matchPattern()` works out once per line and reuses for every pattern read from it. */
+interface LineCache {
+  skip: [number, number];
+  specks: Uint8Array;
+  charset: string[];
+  choices: Map<string, Choices>;
+}
+
+const lineCaches = new WeakMap<ClassifiedLine, LineCache>();
+
+function lineCache(line: ClassifiedLine): LineCache {
+  let cache = lineCaches.get(line);
+  if (!cache) {
+    cache = {
+      skip: skippable(line.glyphs),
+      specks: Uint8Array.from(line.glyphs, (g) => (speck(g) ? 1 : 0)),
+      charset: [...line.index.keys()],
+      choices: new Map(),
+    };
+    lineCaches.set(line, cache);
+  }
+  return cache;
+}
+
+function bestOf(p: Float32Array, ids: readonly number[]): number {
+  let b = ids[0];
+  for (let k = 1; k < ids.length; k += 1) if (p[ids[k]] > p[b]) b = ids[k];
+  return b;
+}
+
+function choicesOf(line: ClassifiedLine, cache: LineCache, ids: readonly number[]): Choices {
+  const key = ids.join(',');
+  let choices = cache.choices.get(key);
+  if (!choices) {
+    const m = line.units.length;
+    choices = {
+      whole: new Int32Array(m),
+      wholeShare: new Float64Array(m),
+      first: new Int32Array(m),
+      firstShare: new Float64Array(m),
+      second: new Int32Array(m),
+      secondShare: new Float64Array(m),
+    };
+    for (let i = 0; i < m; i += 1) {
+      const unit = line.units[i];
+      const c = bestOf(unit.whole, ids);
+      choices.whole[i] = c;
+      choices.wholeShare[i] = shareOf(unit.whole, c, ids);
+      if (!unit.halves) continue;
+      const a = bestOf(unit.halves[0], ids);
+      const b = bestOf(unit.halves[1], ids);
+      choices.first[i] = a;
+      choices.firstShare[i] = shareOf(unit.halves[0], a, ids);
+      choices.second[i] = b;
+      choices.secondShare[i] = shareOf(unit.halves[1], b, ids);
+    }
+    cache.choices.set(key, choices);
+  }
+  return choices;
+}
+
+/**
+ * The decode's state tables, kept between calls and grown as needed: a galaxy map's class and trade lines are matched
+ * against thousands of patterns each, and allocating these for every one was most of the time (#11).
+ */
+let capacity = 0;
+let score = new Float64Array(0);
+let weakest = new Float64Array(0);
+let count = new Int32Array(0);
+let from = new Int32Array(0);
+// The characters read into each state: how many (0 to 2), and each one's class, position and probability.
+let readCount = new Uint8Array(0);
+let readClass = new Int32Array(0);
+let readPosition = new Int32Array(0);
+let readProbability = new Float64Array(0);
+
+function reserve(size: number): void {
+  if (size <= capacity) return;
+  capacity = Math.max(size, capacity * 2);
+  score = new Float64Array(capacity);
+  weakest = new Float64Array(capacity);
+  count = new Int32Array(capacity);
+  from = new Int32Array(capacity);
+  readCount = new Uint8Array(capacity);
+  readClass = new Int32Array(2 * capacity);
+  readPosition = new Int32Array(2 * capacity);
+  readProbability = new Float64Array(2 * capacity);
+}
+
+const log = (p: number) => Math.log(Math.max(FLOOR, p));
+
+/**
  * How well the line fits a pattern: `matchText()` for a sequence of literal texts and character slots (a number
  * between fixed words), with the same splits, end skips and specks, and each slot's characters chosen on the best
  * alignment, its probability taken among the slot's characters. With `specks` false, no speck inside the line is left
@@ -236,98 +340,117 @@ export interface PatternMatch extends Match {
  * literal has a character the model does not know.
  */
 export function matchPattern(line: ClassifiedLine, pattern: readonly PatternPart[], { specks = true } = {}): PatternMatch | null {
+  const cache = lineCache(line);
   // The pattern as positions: each takes one character from its allowed ones, then moves to one of its successors.
-  const allowed: number[][] = [];
+  const choices: Choices[] = [];
   const partOf: number[] = [];
   const next: number[][] = [];
   for (const [k, part] of pattern.entries()) {
-    const base = allowed.length;
+    const base = choices.length;
     if (typeof part === 'string') {
       const ids = [...part.replace(/ /g, '')].map((c) => line.index.get(c));
       if (!ids.length || ids.some((c) => c === undefined)) return null;
       for (const [t, id] of ids.entries()) {
-        allowed.push([id as number]);
+        choices.push(choicesOf(line, cache, [id as number]));
         partOf.push(k);
         next.push([base + t + 1]);
       }
     } else {
       const ids = [...part.chars].map((c) => line.index.get(c)).filter((c): c is number => c !== undefined);
       if (!ids.length || part.min < 1 || part.max < part.min) return null;
+      const slot = choicesOf(line, cache, ids);
       for (let t = 0; t < part.max; t += 1) {
-        allowed.push(ids);
+        choices.push(slot);
         partOf.push(k);
         next.push(t + 1 >= part.min && t + 1 < part.max ? [base + t + 1, base + part.max] : [base + t + 1]);
       }
     }
   }
-  const end = allowed.length;
+  const end = choices.length;
   const m = line.units.length;
   const width = end + 1;
-  const [skipStart, skipEnd] = skippable(line.glyphs);
-  const score = new Float64Array((m + 1) * width).fill(-Infinity);
-  const weakest = new Float64Array((m + 1) * width);
-  const count = new Int32Array((m + 1) * width);
-  // How each state was reached from the previous unit: its position, and the characters read (class, position,
-  // probability).
-  const from = new Int32Array((m + 1) * width).fill(-1);
-  const read = Array.from({ length: (m + 1) * width }, (): [number, number, number][] => []);
-  const at = (i: number, q: number) => i * width + q;
+  const size = (m + 1) * width;
+  const [skipStart, skipEnd] = cache.skip;
+  reserve(size);
+  score.fill(-Infinity, 0, size);
+  weakest.fill(0, 0, size);
+  count.fill(0, 0, size);
+  from.fill(-1, 0, size);
+  readCount.fill(0, 0, size);
   for (let i = 0; i <= skipStart; i += 1) {
-    score[at(i, 0)] = i * SKIP_COST;
-    weakest[at(i, 0)] = 1;
-    if (i) from[at(i, 0)] = 0;
+    score[i * width] = i * SKIP_COST;
+    weakest[i * width] = 1;
+    if (i) from[i * width] = 0;
   }
-  const offer = (i: number, q: number, prev: number, s: number, chars: [number, number, number][]) => {
-    const state = at(i, q);
+  // Offers state `state` (of the next unit) from `prev` (of this unit, `prevState`) with up to two characters; the
+  // first offer of the best score is kept.
+  const offer = (state: number, prev: number, prevState: number, s: number, n: number, c1: number, q1: number, p1: number, c2: number, q2: number, p2: number) => {
     if (s <= score[state]) return;
     score[state] = s;
-    weakest[state] = Math.min(weakest[at(i - 1, prev)], ...chars.map((c) => c[2]));
-    count[state] = count[at(i - 1, prev)] + chars.length;
+    let w = weakest[prevState];
+    if (n > 0 && p1 < w) w = p1;
+    if (n > 1 && p2 < w) w = p2;
+    weakest[state] = w;
+    count[state] = count[prevState] + n;
     from[state] = prev;
-    read[state] = chars;
+    readCount[state] = n;
+    readClass[2 * state] = c1;
+    readPosition[2 * state] = q1;
+    readProbability[2 * state] = p1;
+    readClass[2 * state + 1] = c2;
+    readPosition[2 * state + 1] = q2;
+    readProbability[2 * state + 1] = p2;
   };
-  const best = (p: Float32Array, ids: number[]) => ids.reduce((b, c) => (p[c] > p[b] ? c : b), ids[0]);
-  const log = (p: number) => Math.log(Math.max(FLOOR, p));
   for (let i = 0; i < m; i += 1) {
-    const unit = line.units[i];
-    const isSpeck = specks && speck(line.glyphs[i]);
+    const halves = line.units[i].halves !== undefined;
+    const isSpeck = specks && cache.specks[i] === 1;
+    const row = i * width;
+    const nextRow = row + width;
     for (let q = 0; q <= end; q += 1) {
-      const s = score[at(i, q)];
+      const s = score[row + q];
       if (s === -Infinity) continue;
-      if (isSpeck && q > 0) offer(i + 1, q, q, s + SKIP_COST, []);
+      if (isSpeck && q > 0) offer(nextRow + q, q, row + q, s + SKIP_COST, 0, 0, 0, 0, 0, 0, 0);
       if (q === end) continue;
-      const c = best(unit.whole, allowed[q]);
-      const pc = shareOf(unit.whole, c, allowed[q]);
-      for (const r of next[q]) offer(i + 1, r, q, s + log(pc), [[c, q, pc]]);
-      if (!unit.halves) continue;
-      const a = best(unit.halves[0], allowed[q]);
-      for (const r of next[q]) {
+      const here = choices[q];
+      const c = here.whole[i];
+      const pc = here.wholeShare[i];
+      const whole = s + log(pc);
+      const successors = next[q];
+      for (const r of successors) offer(nextRow + r, q, row + q, whole, 1, c, q, pc, 0, 0, 0);
+      if (!halves) continue;
+      const a = here.first[i];
+      const pa = here.firstShare[i];
+      for (const r of successors) {
         if (r === end) continue;
-        const b = best(unit.halves[1], allowed[r]);
-        const pa = shareOf(unit.halves[0], a, allowed[q]);
-        const pb = shareOf(unit.halves[1], b, allowed[r]);
-        for (const t of next[r]) offer(i + 1, t, q, s + SPLIT_COST + log(pa) + log(pb), [[a, q, pa], [b, r, pb]]);
+        const b = choices[r].second[i];
+        const pb = choices[r].secondShare[i];
+        const split = s + SPLIT_COST + log(pa) + log(pb);
+        for (const t of next[r]) offer(nextRow + t, q, row + q, split, 2, a, q, pa, b, r, pb);
       }
     }
   }
   let last = -1;
   let total = -Infinity;
   for (let i = m - skipEnd; i <= m; i += 1) {
-    const s = score[at(i, end)] + (m - i) * SKIP_COST;
+    const s = score[i * width + end] + (m - i) * SKIP_COST;
     if (s > total) {
       total = s;
       last = i;
     }
   }
   if (last < 0 || total === -Infinity) return null;
-  const charset = [...line.index.keys()];
+  const charset = cache.charset;
   const parts = pattern.map((): CharsReading => ({ text: '', probabilities: [] }));
   const spans = pattern.map((): [number, number] => [-1, -1]);
   const path: [number, number, number, number][] = [];
-  for (let i = last, q = end; i > 0 && from[at(i, q)] >= 0; i -= 1) {
-    path.unshift(...read[at(i, q)].map(([c, r, p]): [number, number, number, number] => [c, r, p, i - 1]));
-    q = from[at(i, q)];
+  for (let i = last, q = end; i > 0 && from[i * width + q] >= 0; i -= 1) {
+    const state = i * width + q;
+    for (let k = readCount[state] - 1; k >= 0; k -= 1) {
+      path.push([readClass[2 * state + k], readPosition[2 * state + k], readProbability[2 * state + k], i - 1]);
+    }
+    q = from[state];
   }
+  path.reverse();
   for (const [c, q, p, unit] of path) {
     const k = partOf[q];
     parts[k].text += charset[c];
@@ -335,6 +458,6 @@ export function matchPattern(line: ClassifiedLine, pattern: readonly PatternPart
     if (spans[k][0] < 0) spans[k][0] = unit;
     spans[k][1] = unit + 1;
   }
-  const n = count[at(last, end)];
-  return { score: total, weakest: weakest[at(last, end)], mean: total / n, parts, spans };
+  const n = count[last * width + end];
+  return { score: total, weakest: weakest[last * width + end], mean: total / n, parts, spans };
 }
