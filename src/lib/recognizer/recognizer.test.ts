@@ -275,6 +275,17 @@ describe('text recognizer', () => {
       ],
     };
     assert.equal(readName(turner)?.value, 'Turner');
+    // A mark read confidently as one t but as wide as two touching ones is two: its halves, or no name at all.
+    const touching = (halves: boolean) => {
+      const line = wordsOf('Eanett');
+      const tt = glyph(CHARSET.indexOf('t'));
+      tt.features[GLYPH_SIZE * GLYPH_SIZE] = 1.14;
+      const t = glyph(CHARSET.indexOf('t')).features;
+      line.glyphs.splice(4, 2, { ...tt, gapBefore: 0.1, ...(halves ? { halves: [t, t] as [Float32Array, Float32Array] } : {}) });
+      return readName(classifyLine(model, line))?.value ?? null;
+    };
+    assert.equal(touching(true), 'Eanett');
+    assert.equal(touching(false), null);
     // A weak character: read below the confirmation threshold, nothing below the reading one.
     const weak = (p: number) => {
       const line = classifyLine(model, wordsOf('Uzenu'));

@@ -281,7 +281,10 @@ Rules:
   digits and slash tell (in the corpus, capitals rise at least 1.27 x-heights and lowercase letters at most 1.00);
   where nothing tells it, the network's case stands. The stroke and the dotless i are one group by height too: a
   short stem is an i, a tall one the stroke (I or l by the name rule), and a stem joined with a small mark wholly above it is a
-  dotted i when the network reads an i too (a stroke broken in two, even near its top, is not). A space is read from the gap between two letters less what each letter's sides add (`SIDES`: the open
+  dotted i when the network reads an i too (a stroke broken in two, even near its top, is not). A mark wider than
+  the narrow character it is read as can be (`WIDEST`: a t, an r, an f, a j, a stem, a 1, a hyphen or a slash, a
+  quarter wider than any on the corpus) is two touching characters, as "tt" and "rt" touch: it is read as its two
+  halves, or the name is not read. A space is read from the gap between two letters less what each letter's sides add (`SIDES`: the open
   side of an r or a y, the bare stem of an l), and a gap that could be either (`UNSURE_GAP`) leaves the name
   unread. Digits are never split by a space nor a slash set apart
   (`Ibata 17/G8`). Every name in the corpus follows these rules. A name too long for
