@@ -33,7 +33,7 @@ const CHARSET = "%'(),-./0123456789:ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqr
 const model = echoModel(CHARSET);
 const lineOf = (text: string): Line => ({ capHeight: 10, glyphs: [...text].map((ch, i) => glyph(CHARSET.indexOf(ch), { gap: i ? 0.1 : Infinity })) });
 /** How tall a character stands in the game's font, in cap heights: lowercase letters without ascenders are shorter. */
-const heightOf = (ch: string) => (/[aceg-jm-su-z]/.test(ch) ? 0.75 : 1);
+const heightOf = (ch: string) => (/[acegijm-suvwxyz]/.test(ch) ? 0.75 : 1);
 /**
  * A line of words: a gap of half a cap height before each word, letter gaps inside them. Each character is as tall as
  * in `shown`'s place, when given: a line the network reads in another case than its letters' heights show.
@@ -212,6 +212,10 @@ describe('text recognizer', () => {
     ]) {
       assert.equal(readName(classifyLine(model, wordsOf(read, shown)))?.value, shown);
     }
+    // An i or j whose dot is joined to it stands as tall as a capital, and tells nothing about the x-height.
+    const dotted = wordsOf('wiki', 'Wiki');
+    for (const at of [1, 3]) dotted.glyphs[at].features[GLYPH_SIZE * GLYPH_SIZE + 1] = 1;
+    assert.equal(readName(classifyLine(model, dotted))?.value, 'Wiki');
     // Where no other character tells the x-height, the network's case stands.
     assert.equal(readName(classifyLine(model, wordsOf('ZOO')))?.value, 'ZOO');
     assert.equal(readName(classifyLine(model, wordsOf('zoo')))?.value, 'zoo');

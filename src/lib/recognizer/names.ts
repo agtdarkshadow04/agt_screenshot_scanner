@@ -154,11 +154,12 @@ export const CASE_RISE = 1.15;
 
 /**
  * Each character's height above the baseline in x-heights, for the characters that tell the line's x-height: x-height
- * letters (the tops of g, p, q and y, and i and j, whose dots are separate marks), and capitals, digits and the slash,
- * which stand a third taller. Ascenders (b, d, f, h, k, and the I-or-l stroke) rise a little more.
+ * letters (the tops of g, p, q and y too), and capitals, digits and the slash, which stand a third taller. Ascenders (b,
+ * d, f, h, k, and the I-or-l stroke) rise a little more. Not i or j: segmentation joins a dot to its stem when it stays
+ * on the line, so their height is the x-height or the cap height.
  */
 const RISES: Record<string, number> = Object.fromEntries([
-  ...[...'aegijmnpqruy'].map((c) => [c, 1]),
+  ...[...'aegmnpqruy'].map((c) => [c, 1]),
   ...[...'ABDEFGHJKLMNPQRTUY0123456789/'].map((c) => [c, 1.33]),
   ...[...`bdfhk${STROKE}`].map((c) => [c, 1.38]),
 ]);
