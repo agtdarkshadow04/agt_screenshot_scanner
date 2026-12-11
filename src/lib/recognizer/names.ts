@@ -70,11 +70,13 @@ const SPLIT_COST = Math.log(0.5);
 
 /**
  * The widest a narrow character is, in cap heights: the widest measured on the corpus's names, a quarter more. A mark
- * read as one of them but wider is two touching characters ("tt", "rt"): read as its halves, or not at all.
+ * read as one of them but wider is two touching characters ("tt", "rt"): read as its halves, or not at all. A half is
+ * never split again, so a half too wide for its own character leaves the name unread. No corpus name has an apostrophe
+ * or a full stop: both get the stem's width, borrowed, not measured.
  */
 const WIDEST: Record<string, number> = (() => {
   const widest: Record<string, number> = { t: 0.58, r: 0.53, f: 0.64, j: 0.37, '1': 0.53, '-': 0.42, '/': 0.53, i: 0.22 };
-  widest[STROKE_CHAR] = widest.i;
+  widest[STROKE_CHAR] = widest["'"] = widest['.'] = widest.i;
   return Object.fromEntries(Object.entries(widest).map(([c, w]) => [c, 1.25 * w]));
 })();
 const FLOOR = 1e-6;
@@ -151,7 +153,7 @@ export function readName(line: ClassifiedLine, thresholds: TextThresholds = NAME
   // Each character read, with its height above the baseline (in cap heights), the gap before it, and whether it is a
   // stem with its dot (unknown for a half).
   const read: { choice: Choice; rise: number; gap: number; dotted?: boolean }[] = [];
-  // A mark too wide for its character and without halves: the name is not read.
+  // A mark too wide for its character and without halves, or a half too wide for its own: the name is not read.
   let unread = false;
   const rise = (features: Float32Array) => features[GLYPH_SIZE * GLYPH_SIZE + 1] - features[GLYPH_SIZE * GLYPH_SIZE + 3];
   line.units.forEach((unit, i) => {
@@ -159,16 +161,17 @@ export function readName(line: ClassifiedLine, thresholds: TextThresholds = NAME
     const gap = i > 0 ? glyph.gapBefore : 0;
     const one = best(unit.whole);
     // Wider than the character it is read as: two characters, never one.
-    const tooWide = glyph.features[GLYPH_SIZE * GLYPH_SIZE] > (WIDEST[one.char] ?? Infinity);
+    const tooWide = (features: Float32Array, choice: Choice) => features[GLYPH_SIZE * GLYPH_SIZE] > (WIDEST[choice.char] ?? Infinity);
     if (unit.halves && glyph.halves) {
       const a = best(unit.halves[0]);
       const b = best(unit.halves[1]);
-      if (tooWide || SPLIT_COST + log(a.p) + log(b.p) > log(one.p)) {
+      if (tooWide(glyph.features, one) || SPLIT_COST + log(a.p) + log(b.p) > log(one.p)) {
+        if (tooWide(glyph.halves[0], a) || tooWide(glyph.halves[1], b)) unread = true;
         read.push({ choice: a, rise: rise(glyph.halves[0]), gap }, { choice: b, rise: rise(glyph.halves[1]), gap: 0 });
         return;
       }
     }
-    if (tooWide) unread = true;
+    if (tooWide(glyph.features, one)) unread = true;
     read.push({ choice: one, rise: rise(glyph.features), gap, dotted: glyph.dotted });
   });
   // Only characters whose letter does not depend on their height tell the x-height.
