@@ -260,8 +260,9 @@ export function readCounts(line: ClassifiedLine): CountsReading {
   if (!words) return {};
   const number = (at: number, plural: boolean): TextReading<number> | null => {
     const digits = choice.match.parts[at];
-    // A singular word says the number: "1 MOON". A 1 is a bare stem, which the network shares with I, l and i.
-    if (!plural) return digits.text === '1' ? { value: 1, status: words } : null;
+    // A singular word says the number: "1 MOON". This 1 is a bare stem, the shape of I and l, which the network is
+    // not trained on (`leaveOut` in the training tool): one character, whichever digit it looks most like.
+    if (!plural) return digits.text.length === 1 ? { value: 1, status: words } : null;
     const status = textStatus({ weakest: Math.min(...digits.probabilities) }, DISTANCE_THRESHOLDS);
     const value = Number(digits.text);
     // A plural word never follows 1: "2 PLANETS".

@@ -309,16 +309,18 @@ describe('text recognizer', () => {
       planets: { value: 1, status: 'confirmed' },
       moons: { value: 1, status: 'confirmed' },
     });
-    // A singular word says the number: a 1 the network shares with I and i still counts.
-    const stem = (text: string, at: number) => {
+    // A singular word says the number: a stem the network shares with I and i, or reads as another digit, counts.
+    const stem = (text: string, at: number, digit = '1') => {
       const line = classifyLine(model, wordsOf(text));
       const whole = new Float32Array(CHARSET.length);
-      whole[CHARSET.indexOf('1')] = 0.4;
+      whole[CHARSET.indexOf(digit)] = 0.4;
       whole[CHARSET.indexOf('I')] = 0.35;
       whole[CHARSET.indexOf('i')] = 0.25;
       return { ...line, units: line.units.map((unit, i) => (i === at ? { whole } : unit)) };
     };
     assert.deepEqual(readCounts(stem('4 PLANETS / 1 MOON', 9)).moons, { value: 1, status: 'confirmed' });
+    assert.deepEqual(readCounts(stem('4 PLANETS / 1 MOON', 9, '7')).moons, { value: 1, status: 'confirmed' });
+    assert.deepEqual(readCounts(stem('1 PLANET', 0, '4')).planets, { value: 1, status: 'confirmed' });
     assert.equal(readCounts(stem('4 PLANETS / 1 MOONS', 9)).moons, undefined);
     assert.deepEqual(readCounts(classifyLine(model, wordsOf('3 PLANETS'))), {
       planets: { value: 3, status: 'confirmed' },
