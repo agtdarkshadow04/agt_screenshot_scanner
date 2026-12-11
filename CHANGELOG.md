@@ -49,12 +49,12 @@ minor version, and everything else the patch version (VER-7).
   for its row is not read, and planet and moon names only when the list shows every planet and moon the counts line
   announces. With each system's screenshots held out of training (5 folds), none of these reads a wrong value, and
   no line reads a value once its own is taken out of the list. Held out, it reads 95 of 119 galaxy-map galaxies (83
-  confirmed), 99 of 117 core distances (49 confirmed), 87 of 119 panel titles (58 confirmed), 50 of 118 stellar
-  classes (2 confirmed), 91 of 119 water and dissonance flags (72 confirmed), 81 of 107 lifeforms (40 confirmed), 99
-  of 103 economies (89 confirmed), 80 of 103 wealth levels (23 confirmed), 50 sell and 42 buy percentages of 118 (6
-  and 8 confirmed), 92 of 103 conflict levels (84 confirmed), 103 of 107 photo mode galaxies (91 confirmed), and on
-  the discoveries page 163 planet counts (158 confirmed) and 166 moon counts (164 confirmed) of 170, 17 of 159 system
-  names (11 confirmed), and the planet and moon names of 4 of 170 pages: every name of a list must pass. The galaxy
+  confirmed), 99 of 117 core distances (55 confirmed), 87 of 119 panel titles (59 confirmed), 52 of 118 stellar
+  classes (5 confirmed), 88 of 119 water and dissonance flags (71 confirmed), 79 of 107 lifeforms (48 confirmed), 99
+  of 103 economies (83 confirmed), 80 of 103 wealth levels (21 confirmed), 48 sell and 40 buy percentages of 118 (6
+  and 6 confirmed), 91 of 103 conflict levels (82 confirmed), 104 of 107 photo mode galaxies (94 confirmed), and on
+  the discoveries page 168 planet counts (165 confirmed) and 168 moon counts (all confirmed) of 170, 44 of 159 system
+  names (32 confirmed), and the planet and moon names of 16 of 170 pages: every name of a list must pass. The galaxy
   map's system name and region are not read yet. Lines whose letters run together, as on the Xbox captures of the
   galaxy map, stay missing. The model is a separate pair of files (`public/recognizer/`, CC0 1.0 for the
   contributors' rights; it is trained on Hello Games' typeface), fetched at run time.
