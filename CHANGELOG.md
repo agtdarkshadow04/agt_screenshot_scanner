@@ -41,7 +41,7 @@ minor version, and everything else the patch version (VER-7).
   moons, and the planets' and moons' names. A small neural network trained on the test corpus reads each character,
   and a closed list compiled from the corpus (`src/lib/vocabulary.ts`) or a format constrains what a line may say,
   so a value is read only when it clearly beats every other allowed value, otherwise it stays missing; numbers need
-  every digit strong and the characters around them firm. Names are free text: every character must be strong, a
+  every digit strong and the characters around them firm. Names are free text: every character must be strong (likelier than 0.8; held out, no wrong name comes near it), a
   gap that could be a space or a letter gap leaves the name missing, the name rule picks between I and l (one
   stroke in the game's font), and the case of C, O, S, V, W, X and Z (each its lowercase letter made larger) comes
   from their height against the line's x-height, as does the choice between i and the stroke (a stem with its dot
@@ -54,8 +54,8 @@ minor version, and everything else the patch version (VER-7).
   classes (5 confirmed), 88 of 119 water and dissonance flags (71 confirmed), 79 of 107 lifeforms (48 confirmed), 99
   of 103 economies (83 confirmed), 80 of 103 wealth levels (21 confirmed), 48 sell and 40 buy percentages of 118 (6
   and 6 confirmed), 91 of 103 conflict levels (82 confirmed), 104 of 107 photo mode galaxies (94 confirmed), and on
-  the discoveries page 168 planet counts (165 confirmed) and 167 moon counts (all confirmed) of 170, 44 of 159 system
-  names (32 confirmed), and the planet and moon names of 16 of 170 pages: every name of a list must pass. The galaxy
+  the discoveries page 168 planet counts (165 confirmed) and 167 moon counts (all confirmed) of 170, 100 of 159 system
+  names (32 confirmed), and the planet and moon names of 91 of 170 pages (4 confirmed): every name of a list must pass. The galaxy
   map's system name and region are not read yet. Lines whose letters run together, as on the Xbox captures of the
   galaxy map, stay missing. The model is a separate pair of files (`public/recognizer/`, CC0 1.0 for the
   contributors' rights; it is trained on Hello Games' typeface), fetched at run time.
