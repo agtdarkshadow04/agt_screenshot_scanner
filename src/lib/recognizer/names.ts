@@ -20,14 +20,14 @@ const STROKE_CHAR = '\u0001';
 /** The characters a name may have. */
 export const NAME_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-/'.";
 
-/** A gap this many cap heights wide, or wider, once its sides' spacing is taken out (`SIDES`), is a space between words. */
-export const SPACE_GAP = 0.33;
 /**
- * A gap at least this wide and narrower than this, in cap heights and with its sides' spacing taken out, could be a
- * space or a letter gap: the name is not read. Held out on the corpus's planet and moon rows, letter gaps measure at
- * most 0.29 and spaces at least 0.37.
+ * A gap at least this wide and narrower than this, in cap heights and with its sides' spacing taken out (`SIDES`),
+ * could be a space or a letter gap: the name is not read. Held out on the corpus's planet and moon rows, letter gaps
+ * measure at most 0.29 and spaces at least 0.37.
  */
 export const UNSURE_GAP: readonly [number, number] = [0.3, 0.36];
+/** A gap this many cap heights wide, or wider, once its sides' spacing is taken out, is a space between words. */
+export const SPACE_GAP = UNSURE_GAP[1];
 
 /**
  * How much wider (in cap heights) a gap measures beside a character's right side and its left side than a letter gap
@@ -97,7 +97,11 @@ export function readName(line: ClassifiedLine, thresholds: TextThresholds = NAME
     const small = line.index.get(c.toLowerCase());
     if (upper !== undefined && small !== undefined) groups.set(upper, { short: small, tall: [upper] });
   }
-  if (capital !== undefined && lower !== undefined && dotless !== undefined) groups.set(capital, { short: dotless, tall: [capital, lower] });
+  if (capital !== undefined && lower !== undefined) {
+    // The stroke's I and l are summed only through the group: a model without the i would split them.
+    if (dotless === undefined) throw new Error('A model that reads I and l must read i too.');
+    groups.set(capital, { short: dotless, tall: [capital, lower] });
+  }
   const skipped = new Set([...groups.values()].flatMap((g) => [g.short, ...g.tall.slice(1)]));
   // The likeliest name character of a mark (each group as one) and its share among the name characters and the
   // two-characters class: a mark that may be two touching characters stays in doubt, so its halves can win.
@@ -134,9 +138,9 @@ export function readName(line: ClassifiedLine, thresholds: TextThresholds = NAME
     return choice;
   };
   const log = (p: number) => Math.log(Math.max(FLOOR, p));
-  // Each character read, with its height above the baseline (in cap heights), the gap before it, and how many marks
-  // make it (unknown for a half).
-  const read: { choice: Choice; rise: number; gap: number; marks?: number }[] = [];
+  // Each character read, with its height above the baseline (in cap heights), the gap before it, and whether it is a
+  // stem with its dot (unknown for a half).
+  const read: { choice: Choice; rise: number; gap: number; dotted?: boolean }[] = [];
   const rise = (features: Float32Array) => features[GLYPH_SIZE * GLYPH_SIZE + 1] - features[GLYPH_SIZE * GLYPH_SIZE + 3];
   line.units.forEach((unit, i) => {
     const glyph = line.glyphs[i];
@@ -150,21 +154,21 @@ export function readName(line: ClassifiedLine, thresholds: TextThresholds = NAME
         return;
       }
     }
-    read.push({ choice: one, rise: rise(glyph.features), gap, marks: glyph.marks });
+    read.push({ choice: one, rise: rise(glyph.features), gap, dotted: glyph.dotted });
   });
   // Only characters whose letter does not depend on their height tell the x-height.
   const x = xHeight(read.filter((r) => !r.choice.heights).map((r) => [r.choice.char, r.rise]));
   let text = '';
   const probabilities: number[] = [];
   let unsure = false;
-  for (const { choice, rise: height, gap, marks } of read) {
+  for (const { choice, rise: height, gap, dotted } of read) {
     let char = choice.char;
     let p = choice.p;
     if (choice.heights && x === null) p = choice.own;
     else if (choice.heights && height >= CASE_RISE * x!) {
-      // A tall stroke of two marks is an i with its dot, of one mark an I or an l; for a half, the network's reading.
-      char = choice.heights.stem && marks !== undefined && marks > 1 ? choice.heights.short : choice.heights.tall;
-      p = choice.heights.stem && marks !== undefined ? choice.p : choice.heights.tallP;
+      // A tall stroke with its dot is an i, without one an I or an l; for a half, the network's reading.
+      char = choice.heights.stem && dotted ? choice.heights.short : choice.heights.tall;
+      p = choice.heights.stem && dotted !== undefined ? choice.p : choice.heights.tallP;
     } else if (choice.heights) char = choice.heights.short;
     // A space only where one may be: never between digits or beside a slash.
     const before = text.slice(-1);
@@ -190,7 +194,7 @@ interface Choice {
   own: number;
   /**
    * For a group told apart by height: its short and its tall letter, whether it is the stroke and i (a tall i keeps its
-   * dot), and the tall letter's share where the marks are unknown.
+   * dot), and the tall letter's share where the dot is unknown (a half).
    */
   heights?: { short: string; tall: string; stem: boolean; tallP: number };
 }

@@ -280,13 +280,15 @@ Rules:
   rises at least `CASE_RISE` (1.15) times the line's x-height above the baseline, which the line's other letters,
   digits and slash tell (in the corpus, capitals rise at least 1.27 x-heights and lowercase letters at most 1.00);
   where nothing tells it, the network's case stands. The stroke and the dotless i are one group by height too: a
-  short stem is an i, a tall one the stroke (I or l by the name rule), and a stem joined with a mark above it is a
-  dotted i. A space is read from the gap between two letters less what each letter's sides add (`SIDES`: the open
+  short stem is an i, a tall one the stroke (I or l by the name rule), and a stem joined with a small mark wholly above it is a
+  dotted i (a stroke broken in two is not). A space is read from the gap between two letters less what each letter's sides add (`SIDES`: the open
   side of an r or a y, the bare stem of an l), and a gap that could be either (`UNSURE_GAP`) leaves the name
   unread. Digits are never split by a space nor a slash set apart
   (`Ibata 17/G8`). Every name in the corpus follows these rules. A name too long for
   its place scrolls in it: a reading that may be part of a scrolling name is not read (§5). Planet and moon names
-  are read only when the discoveries list shows as many of each as its counts line says.
+  are read only when the discoveries list shows as many of each as its counts line says. On the counts line, a
+  singular word ("1 MOON") is read as 1 only when the digit before it is a stem: narrow and read as 1, I, l or i,
+  never another digit before a word whose S was lost.
 - **Never guess:** a character or glyph below its threshold leaves the field `missing` with the crop shown,
   rather than a plausible wrong value. Thresholds are tuned on the corpus so that wrong values stay below the
   target in §10.
