@@ -7,6 +7,8 @@ import type { RgbaImage } from '../image/rgba';
 import { CONFLICT_LEVELS, ECONOMIES, GALAXIES, LIFEFORMS, PECULIARITIES, SPECTRAL_CLASSES, WEALTH_LEVELS } from '../vocabulary';
 import { chooseText, classifyLine, matchPattern, matchText, readFormat } from './decode';
 import { coreGalaxyTexts, distanceText, photoGalaxyTexts, readDistance, readGalaxy, textStatus } from './galaxy';
+import { readCounts, readDiscoveries } from './discoveries';
+import { nameRule, readName, sliceLine } from './names';
 import { readLifeform, readSelected, readStellar, readTrade, tradePatterns } from './panel';
 import { classify, modelSize, parseRecognizer, type ModelManifest, type Recognizer } from './model';
 import { FEATURES, GLYPH_SIZE, segmentLine, type Line } from './segment';
@@ -30,6 +32,30 @@ function glyph(classIndex: number, { height = 1, gap = 0.1 } = {}): Line['glyphs
 const CHARSET = "%'(),-./0123456789:ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
 const model = echoModel(CHARSET);
 const lineOf = (text: string): Line => ({ capHeight: 10, glyphs: [...text].map((ch, i) => glyph(CHARSET.indexOf(ch), { gap: i ? 0.1 : Infinity })) });
+/** A line of words: a gap of half a cap height before each word, letter gaps inside them. */
+const wordsOf = (text: string): Line => {
+  const glyphs: Line['glyphs'] = [];
+  let gap = Infinity;
+  for (const ch of text) {
+    if (ch === ' ') gap = 0.5;
+    else {
+      glyphs.push(glyph(CHARSET.indexOf(ch), { gap }));
+      gap = 0.1;
+    }
+  }
+  return { capHeight: 10, glyphs };
+};
+/** The same line with every I and l drawn as the one stroke they share in the game's font. */
+function strokes(text: string): Line {
+  const line = wordsOf(text);
+  for (const g of line.glyphs) {
+    if (g.features[CHARSET.indexOf('I')] || g.features[CHARSET.indexOf('l')]) {
+      g.features[CHARSET.indexOf('I')] = 0.5;
+      g.features[CHARSET.indexOf('l')] = 0.5;
+    }
+  }
+  return line;
+}
 /** A line whose character at `at` is a speck (small in both directions), as a minus sign is. */
 function specked(text: string, at: number): Line {
   const line = lineOf(text);
@@ -159,6 +185,81 @@ describe('text recognizer', () => {
     // A wealth level outside the list reads no wealth.
     const noComfort = tradePatterns(['Mercantile', null], ['Balanced', null]);
     assert.equal(readTrade(classifyLine(model, lineOf('Mercantile//Sell:53.9%Buy:-29.7%//Comfortable')), noComfort).wealth, undefined);
+  });
+
+  it('reads names as free text, with their spaces, and picks I or l by the name rule', () => {
+    assert.deepEqual(readName(classifyLine(model, wordsOf('AGT Ibata 17/G8')))?.value, 'AGT Ibata 17/G8');
+    assert.equal(readName(classifyLine(model, wordsOf('AGT Ibata 17/G8')))?.status, 'confirmed');
+    for (const name of ['Iliangel', 'AGT Ahtima XVIII HTF', 'Gaapo I19', 'Ibai 29/I9', 'Lulu04223', 'Bolli Prime', 'Doggy DCLXIV']) {
+      assert.equal(readName(classifyLine(model, strokes(name)))?.value, name);
+    }
+    assert.equal(nameRule('\u0001lo \u0001\u0001\u0001 Ka\u0001'), 'Ilo III Kal');
+    // A capital that is its lowercase letter made larger is lowercase after a lowercase letter.
+    assert.equal(nameRule('Dadrafh-HeXam OkSo VI'), 'Dadrafh-Hexam Okso VI');
+    // The gap after a narrow 1 or beside a slash is never a space.
+    assert.equal(readName(classifyLine(model, wordsOf('Ibata 1 7 /G8')))?.value, 'Ibata 17/G8');
+    assert.equal(readName(classifyLine(model, wordsOf('Saoton R1 3')))?.value, 'Saoton R13');
+    // Two touching characters, offered split and unlike any one character, read as two.
+    const pair = wordsOf('Ruleshupr');
+    pair.glyphs.splice(7, 2, { ...glyph(-1), halves: [glyph(CHARSET.indexOf('p')).features, glyph(CHARSET.indexOf('r')).features] });
+    assert.equal(readName(classifyLine(model, pair))?.value, 'Ruleshupr');
+    // A weak character: read below the confirmation threshold, nothing below the reading one.
+    const weak = (p: number) => {
+      const line = classifyLine(model, wordsOf('Uzenu'));
+      line.units[2].whole.fill(0);
+      line.units[2].whole[CHARSET.indexOf('e')] = p;
+      line.units[2].whole[CHARSET.indexOf('c')] = 1 - p;
+      return readName(line);
+    };
+    assert.deepEqual([weak(0.97)?.status, weak(0.93)?.status, weak(0.8)], ['confirmed', 'read', null]);
+    // A gap that could be a space or a letter gap leaves the name unread.
+    const unsure = wordsOf('Erjoit II');
+    unsure.glyphs[7].gapBefore = 0.3;
+    assert.equal(readName(classifyLine(model, unsure)), null);
+    assert.equal(readName(sliceLine(classifyLine(model, wordsOf('ab cd')), 2, 4))?.value, 'cd');
+  });
+
+  it('gives the characters each part of a pattern was read from', () => {
+    const match = matchPattern(classifyLine(model, wordsOf('REGION Bevais')), ['REGION', { chars: 'aBeisv', min: 1, max: 9 }]);
+    assert.deepEqual(match?.spans, [[0, 6], [6, 12]]);
+  });
+
+  it('reads the discoveries page\'s counts, and the names only when the list shows them all', () => {
+    assert.deepEqual(readCounts(classifyLine(model, wordsOf('4 PLANETS / 2 MOONS'))), {
+      planets: { value: 4, status: 'confirmed' },
+      moons: { value: 2, status: 'confirmed' },
+    });
+    assert.deepEqual(readCounts(classifyLine(model, wordsOf('1 PLANET / 1 MOON'))), {
+      planets: { value: 1, status: 'confirmed' },
+      moons: { value: 1, status: 'confirmed' },
+    });
+    assert.deepEqual(readCounts(classifyLine(model, wordsOf('3 PLANETS'))), {
+      planets: { value: 3, status: 'confirmed' },
+      moons: { value: 0, status: 'confirmed' },
+    });
+    // The word must agree with its number.
+    assert.equal(readCounts(classifyLine(model, wordsOf('1 PLANETS'))).planets, undefined);
+    // A line cut short of its moons is not a line without moons.
+    assert.deepEqual(readCounts(classifyLine(model, wordsOf('5 PLANETS / 1'))), {});
+    const line = (text: string) => classifyLine(model, wordsOf(text));
+    const page = (counts: string, bodies: [ 'planet' | 'moon' | null, string][]) => readDiscoveries({
+      counts: line(counts),
+      system: line('AGT Amramf HTF'),
+      bodies: bodies.map(([kind, name]) => ({ kind, line: line(name) })),
+    });
+    const amramf = page('2 PLANETS / 1 MOON', [['planet', 'Odderson'], ['moon', 'Ackley Zushi'], ['planet', 'Uzenu']]);
+    assert.deepEqual(amramf, {
+      planets: { value: 2, status: 'confirmed' },
+      moons: { value: 1, status: 'confirmed' },
+      name: { value: 'AGT Amramf HTF', status: 'confirmed', probabilities: amramf.name!.probabilities },
+      planetNames: { value: ['Odderson', 'Uzenu'], status: 'confirmed' },
+      moonNames: { value: ['Ackley Zushi'], status: 'confirmed' },
+    });
+    // A row too few or too many, an icon of neither kind, or a moon where the counts say none: no names.
+    assert.equal(page('3 PLANETS / 1 MOON', [['planet', 'Odderson'], ['moon', 'Ackley Zushi'], ['planet', 'Uzenu']]).planetNames, undefined);
+    assert.equal(page('2 PLANETS / 1 MOON', [['planet', 'Odderson'], [null, 'Ackley Zushi'], ['planet', 'Uzenu']]).planetNames, undefined);
+    assert.equal(page('3 PLANETS', [['planet', 'Odderson'], ['moon', 'Ackley Zushi'], ['planet', 'Uzenu']]).moonNames, undefined);
+    assert.equal(readDiscoveries({ counts: line('3 PLANETS'), system: null, bodies: null }).name, undefined);
   });
 
   it('chooses one value of a closed list with a margin, or none', () => {

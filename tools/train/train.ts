@@ -26,6 +26,15 @@ import {
   type TextReading,
 } from '../../src/lib/recognizer/galaxy';
 import { FEATURES, GLYPH_SIZE, segmentLine, type Line } from '../../src/lib/recognizer/segment';
+import {
+  COUNTS_RUN_GAP,
+  DISCOVERIES_TEXT,
+  discoveriesLayout,
+  readDiscoveries,
+  type BodyKind,
+  type DiscoveriesLayout,
+  type DiscoveriesReading,
+} from '../../src/lib/recognizer/discoveries';
 import { modelSize, PAIR, parseRecognizer, type ModelManifest, type Recognizer } from '../../src/lib/recognizer/model';
 import {
   findPanelRule,
@@ -51,8 +60,8 @@ import { decodeScreenshot } from '../../tests/corpus/decode';
 
 const OUT_DIR = 'public/recognizer';
 const FOLDS = 5;
-const HIDDEN = [128, 96];
-const EPOCHS = 30;
+const HIDDEN = [192, 128];
+const EPOCHS = 40;
 const BATCH = 32;
 const RATE = 0.002;
 /** The line at its own size and smaller, as on smaller screens or HUD scales. */
@@ -70,15 +79,16 @@ interface Shot {
   strip: () => Box[] | null;
   icon: () => ReturnType<typeof galaxyIcon>;
   rule: () => PanelRule | null;
+  discoveries: () => DiscoveriesLayout | null;
 }
 
 /** A text line the readers read: where it is, as they find it, and what it shows for the expected values. */
 interface LineKind {
   name: string;
   screenType: string;
-  cut: (shot: Shot) => { box: Box; mode: GrayMode } | null;
+  cut: (shot: Shot) => { box: Box; mode: GrayMode; runGap?: number } | null;
   /** The texts it may show for the screenshot's expected values and the system's record; null when unknown. */
-  texts: (entry: Entry, record: Entry) => string[] | null;
+  texts: (entry: Entry, record: Entry, shot: Shot) => string[] | null;
 }
 
 /** A field as the scanner reads it from the lines (classified), and, for a closed list, without its expected value. */
@@ -88,7 +98,8 @@ interface Field {
   field: string;
   /** The closed list the expected value must be in. */
   list?: readonly unknown[];
-  read: (lines: Lines) => TextReading<unknown> | null;
+  /** `kinds`: the discoveries page's planet and moon rows, by their icons. */
+  read: (lines: Lines, kinds: (BodyKind | null)[] | null) => TextReading<unknown> | null;
   readUnknown?: (lines: Lines, value: unknown) => TextReading<unknown> | null;
 }
 
@@ -112,6 +123,24 @@ const panelLine = (kind: PanelLine, texts: LineKind['texts']): LineKind => ({
   },
   texts,
 });
+
+/** At most this many planet and moon rows show under a system (the list has 11 rows). */
+const BODY_ROWS = 10;
+const countsText = (planets: number, moons: number) =>
+  `${planets} PLANET${planets === 1 ? '' : 'S'}${moons ? ` / ${moons} MOON${moons === 1 ? '' : 'S'}` : ''}`;
+/** The names of the planet and moon rows in their order, from the expected names and the rows' icons; null when they do not fit. */
+function bodyNames(e: Entry, kinds: (BodyKind | null)[] | null): string[] | null {
+  if (!kinds || !e.planetNames || !e.moonNames || kinds.length !== e.planetNames.length + e.moonNames.length) return null;
+  const next = { planet: 0, moon: 0 };
+  const names: string[] = [];
+  for (const kind of kinds) {
+    if (!kind) return null;
+    const list = kind === 'planet' ? e.planetNames : e.moonNames;
+    if (next[kind] >= list.length) return null;
+    names.push(list[next[kind]++]);
+  }
+  return names;
+}
 
 const LINES: LineKind[] = [
   {
@@ -151,6 +180,33 @@ const LINES: LineKind[] = [
   panelLine('conflict', (e) => one(e.conflict)),
   panelLine('trade', (e, r) => (r.status === 'uncharted' ? null : one(tradeText(e, r)))),
   panelLine('tradeHigh', (e, r) => (r.status === 'uncharted' ? one(tradeText(e, r)) : null)),
+  {
+    name: 'discoveries counts',
+    screenType: 'discoveries',
+    cut: (shot) => {
+      const layout = shot.discoveries();
+      return layout && { box: layout.counts, mode: DISCOVERIES_TEXT, runGap: COUNTS_RUN_GAP };
+    },
+    texts: (e) => (typeof e.planets === 'number' && typeof e.moons === 'number' ? [countsText(e.planets, e.moons)] : null),
+  },
+  {
+    name: 'discoveries system',
+    screenType: 'discoveries',
+    cut: (shot) => {
+      const row = shot.discoveries()?.system;
+      return row && !row.scrolling ? { box: row.box, mode: DISCOVERIES_TEXT } : null;
+    },
+    texts: (e) => one(e.name),
+  },
+  ...Array.from({ length: BODY_ROWS }, (_, i): LineKind => ({
+    name: `discoveries body ${i}`,
+    screenType: 'discoveries',
+    cut: (shot) => {
+      const row = shot.discoveries()?.bodies[i];
+      return row && !row.scrolling ? { box: row.box, mode: DISCOVERIES_TEXT } : null;
+    },
+    texts: (e, _r, shot) => one(bodyNames(e, shot.discoveries()?.bodies.map((b) => b.kind) ?? null)?.[i]),
+  })),
 ];
 
 const without = <T>(list: readonly T[], value: unknown) => list.filter((v) => v !== value);
@@ -171,6 +227,19 @@ const panelField = (field: keyof PanelReading, extra: Partial<Field> = {}): Fiel
   field,
   read: (lines) => readPanel(panelOf(lines))[field] ?? null,
   ...extra,
+});
+
+/** The discoveries page's lines under the names `readDiscoveries()` takes. */
+const discoveriesOf = (lines: Lines, kinds: (BodyKind | null)[] | null): DiscoveriesReading => readDiscoveries({
+  counts: lines['discoveries counts'] ?? null,
+  system: lines['discoveries system'] ?? null,
+  bodies: kinds && kinds.map((kind, i) => ({ kind, line: lines[`discoveries body ${i}`] ?? null })),
+});
+const discoveriesField = (field: keyof DiscoveriesReading): Field => ({
+  name: `discoveries ${field}`,
+  screenType: 'discoveries',
+  field,
+  read: (lines, kinds) => discoveriesOf(lines, kinds)[field] ?? null,
 });
 
 const FIELDS: Field[] = [
@@ -230,12 +299,25 @@ const FIELDS: Field[] = [
     list: CONFLICT_LEVELS,
     readUnknown: (l, v) => l['panel conflict'] ? readList(l['panel conflict'], listEntries(without(CONFLICT_LEVELS, v))) : null,
   }),
+  discoveriesField('name'),
+  discoveriesField('planets'),
+  discoveriesField('moons'),
+  discoveriesField('planetNames'),
+  discoveriesField('moonNames'),
 ];
 
 interface Sample { system: string; label: number; features: Float32Array }
 
 const byCode = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0); // Code units: the same order in every locale.
-interface Example { system: string; path: string; screenType: string; entry: Entry; lines: Record<string, Line | null> }
+interface Example {
+  system: string;
+  path: string;
+  screenType: string;
+  entry: Entry;
+  lines: Record<string, Line | null>;
+  /** The discoveries page's planet and moon rows, by their icons. */
+  kinds: (BodyKind | null)[] | null;
+}
 
 async function main(): Promise<void> {
   const { values } = parseArgs({ options: { corpus: { type: 'string', default: 'corpus' } } });
@@ -266,15 +348,16 @@ async function main(): Promise<void> {
       strip: memo(() => glyphStrip(image)),
       icon: memo(() => galaxyIcon(image)),
       rule: memo(() => findPanelRule(image)),
+      discoveries: memo(() => discoveriesLayout(image)),
     };
     const lines: Record<string, Line | null> = {};
     for (const kind of LINES.filter((l) => l.screenType === shot.screenType)) {
       const cut = kind.cut(context);
-      lines[kind.name] = cut && segmentLine(image, cut.box, uiScale(image), cut.mode);
-      const texts = cut && kind.texts(entry, file.system);
+      lines[kind.name] = cut && segmentLine(image, cut.box, uiScale(image), cut.mode, cut.runGap);
+      const texts = cut && kind.texts(entry, file.system, context);
       if (!cut || !texts) continue;
       for (const scale of SCALES) {
-        const line = scaledLine(image, cut.box, scale, cut.mode);
+        const line = scaledLine(image, cut.box, scale, cut.mode, cut.runGap);
         for (const text of texts) {
           const found = line && labelLine(line, text.replace(/ /g, '').length);
           if (found) {
@@ -284,7 +367,8 @@ async function main(): Promise<void> {
         }
       }
     }
-    examples.push({ system, path: shot.path, screenType: shot.screenType, entry, lines });
+    const kinds = shot.screenType === 'discoveries' ? context.discoveries()?.bodies.map((b) => b.kind) ?? null : null;
+    examples.push({ system, path: shot.path, screenType: shot.screenType, entry, lines, kinds });
   }
   const charset = [...new Set(labelled.flatMap((l) => [...l.text]))].sort(byCode).join('') + PAIR;
   const samples: Sample[] = labelled.flatMap(({ system, text, pictures, pairs }) => [
@@ -311,21 +395,26 @@ async function main(): Promise<void> {
     const model = models[f];
     for (const e of examples.filter((x) => fold.get(x.system) === f)) {
       const lines: Lines = Object.fromEntries(Object.entries(e.lines).map(([k, l]) => [k, l && l.glyphs.length ? classifyLine(model, l) : null]));
+      // A field the screenshot hides (`unreadable`) must not be read either.
+      for (const field of FIELDS.filter((x) => x.screenType === e.screenType && (e.entry.unreadable ?? []).includes(x.field))) {
+        const reading = field.read(lines, e.kinds);
+        if (reading) wrongs.push(`  read where hidden: ${e.path} ${field.field} read ${JSON.stringify(reading.value)} (${reading.status})`);
+      }
       for (const field of FIELDS.filter((x) => x.screenType === e.screenType && e.entry[x.field] !== undefined)) {
         const value = e.entry[field.field];
         const c = counts.get(field.name) ?? { confirmed: 0, read: 0, missing: 0, wrong: 0 };
         counts.set(field.name, c);
-        const reading = field.read(lines);
+        const reading = field.read(lines, e.kinds);
         const unknown = field.readUnknown?.(lines, value);
         if (unknown) {
           unknowns += 1;
           wrongs.push(`  read without its value in the list: ${e.path} ${field.field} ${String(value)} read ${String(unknown.value)} (${unknown.status})`);
         }
-        if (process.env.TRAIN_DEBUG && !reading) process.stdout.write(`  missing: ${e.path} ${field.field} ${String(value)}\n`);
+        if (process.env.TRAIN_DEBUG && !reading) process.stdout.write(`  missing: ${e.path} ${field.field} ${JSON.stringify(value)}\n`);
         if (!reading) c.missing += 1;
-        else if (reading.value !== value) {
+        else if (JSON.stringify(reading.value) !== JSON.stringify(value)) {
           c.wrong += 1;
-          wrongs.push(`  wrong: ${e.path} ${field.field} ${String(value)} read ${String(reading.value)} (${reading.status})`);
+          wrongs.push(`  wrong: ${e.path} ${field.field} ${JSON.stringify(value)} read ${JSON.stringify(reading.value)} (${reading.status})`);
         } else c[reading.status] += 1;
       }
     }
@@ -410,9 +499,9 @@ function labelLine(line: Line, count: number): ReturnType<typeof characters> {
 }
 
 /** The line cut from a copy of the screenshot around it shrunk by `scale` (1: the screenshot itself). */
-function scaledLine(image: RgbaImage, box: Box, scale: number, mode: GrayMode): Line | null {
+function scaledLine(image: RgbaImage, box: Box, scale: number, mode: GrayMode, runGap?: number): Line | null {
   const u = uiScale(image);
-  if (scale === 1) return segmentLine(image, box, u, mode);
+  if (scale === 1) return segmentLine(image, box, u, mode, runGap);
   const pad = Math.round(16 * u);
   const x0 = Math.max(0, Math.floor(box.x0) - pad);
   const y0 = Math.max(0, Math.floor(box.y0) - pad);
@@ -433,7 +522,7 @@ function scaledLine(image: RgbaImage, box: Box, scale: number, mode: GrayMode): 
   const sx = width / part.width;
   const sy = height / part.height;
   const scaled = { x0: (box.x0 - x0) * sx, y0: (box.y0 - y0) * sy, x1: (box.x1 - x0) * sx, y1: (box.y1 - y0) * sy };
-  return segmentLine(small, { x0: Math.floor(scaled.x0), y0: Math.floor(scaled.y0), x1: Math.ceil(scaled.x1), y1: Math.ceil(scaled.y1) }, u * scale, mode);
+  return segmentLine(small, { x0: Math.floor(scaled.x0), y0: Math.floor(scaled.y0), x1: Math.ceil(scaled.x1), y1: Math.ceil(scaled.y1) }, u * scale, mode, runGap);
 }
 
 /** A seeded generator (mulberry32), so training gives the same weights every time. */

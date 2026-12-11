@@ -1,10 +1,10 @@
 {
   "corpusCommit": "cdf9780a462166fad477ede608d3d12ae56e6d4a",
   "fillRate": {
-    "pc-1920x1080": 0.669154,
-    "pc-1920x1200": 0.548523,
-    "pc-2560x1440": 0.408759,
-    "xbox-1920x1080": 0.494949
+    "pc-1920x1080": 0.666667,
+    "pc-1920x1200": 0.624473,
+    "pc-2560x1440": 0.582377,
+    "xbox-1920x1080": 0.535354
   },
   "screenshots": {
     "eissentam/agt-osukagoy-etf/analysis-visor-1.png": {
@@ -14,8 +14,12 @@
     },
     "eissentam/agt-osukagoy-etf/discoveries-1.png": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "planets"
+      ],
+      "filled": [
+        "planets"
+      ]
     },
     "eissentam/agt-osukagoy-etf/galaxy-map-1.png": {
       "type": "correct",
@@ -64,8 +68,14 @@
     },
     "eissentam/anonom-ahik-xiv/discoveries-1.png": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "eissentam/anonom-ahik-xiv/galaxy-map-1.png": {
       "type": "correct",
@@ -78,6 +88,7 @@
         "economy",
         "galaxy",
         "sellPercent",
+        "stellarClass",
         "water",
         "wealth"
       ],
@@ -90,6 +101,7 @@
         "economy",
         "galaxy",
         "sellPercent",
+        "stellarClass",
         "water",
         "wealth"
       ]
@@ -112,8 +124,12 @@
     },
     "eissentam/derbent-mon/discoveries-1.png": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "planets"
+      ],
+      "filled": [
+        "planets"
+      ]
     },
     "eissentam/derbent-mon/galaxy-map-1.png": {
       "type": "correct",
@@ -161,8 +177,14 @@
     },
     "eissentam/kazumio-wuh/discoveries-1.png": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "eissentam/kazumio-wuh/galaxy-map-1.png": {
       "type": "correct",
@@ -174,6 +196,7 @@
         "economy",
         "galaxy",
         "selected",
+        "stellarClass",
         "water",
         "wealth"
       ],
@@ -185,6 +208,7 @@
         "economy",
         "galaxy",
         "selected",
+        "stellarClass",
         "water",
         "wealth"
       ]
@@ -207,8 +231,14 @@
     },
     "eissentam/ledaniv/discoveries-1.png": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "eissentam/ledaniv/galaxy-map-1.png": {
       "type": "correct",
@@ -262,30 +292,34 @@
     },
     "eissentam/libiro/discoveries-1.png": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "eissentam/libiro/galaxy-map-1.png": {
       "type": "correct",
       "correct": [
-        "buyPercent",
         "coreDistanceLy",
         "dissonant",
         "dominantLifeform",
         "economy",
         "selected",
-        "sellPercent",
+        "stellarClass",
         "water",
         "wealth"
       ],
       "filled": [
-        "buyPercent",
         "coreDistanceLy",
         "dissonant",
         "dominantLifeform",
         "economy",
         "selected",
-        "sellPercent",
+        "stellarClass",
         "water",
         "wealth"
       ]
@@ -319,8 +353,12 @@
     },
     "eissentam/liniation/discoveries-1.png": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons"
+      ],
+      "filled": [
+        "moons"
+      ]
     },
     "eissentam/liniation/galaxy-map-1.png": {
       "type": "correct",
@@ -368,8 +406,14 @@
     },
     "eissentam/medneu/discoveries-1.png": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "eissentam/medneu/galaxy-map-1.png": {
       "type": "correct",
@@ -380,7 +424,6 @@
         "dissonant",
         "economy",
         "selected",
-        "sellPercent",
         "stellarClass",
         "water",
         "wealth"
@@ -392,7 +435,6 @@
         "dissonant",
         "economy",
         "selected",
-        "sellPercent",
         "stellarClass",
         "water",
         "wealth"
@@ -427,8 +469,12 @@
     },
     "eissentam/michiz/discoveries-1.png": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "planets"
+      ],
+      "filled": [
+        "planets"
+      ]
     },
     "eissentam/michiz/galaxy-map-1.png": {
       "type": "correct",
@@ -471,8 +517,14 @@
     },
     "eissentam/oakehar-jer/discoveries-1.png": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "eissentam/oakehar-jer/galaxy-map-1.png": {
       "type": "correct",
@@ -486,7 +538,6 @@
         "galaxy",
         "selected",
         "sellPercent",
-        "stellarClass",
         "water",
         "wealth"
       ],
@@ -500,7 +551,6 @@
         "galaxy",
         "selected",
         "sellPercent",
-        "stellarClass",
         "water",
         "wealth"
       ]
@@ -523,8 +573,12 @@
     },
     "eissentam/rogozh-oku/discoveries-1.png": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons"
+      ],
+      "filled": [
+        "moons"
+      ]
     },
     "eissentam/rogozh-oku/galaxy-map-1.png": {
       "type": "correct",
@@ -576,8 +630,14 @@
     },
     "eissentam/satsus-ix/discoveries-1.png": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "eissentam/satsus-ix/photo-mode-1.png": {
       "type": "correct",
@@ -597,8 +657,14 @@
     },
     "eissentam/sukihamur-ii/discoveries-1.png": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "eissentam/sukihamur-ii/galaxy-map-1.png": {
       "type": "correct",
@@ -645,8 +711,12 @@
     },
     "eissentam/tiemengc/discoveries-1.png": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons"
+      ],
+      "filled": [
+        "moons"
+      ]
     },
     "eissentam/tiemengc/galaxy-map-1.png": {
       "type": "correct",
@@ -658,7 +728,6 @@
         "dominantLifeform",
         "economy",
         "selected",
-        "sellPercent",
         "stellarClass",
         "water",
         "wealth"
@@ -671,7 +740,6 @@
         "dominantLifeform",
         "economy",
         "selected",
-        "sellPercent",
         "stellarClass",
         "water",
         "wealth"
@@ -706,8 +774,12 @@
     },
     "eissentam/toyevsk-detas/discoveries-1.png": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons"
+      ],
+      "filled": [
+        "moons"
+      ]
     },
     "eissentam/toyevsk-detas/galaxy-map-1.png": {
       "type": "correct",
@@ -753,8 +825,14 @@
     },
     "eissentam/uefuku/discoveries-1.png": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "eissentam/uefuku/galaxy-map-1.png": {
       "type": "correct",
@@ -814,8 +892,14 @@
     },
     "eissentam/ushino-ebig-vi/discoveries-1.png": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "eissentam/ushino-ebig-vi/galaxy-map-1.png": {
       "type": "correct",
@@ -827,7 +911,6 @@
         "dominantLifeform",
         "economy",
         "galaxy",
-        "selected",
         "sellPercent",
         "water",
         "wealth"
@@ -840,7 +923,6 @@
         "dominantLifeform",
         "economy",
         "galaxy",
-        "selected",
         "sellPercent",
         "water",
         "wealth"
@@ -864,8 +946,12 @@
     },
     "eissentam/usmotr/discoveries-1.png": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons"
+      ],
+      "filled": [
+        "moons"
+      ]
     },
     "eissentam/usmotr/galaxy-map-1.png": {
       "type": "correct",
@@ -876,9 +962,8 @@
         "dominantLifeform",
         "economy",
         "selected",
-        "sellPercent",
-        "water",
-        "wealth"
+        "stellarClass",
+        "water"
       ],
       "filled": [
         "conflict",
@@ -887,9 +972,8 @@
         "dominantLifeform",
         "economy",
         "selected",
-        "sellPercent",
-        "water",
-        "wealth"
+        "stellarClass",
+        "water"
       ]
     },
     "eissentam/usmotr/photo-mode-1.png": {
@@ -921,8 +1005,14 @@
     },
     "eissentam/vinymitas/discoveries-1.png": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "eissentam/vinymitas/galaxy-map-1.png": {
       "type": "correct",
@@ -957,15 +1047,19 @@
     },
     "eissentam/zumishima/discoveries-1.png": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "eissentam/zumishima/galaxy-map-1.png": {
       "type": "correct",
       "correct": [
-        "buyPercent",
         "conflict",
-        "coreDistanceLy",
         "dissonant",
         "dominantLifeform",
         "economy",
@@ -977,9 +1071,7 @@
         "wealth"
       ],
       "filled": [
-        "buyPercent",
         "conflict",
-        "coreDistanceLy",
         "dissonant",
         "dominantLifeform",
         "economy",
@@ -1020,13 +1112,25 @@
     },
     "hyades/agt-admini-ogdon-htf/discoveries-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "hyades/agt-admini-ogdon-htf/discoveries-2.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "hyades/agt-admini-ogdon-htf/exploration-guide-1.jpg": {
       "type": "correct",
@@ -1083,13 +1187,25 @@
     },
     "hyades/agt-ahtima-xviii-htf/discoveries-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "hyades/agt-ahtima-xviii-htf/discoveries-2.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "hyades/agt-ahtima-xviii-htf/exploration-guide-1.jpg": {
       "type": "correct",
@@ -1106,7 +1222,7 @@
         "economy",
         "galaxy",
         "selected",
-        "sellPercent",
+        "stellarClass",
         "water",
         "wealth"
       ],
@@ -1118,7 +1234,7 @@
         "economy",
         "galaxy",
         "selected",
-        "sellPercent",
+        "stellarClass",
         "water",
         "wealth"
       ]
@@ -1150,13 +1266,23 @@
     },
     "hyades/agt-almgaen-htf/discoveries-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "name",
+        "planets"
+      ],
+      "filled": [
+        "name",
+        "planets"
+      ]
     },
     "hyades/agt-almgaen-htf/discoveries-2.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "planets"
+      ],
+      "filled": [
+        "planets"
+      ]
     },
     "hyades/agt-almgaen-htf/exploration-guide-1.jpg": {
       "type": "correct",
@@ -1205,13 +1331,27 @@
     },
     "hyades/agt-amramf-htf/discoveries-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "name",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "name",
+        "planets"
+      ]
     },
     "hyades/agt-amramf-htf/discoveries-2.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "hyades/agt-amramf-htf/exploration-guide-1.jpg": {
       "type": "correct",
@@ -1227,6 +1367,7 @@
         "galaxy",
         "selected",
         "sellPercent",
+        "stellarClass",
         "water"
       ],
       "filled": [
@@ -1236,6 +1377,7 @@
         "galaxy",
         "selected",
         "sellPercent",
+        "stellarClass",
         "water"
       ]
     },
@@ -1266,13 +1408,27 @@
     },
     "hyades/agt-ankanes-htf/discoveries-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "name",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "name",
+        "planets"
+      ]
     },
     "hyades/agt-ankanes-htf/discoveries-2.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "hyades/agt-ankanes-htf/exploration-guide-1.jpg": {
       "type": "correct",
@@ -1290,6 +1446,7 @@
         "economy",
         "galaxy",
         "selected",
+        "stellarClass",
         "water",
         "wealth"
       ],
@@ -1302,6 +1459,7 @@
         "economy",
         "galaxy",
         "selected",
+        "stellarClass",
         "water",
         "wealth"
       ]
@@ -1333,18 +1491,24 @@
     },
     "hyades/agt-ardveist-htf/discoveries-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "planets"
+      ],
+      "filled": [
+        "planets"
+      ]
     },
     "hyades/agt-ardveist-htf/galaxy-map-6.jpg": {
       "type": "correct",
       "correct": [
         "coreDistanceLy",
-        "galaxy"
+        "galaxy",
+        "selected"
       ],
       "filled": [
         "coreDistanceLy",
-        "galaxy"
+        "galaxy",
+        "selected"
       ]
     },
     "hyades/agt-ardveist-htf/photo-mode-1.jpg": {
@@ -1374,13 +1538,27 @@
     },
     "hyades/agt-aruppl-htf/discoveries-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "name",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "name",
+        "planets"
+      ]
     },
     "hyades/agt-aruppl-htf/discoveries-2.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "hyades/agt-aruppl-htf/exploration-guide-1.jpg": {
       "type": "correct",
@@ -1397,6 +1575,7 @@
         "galaxy",
         "selected",
         "sellPercent",
+        "stellarClass",
         "water",
         "wealth"
       ],
@@ -1408,6 +1587,7 @@
         "galaxy",
         "selected",
         "sellPercent",
+        "stellarClass",
         "water",
         "wealth"
       ]
@@ -1439,13 +1619,25 @@
     },
     "hyades/agt-bevais-phantom-i-htf/discoveries-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "hyades/agt-bevais-phantom-i-htf/discoveries-2.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "hyades/agt-bevais-phantom-i-htf/exploration-guide-1.jpg": {
       "type": "correct",
@@ -1479,13 +1671,27 @@
     },
     "hyades/agt-bevais-phantom-ii-htf/discoveries-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "name",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "name",
+        "planets"
+      ]
     },
     "hyades/agt-bevais-phantom-ii-htf/discoveries-2.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "hyades/agt-bevais-phantom-ii-htf/exploration-guide-1.jpg": {
       "type": "correct",
@@ -1519,13 +1725,25 @@
     },
     "hyades/agt-bevais-phantom-iii-htf/discoveries-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "hyades/agt-bevais-phantom-iii-htf/discoveries-2.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "hyades/agt-bevais-phantom-iii-htf/exploration-guide-1.jpg": {
       "type": "correct",
@@ -1559,13 +1777,25 @@
     },
     "hyades/agt-bevais-phantom-iv-htf/discoveries-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "hyades/agt-bevais-phantom-iv-htf/discoveries-2.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "hyades/agt-bevais-phantom-iv-htf/exploration-guide-1.jpg": {
       "type": "correct",
@@ -1599,13 +1829,25 @@
     },
     "hyades/agt-biogra-idutg-xiv-htf/discoveries-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "hyades/agt-biogra-idutg-xiv-htf/discoveries-2.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "hyades/agt-biogra-idutg-xiv-htf/exploration-guide-1.jpg": {
       "type": "correct",
@@ -1617,23 +1859,19 @@
       "correct": [
         "conflict",
         "coreDistanceLy",
-        "dissonant",
         "dominantLifeform",
         "economy",
         "galaxy",
         "sellPercent",
-        "water",
         "wealth"
       ],
       "filled": [
         "conflict",
         "coreDistanceLy",
-        "dissonant",
         "dominantLifeform",
         "economy",
         "galaxy",
         "sellPercent",
-        "water",
         "wealth"
       ]
     },
@@ -1664,13 +1902,27 @@
     },
     "hyades/agt-brordu-htf/discoveries-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "name",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "name",
+        "planets"
+      ]
     },
     "hyades/agt-brordu-htf/discoveries-2.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "hyades/agt-brordu-htf/exploration-guide-1.jpg": {
       "type": "correct",
@@ -1687,6 +1939,7 @@
         "galaxy",
         "selected",
         "sellPercent",
+        "stellarClass",
         "water",
         "wealth"
       ],
@@ -1698,6 +1951,7 @@
         "galaxy",
         "selected",
         "sellPercent",
+        "stellarClass",
         "water",
         "wealth"
       ]
@@ -1729,8 +1983,16 @@
     },
     "hyades/agt-cherle-htf/discoveries-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "name",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "name",
+        "planets"
+      ]
     },
     "hyades/agt-cherle-htf/discoveries-2.jpg": {
       "type": "correct",
@@ -1752,6 +2014,7 @@
         "economy",
         "galaxy",
         "selected",
+        "stellarClass",
         "water",
         "wealth"
       ],
@@ -1763,6 +2026,7 @@
         "economy",
         "galaxy",
         "selected",
+        "stellarClass",
         "water",
         "wealth"
       ]
@@ -1794,13 +2058,27 @@
     },
     "hyades/agt-dadrafh-hexam-htf/discoveries-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "name",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "name",
+        "planets"
+      ]
     },
     "hyades/agt-dadrafh-hexam-htf/discoveries-2.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "hyades/agt-dadrafh-hexam-htf/exploration-guide-1.jpg": {
       "type": "correct",
@@ -1857,13 +2135,27 @@
     },
     "hyades/agt-depotk-htf/discoveries-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "name",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "name",
+        "planets"
+      ]
     },
     "hyades/agt-depotk-htf/discoveries-2.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "hyades/agt-depotk-htf/exploration-guide-1.jpg": {
       "type": "correct",
@@ -1876,18 +2168,22 @@
         "conflict",
         "coreDistanceLy",
         "dissonant",
+        "dominantLifeform",
         "economy",
         "galaxy",
         "selected",
+        "stellarClass",
         "water"
       ],
       "filled": [
         "conflict",
         "coreDistanceLy",
         "dissonant",
+        "dominantLifeform",
         "economy",
         "galaxy",
         "selected",
+        "stellarClass",
         "water"
       ]
     },
@@ -1918,13 +2214,25 @@
     },
     "hyades/agt-detagitt-htf/discoveries-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "hyades/agt-detagitt-htf/discoveries-2.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "hyades/agt-detagitt-htf/exploration-guide-1.jpg": {
       "type": "correct",
@@ -1973,13 +2281,21 @@
     },
     "hyades/agt-efordse-viii-htf/discoveries-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "planets"
+      ],
+      "filled": [
+        "planets"
+      ]
     },
     "hyades/agt-efordse-viii-htf/discoveries-2.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "planets"
+      ],
+      "filled": [
+        "planets"
+      ]
     },
     "hyades/agt-efordse-viii-htf/exploration-guide-1.jpg": {
       "type": "correct",
@@ -1992,16 +2308,20 @@
         "conflict",
         "coreDistanceLy",
         "dissonant",
+        "dominantLifeform",
         "economy",
         "galaxy",
+        "stellarClass",
         "water"
       ],
       "filled": [
         "conflict",
         "coreDistanceLy",
         "dissonant",
+        "dominantLifeform",
         "economy",
         "galaxy",
+        "stellarClass",
         "water"
       ]
     },
@@ -2032,13 +2352,27 @@
     },
     "hyades/agt-eltjars-htf/discoveries-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "name",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "name",
+        "planets"
+      ]
     },
     "hyades/agt-eltjars-htf/discoveries-2.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "hyades/agt-eltjars-htf/exploration-guide-1.jpg": {
       "type": "correct",
@@ -2051,6 +2385,7 @@
         "conflict",
         "coreDistanceLy",
         "dissonant",
+        "dominantLifeform",
         "economy",
         "galaxy",
         "selected",
@@ -2061,6 +2396,7 @@
         "conflict",
         "coreDistanceLy",
         "dissonant",
+        "dominantLifeform",
         "economy",
         "galaxy",
         "selected",
@@ -2095,13 +2431,27 @@
     },
     "hyades/agt-emneska-htf/discoveries-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "name",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "name",
+        "planets"
+      ]
     },
     "hyades/agt-emneska-htf/discoveries-2.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "hyades/agt-emneska-htf/exploration-guide-1.jpg": {
       "type": "correct",
@@ -2118,6 +2468,7 @@
         "economy",
         "galaxy",
         "selected",
+        "stellarClass",
         "water",
         "wealth"
       ],
@@ -2129,6 +2480,7 @@
         "economy",
         "galaxy",
         "selected",
+        "stellarClass",
         "water",
         "wealth"
       ]
@@ -2160,13 +2512,25 @@
     },
     "hyades/agt-eoalve-htf/discoveries-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "hyades/agt-eoalve-htf/discoveries-2.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "hyades/agt-eoalve-htf/exploration-guide-1.jpg": {
       "type": "correct",
@@ -2215,13 +2579,25 @@
     },
     "hyades/agt-erjoit-ii-htf/discoveries-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "hyades/agt-erjoit-ii-htf/discoveries-2.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "hyades/agt-erjoit-ii-htf/exploration-guide-1.jpg": {
       "type": "correct",
@@ -2235,8 +2611,10 @@
         "conflict",
         "coreDistanceLy",
         "dissonant",
+        "dominantLifeform",
         "economy",
         "galaxy",
+        "stellarClass",
         "water",
         "wealth"
       ],
@@ -2245,8 +2623,10 @@
         "conflict",
         "coreDistanceLy",
         "dissonant",
+        "dominantLifeform",
         "economy",
         "galaxy",
+        "stellarClass",
         "water",
         "wealth"
       ]
@@ -2278,13 +2658,25 @@
     },
     "hyades/agt-etsfilm-lali-htf/discoveries-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "hyades/agt-etsfilm-lali-htf/discoveries-2.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "hyades/agt-etsfilm-lali-htf/exploration-guide-1.jpg": {
       "type": "correct",
@@ -2301,6 +2693,7 @@
         "economy",
         "galaxy",
         "selected",
+        "stellarClass",
         "water"
       ],
       "filled": [
@@ -2311,6 +2704,7 @@
         "economy",
         "galaxy",
         "selected",
+        "stellarClass",
         "water"
       ]
     },
@@ -2341,13 +2735,23 @@
     },
     "hyades/agt-eyrinegsba-htf/discoveries-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "planets"
+      ],
+      "filled": [
+        "planets"
+      ]
     },
     "hyades/agt-eyrinegsba-htf/discoveries-2.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "hyades/agt-eyrinegsba-htf/exploration-guide-1.jpg": {
       "type": "correct",
@@ -2362,6 +2766,7 @@
         "dissonant",
         "dominantLifeform",
         "galaxy",
+        "stellarClass",
         "water"
       ],
       "filled": [
@@ -2370,6 +2775,7 @@
         "dissonant",
         "dominantLifeform",
         "galaxy",
+        "stellarClass",
         "water"
       ]
     },
@@ -2400,13 +2806,25 @@
     },
     "hyades/agt-fugtni-cuoma-htf/discoveries-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "hyades/agt-fugtni-cuoma-htf/discoveries-2.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "hyades/agt-fugtni-cuoma-htf/exploration-guide-1.jpg": {
       "type": "correct",
@@ -2461,13 +2879,25 @@
     },
     "hyades/agt-gafjarm-qita-xvi-htf/discoveries-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "hyades/agt-gafjarm-qita-xvi-htf/discoveries-2.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "hyades/agt-gafjarm-qita-xvi-htf/exploration-guide-1.jpg": {
       "type": "correct",
@@ -2483,9 +2913,7 @@
         "dominantLifeform",
         "economy",
         "galaxy",
-        "sellPercent",
-        "water",
-        "wealth"
+        "water"
       ],
       "filled": [
         "conflict",
@@ -2494,9 +2922,7 @@
         "dominantLifeform",
         "economy",
         "galaxy",
-        "sellPercent",
-        "water",
-        "wealth"
+        "water"
       ]
     },
     "hyades/agt-gafjarm-qita-xvi-htf/photo-mode-1.jpg": {
@@ -2526,13 +2952,25 @@
     },
     "hyades/agt-geyrafhe-vii-htf/discoveries-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "hyades/agt-geyrafhe-vii-htf/discoveries-2.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "hyades/agt-geyrafhe-vii-htf/exploration-guide-1.jpg": {
       "type": "correct",
@@ -2546,6 +2984,7 @@
         "conflict",
         "coreDistanceLy",
         "dissonant",
+        "dominantLifeform",
         "economy",
         "selected",
         "sellPercent",
@@ -2558,6 +2997,7 @@
         "conflict",
         "coreDistanceLy",
         "dissonant",
+        "dominantLifeform",
         "economy",
         "selected",
         "sellPercent",
@@ -2593,13 +3033,25 @@
     },
     "hyades/agt-griptu-ino-htf/discoveries-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "hyades/agt-griptu-ino-htf/discoveries-2.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "hyades/agt-griptu-ino-htf/exploration-guide-1.jpg": {
       "type": "correct",
@@ -2660,13 +3112,25 @@
     },
     "hyades/agt-ifiche-htf/discoveries-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "hyades/agt-ifiche-htf/discoveries-2.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "hyades/agt-ifiche-htf/exploration-guide-1.jpg": {
       "type": "correct",
@@ -2719,13 +3183,21 @@
     },
     "hyades/agt-invenina-htf/discoveries-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "planets"
+      ],
+      "filled": [
+        "planets"
+      ]
     },
     "hyades/agt-invenina-htf/discoveries-2.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "planets"
+      ],
+      "filled": [
+        "planets"
+      ]
     },
     "hyades/agt-invenina-htf/exploration-guide-1.jpg": {
       "type": "correct",
@@ -2739,6 +3211,7 @@
         "dissonant",
         "dominantLifeform",
         "selected",
+        "stellarClass",
         "water"
       ],
       "filled": [
@@ -2746,6 +3219,7 @@
         "dissonant",
         "dominantLifeform",
         "selected",
+        "stellarClass",
         "water"
       ]
     },
@@ -2776,13 +3250,25 @@
     },
     "hyades/agt-irbunike-htf/discoveries-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "hyades/agt-irbunike-htf/discoveries-2.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "hyades/agt-irbunike-htf/exploration-guide-1.jpg": {
       "type": "correct",
@@ -2797,7 +3283,6 @@
         "dissonant",
         "dominantLifeform",
         "economy",
-        "galaxy",
         "stellarClass",
         "water",
         "wealth"
@@ -2808,7 +3293,6 @@
         "dissonant",
         "dominantLifeform",
         "economy",
-        "galaxy",
         "stellarClass",
         "water",
         "wealth"
@@ -2841,13 +3325,23 @@
     },
     "hyades/agt-isuellion-htf/discoveries-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "planets"
+      ],
+      "filled": [
+        "planets"
+      ]
     },
     "hyades/agt-isuellion-htf/discoveries-2.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "hyades/agt-isuellion-htf/exploration-guide-1.jpg": {
       "type": "correct",
@@ -2863,6 +3357,7 @@
         "dominantLifeform",
         "economy",
         "selected",
+        "stellarClass",
         "water",
         "wealth"
       ],
@@ -2873,6 +3368,7 @@
         "dominantLifeform",
         "economy",
         "selected",
+        "stellarClass",
         "water",
         "wealth"
       ]
@@ -2904,13 +3400,25 @@
     },
     "hyades/agt-iuskopi-htf/discoveries-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "hyades/agt-iuskopi-htf/discoveries-2.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "hyades/agt-iuskopi-htf/exploration-guide-1.jpg": {
       "type": "correct",
@@ -2969,13 +3477,25 @@
     },
     "hyades/agt-ivelis-htf/discoveries-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "hyades/agt-ivelis-htf/discoveries-2.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "hyades/agt-ivelis-htf/exploration-guide-1.jpg": {
       "type": "correct",
@@ -3030,13 +3550,21 @@
     },
     "hyades/agt-ivredsfij-htf/discoveries-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "planets"
+      ],
+      "filled": [
+        "planets"
+      ]
     },
     "hyades/agt-ivredsfij-htf/discoveries-2.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "planets"
+      ],
+      "filled": [
+        "planets"
+      ]
     },
     "hyades/agt-ivredsfij-htf/exploration-guide-1.jpg": {
       "type": "correct",
@@ -3095,13 +3623,25 @@
     },
     "hyades/agt-kojumig-htf/discoveries-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "hyades/agt-kojumig-htf/discoveries-2.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "hyades/agt-kojumig-htf/exploration-guide-1.jpg": {
       "type": "correct",
@@ -3117,6 +3657,7 @@
         "dominantLifeform",
         "galaxy",
         "selected",
+        "stellarClass",
         "water"
       ],
       "filled": [
@@ -3126,6 +3667,7 @@
         "dominantLifeform",
         "galaxy",
         "selected",
+        "stellarClass",
         "water"
       ]
     },
@@ -3156,13 +3698,21 @@
     },
     "hyades/agt-kukopiol-htf/discoveries-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "planets"
+      ],
+      "filled": [
+        "planets"
+      ]
     },
     "hyades/agt-kukopiol-htf/discoveries-2.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "planets"
+      ],
+      "filled": [
+        "planets"
+      ]
     },
     "hyades/agt-kukopiol-htf/exploration-guide-1.jpg": {
       "type": "correct",
@@ -3219,13 +3769,25 @@
     },
     "hyades/agt-lelinnvo-v-htf/discoveries-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "hyades/agt-lelinnvo-v-htf/discoveries-2.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "hyades/agt-lelinnvo-v-htf/exploration-guide-1.jpg": {
       "type": "correct",
@@ -3243,6 +3805,7 @@
         "economy",
         "galaxy",
         "selected",
+        "stellarClass",
         "water",
         "wealth"
       ],
@@ -3255,6 +3818,7 @@
         "economy",
         "galaxy",
         "selected",
+        "stellarClass",
         "water",
         "wealth"
       ]
@@ -3286,13 +3850,25 @@
     },
     "hyades/agt-lofalds-anka-htf/discoveries-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "hyades/agt-lofalds-anka-htf/discoveries-2.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "hyades/agt-lofalds-anka-htf/exploration-guide-1.jpg": {
       "type": "correct",
@@ -3309,6 +3885,7 @@
         "economy",
         "galaxy",
         "selected",
+        "stellarClass",
         "water",
         "wealth"
       ],
@@ -3320,6 +3897,7 @@
         "economy",
         "galaxy",
         "selected",
+        "stellarClass",
         "water",
         "wealth"
       ]
@@ -3351,13 +3929,25 @@
     },
     "hyades/agt-lufossif-htf/discoveries-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "hyades/agt-lufossif-htf/discoveries-2.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "hyades/agt-lufossif-htf/exploration-guide-1.jpg": {
       "type": "correct",
@@ -3373,7 +3963,6 @@
         "dominantLifeform",
         "economy",
         "galaxy",
-        "sellPercent",
         "water",
         "wealth"
       ],
@@ -3384,7 +3973,6 @@
         "dominantLifeform",
         "economy",
         "galaxy",
-        "sellPercent",
         "water",
         "wealth"
       ]
@@ -3416,13 +4004,25 @@
     },
     "hyades/agt-lukert-uktya-htf/discoveries-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "hyades/agt-lukert-uktya-htf/discoveries-2.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "hyades/agt-lukert-uktya-htf/exploration-guide-1.jpg": {
       "type": "correct",
@@ -3487,13 +4087,21 @@
     },
     "hyades/agt-lurodod-vi-htf/discoveries-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "planets"
+      ],
+      "filled": [
+        "planets"
+      ]
     },
     "hyades/agt-lurodod-vi-htf/discoveries-2.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "planets"
+      ],
+      "filled": [
+        "planets"
+      ]
     },
     "hyades/agt-lurodod-vi-htf/exploration-guide-1.jpg": {
       "type": "correct",
@@ -3548,13 +4156,27 @@
     },
     "hyades/agt-marcus-htf/discoveries-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "name",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "name",
+        "planets"
+      ]
     },
     "hyades/agt-marcus-htf/discoveries-2.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "hyades/agt-marcus-htf/exploration-guide-1.jpg": {
       "type": "correct",
@@ -3568,9 +4190,11 @@
         "conflict",
         "coreDistanceLy",
         "dissonant",
+        "dominantLifeform",
         "economy",
         "galaxy",
         "sellPercent",
+        "stellarClass",
         "water",
         "wealth"
       ],
@@ -3579,9 +4203,11 @@
         "conflict",
         "coreDistanceLy",
         "dissonant",
+        "dominantLifeform",
         "economy",
         "galaxy",
         "sellPercent",
+        "stellarClass",
         "water",
         "wealth"
       ]
@@ -3613,13 +4239,25 @@
     },
     "hyades/agt-namoin-htf/discoveries-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "hyades/agt-namoin-htf/discoveries-2.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "hyades/agt-namoin-htf/exploration-guide-1.jpg": {
       "type": "correct",
@@ -3672,13 +4310,21 @@
     },
     "hyades/agt-nedbind-iii-htf/discoveries-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "planets"
+      ],
+      "filled": [
+        "planets"
+      ]
     },
     "hyades/agt-nedbind-iii-htf/discoveries-2.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "planets"
+      ],
+      "filled": [
+        "planets"
+      ]
     },
     "hyades/agt-nedbind-iii-htf/exploration-guide-1.jpg": {
       "type": "correct",
@@ -3737,13 +4383,27 @@
     },
     "hyades/agt-nensep-syott-htf/discoveries-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "name",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "name",
+        "planets"
+      ]
     },
     "hyades/agt-nensep-syott-htf/discoveries-2.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "hyades/agt-nensep-syott-htf/exploration-guide-1.jpg": {
       "type": "correct",
@@ -3804,13 +4464,25 @@
     },
     "hyades/agt-nivolsky-i-htf/discoveries-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "hyades/agt-nivolsky-i-htf/discoveries-2.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "hyades/agt-nivolsky-i-htf/exploration-guide-1.jpg": {
       "type": "correct",
@@ -3820,6 +4492,7 @@
     "hyades/agt-nivolsky-i-htf/galaxy-map-1.jpg": {
       "type": "correct",
       "correct": [
+        "conflict",
         "coreDistanceLy",
         "dissonant",
         "dominantLifeform",
@@ -3827,10 +4500,12 @@
         "galaxy",
         "selected",
         "sellPercent",
+        "stellarClass",
         "water",
         "wealth"
       ],
       "filled": [
+        "conflict",
         "coreDistanceLy",
         "dissonant",
         "dominantLifeform",
@@ -3838,6 +4513,7 @@
         "galaxy",
         "selected",
         "sellPercent",
+        "stellarClass",
         "water",
         "wealth"
       ]
@@ -3869,13 +4545,27 @@
     },
     "hyades/agt-oknuts-htf/discoveries-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "name",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "name",
+        "planets"
+      ]
     },
     "hyades/agt-oknuts-htf/discoveries-2.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "hyades/agt-oknuts-htf/exploration-guide-1.jpg": {
       "type": "correct",
@@ -3924,13 +4614,21 @@
     },
     "hyades/agt-olduda-mozh-htf/discoveries-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "planets"
+      ],
+      "filled": [
+        "planets"
+      ]
     },
     "hyades/agt-olduda-mozh-htf/discoveries-2.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "planets"
+      ],
+      "filled": [
+        "planets"
+      ]
     },
     "hyades/agt-olduda-mozh-htf/exploration-guide-1.jpg": {
       "type": "correct",
@@ -3993,13 +4691,27 @@
     },
     "hyades/agt-oncept-ikeu-xv-htf/discoveries-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "name",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "name",
+        "planets"
+      ]
     },
     "hyades/agt-oncept-ikeu-xv-htf/discoveries-2.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "hyades/agt-oncept-ikeu-xv-htf/exploration-guide-1.jpg": {
       "type": "correct",
@@ -4009,24 +4721,24 @@
     "hyades/agt-oncept-ikeu-xv-htf/galaxy-map-1.jpg": {
       "type": "correct",
       "correct": [
+        "conflict",
         "coreDistanceLy",
         "dissonant",
         "dominantLifeform",
         "economy",
         "galaxy",
         "sellPercent",
-        "stellarClass",
         "water",
         "wealth"
       ],
       "filled": [
+        "conflict",
         "coreDistanceLy",
         "dissonant",
         "dominantLifeform",
         "economy",
         "galaxy",
         "sellPercent",
-        "stellarClass",
         "water",
         "wealth"
       ]
@@ -4058,13 +4770,27 @@
     },
     "hyades/agt-onomgor-gahong-xv-htf/discoveries-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "name",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "name",
+        "planets"
+      ]
     },
     "hyades/agt-onomgor-gahong-xv-htf/discoveries-2.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "hyades/agt-onomgor-gahong-xv-htf/exploration-guide-1.jpg": {
       "type": "correct",
@@ -4080,6 +4806,7 @@
         "dominantLifeform",
         "economy",
         "galaxy",
+        "stellarClass",
         "water",
         "wealth"
       ],
@@ -4090,6 +4817,7 @@
         "dominantLifeform",
         "economy",
         "galaxy",
+        "stellarClass",
         "water",
         "wealth"
       ]
@@ -4121,13 +4849,27 @@
     },
     "hyades/agt-opstusk-ureyr-iii-htf/discoveries-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "name",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "name",
+        "planets"
+      ]
     },
     "hyades/agt-opstusk-ureyr-iii-htf/discoveries-2.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "hyades/agt-opstusk-ureyr-iii-htf/exploration-guide-1.jpg": {
       "type": "correct",
@@ -4186,13 +4928,27 @@
     },
     "hyades/agt-ordnetaar-htf/discoveries-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "name",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "name",
+        "planets"
+      ]
     },
     "hyades/agt-ordnetaar-htf/discoveries-2.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "hyades/agt-ordnetaar-htf/exploration-guide-1.jpg": {
       "type": "correct",
@@ -4210,6 +4966,7 @@
         "galaxy",
         "selected",
         "sellPercent",
+        "stellarClass",
         "water",
         "wealth"
       ],
@@ -4222,6 +4979,7 @@
         "galaxy",
         "selected",
         "sellPercent",
+        "stellarClass",
         "water",
         "wealth"
       ]
@@ -4253,13 +5011,25 @@
     },
     "hyades/agt-peltofn-xviii-htf/discoveries-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "hyades/agt-peltofn-xviii-htf/discoveries-2.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "hyades/agt-peltofn-xviii-htf/exploration-guide-1.jpg": {
       "type": "correct",
@@ -4269,23 +5039,23 @@
     "hyades/agt-peltofn-xviii-htf/galaxy-map-1.jpg": {
       "type": "correct",
       "correct": [
+        "buyPercent",
         "conflict",
         "coreDistanceLy",
         "dominantLifeform",
         "economy",
         "galaxy",
         "selected",
-        "sellPercent",
         "wealth"
       ],
       "filled": [
+        "buyPercent",
         "conflict",
         "coreDistanceLy",
         "dominantLifeform",
         "economy",
         "galaxy",
         "selected",
-        "sellPercent",
         "wealth"
       ]
     },
@@ -4316,13 +5086,27 @@
     },
     "hyades/agt-poppes-deyru-htf/discoveries-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "name",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "name",
+        "planets"
+      ]
     },
     "hyades/agt-poppes-deyru-htf/discoveries-2.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "hyades/agt-poppes-deyru-htf/exploration-guide-1.jpg": {
       "type": "correct",
@@ -4335,6 +5119,7 @@
         "conflict",
         "coreDistanceLy",
         "dissonant",
+        "dominantLifeform",
         "economy",
         "galaxy",
         "selected",
@@ -4345,6 +5130,7 @@
         "conflict",
         "coreDistanceLy",
         "dissonant",
+        "dominantLifeform",
         "economy",
         "galaxy",
         "selected",
@@ -4379,13 +5165,27 @@
     },
     "hyades/agt-prundu-res-htf/discoveries-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "name",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "name",
+        "planets"
+      ]
     },
     "hyades/agt-prundu-res-htf/discoveries-2.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "hyades/agt-prundu-res-htf/exploration-guide-1.jpg": {
       "type": "correct",
@@ -4444,13 +5244,23 @@
     },
     "hyades/agt-radlagfre-htf/discoveries-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "name",
+        "planets"
+      ],
+      "filled": [
+        "name",
+        "planets"
+      ]
     },
     "hyades/agt-radlagfre-htf/discoveries-2.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "planets"
+      ],
+      "filled": [
+        "planets"
+      ]
     },
     "hyades/agt-radlagfre-htf/exploration-guide-1.jpg": {
       "type": "correct",
@@ -4467,6 +5277,7 @@
         "economy",
         "galaxy",
         "selected",
+        "stellarClass",
         "water",
         "wealth"
       ],
@@ -4478,6 +5289,7 @@
         "economy",
         "galaxy",
         "selected",
+        "stellarClass",
         "water",
         "wealth"
       ]
@@ -4509,13 +5321,25 @@
     },
     "hyades/agt-ragkvisni-htf/discoveries-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "hyades/agt-ragkvisni-htf/discoveries-2.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "hyades/agt-ragkvisni-htf/exploration-guide-1.jpg": {
       "type": "correct",
@@ -4532,7 +5356,6 @@
         "economy",
         "galaxy",
         "selected",
-        "sellPercent",
         "water",
         "wealth"
       ],
@@ -4544,7 +5367,6 @@
         "economy",
         "galaxy",
         "selected",
-        "sellPercent",
         "water",
         "wealth"
       ]
@@ -4576,13 +5398,27 @@
     },
     "hyades/agt-raymmer-xii-htf/discoveries-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "name",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "name",
+        "planets"
+      ]
     },
     "hyades/agt-raymmer-xii-htf/discoveries-2.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "hyades/agt-raymmer-xii-htf/exploration-guide-1.jpg": {
       "type": "correct",
@@ -4596,6 +5432,7 @@
         "conflict",
         "coreDistanceLy",
         "dissonant",
+        "dominantLifeform",
         "economy",
         "selected",
         "stellarClass",
@@ -4607,6 +5444,7 @@
         "conflict",
         "coreDistanceLy",
         "dissonant",
+        "dominantLifeform",
         "economy",
         "selected",
         "stellarClass",
@@ -4641,13 +5479,27 @@
     },
     "hyades/agt-renumme-akk-htf/discoveries-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "name",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "name",
+        "planets"
+      ]
     },
     "hyades/agt-renumme-akk-htf/discoveries-2.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "hyades/agt-renumme-akk-htf/exploration-guide-1.jpg": {
       "type": "correct",
@@ -4659,16 +5511,16 @@
       "correct": [
         "conflict",
         "coreDistanceLy",
-        "dominantLifeform",
         "economy",
-        "galaxy"
+        "galaxy",
+        "wealth"
       ],
       "filled": [
         "conflict",
         "coreDistanceLy",
-        "dominantLifeform",
         "economy",
-        "galaxy"
+        "galaxy",
+        "wealth"
       ]
     },
     "hyades/agt-renumme-akk-htf/photo-mode-1.jpg": {
@@ -4698,13 +5550,25 @@
     },
     "hyades/agt-ridjac-htf/discoveries-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "hyades/agt-ridjac-htf/discoveries-2.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "hyades/agt-ridjac-htf/exploration-guide-1.jpg": {
       "type": "correct",
@@ -4721,6 +5585,7 @@
         "economy",
         "galaxy",
         "selected",
+        "stellarClass",
         "water"
       ],
       "filled": [
@@ -4731,6 +5596,7 @@
         "economy",
         "galaxy",
         "selected",
+        "stellarClass",
         "water"
       ]
     },
@@ -4761,13 +5627,25 @@
     },
     "hyades/agt-rucussion-htf/discoveries-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "hyades/agt-rucussion-htf/discoveries-2.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "hyades/agt-rucussion-htf/exploration-guide-1.jpg": {
       "type": "correct",
@@ -4828,13 +5706,27 @@
     },
     "hyades/agt-sasedde-htf/discoveries-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "name",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "name",
+        "planets"
+      ]
     },
     "hyades/agt-sasedde-htf/discoveries-2.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "hyades/agt-sasedde-htf/exploration-guide-1.jpg": {
       "type": "correct",
@@ -4844,24 +5736,24 @@
     "hyades/agt-sasedde-htf/galaxy-map-1.jpg": {
       "type": "correct",
       "correct": [
+        "conflict",
         "coreDistanceLy",
         "dissonant",
         "dominantLifeform",
         "economy",
         "galaxy",
         "selected",
-        "sellPercent",
         "water",
         "wealth"
       ],
       "filled": [
+        "conflict",
         "coreDistanceLy",
         "dissonant",
         "dominantLifeform",
         "economy",
         "galaxy",
         "selected",
-        "sellPercent",
         "water",
         "wealth"
       ]
@@ -4893,8 +5785,14 @@
     },
     "hyades/agt-skranin-rosa-htf/discoveries-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "hyades/agt-skranin-rosa-htf/discoveries-2.jpg": {
       "type": "correct",
@@ -4962,18 +5860,40 @@
     },
     "hyades/agt-soguma-tok-htf/discoveries-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "name",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "name",
+        "planets"
+      ]
     },
     "hyades/agt-soguma-tok-htf/discoveries-2.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "name",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "name",
+        "planets"
+      ]
     },
     "hyades/agt-soguma-tok-htf/discoveries-3.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "hyades/agt-soguma-tok-htf/exploration-guide-1.jpg": {
       "type": "correct",
@@ -4988,7 +5908,6 @@
         "economy",
         "galaxy",
         "selected",
-        "sellPercent",
         "wealth"
       ],
       "filled": [
@@ -4997,7 +5916,6 @@
         "economy",
         "galaxy",
         "selected",
-        "sellPercent",
         "wealth"
       ]
     },
@@ -5028,13 +5946,35 @@
     },
     "hyades/agt-sosuelt-htf/discoveries-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moonNames",
+        "moons",
+        "name",
+        "planetNames",
+        "planets"
+      ],
+      "filled": [
+        "moonNames",
+        "moons",
+        "name",
+        "planetNames",
+        "planets"
+      ]
     },
     "hyades/agt-sosuelt-htf/discoveries-2.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moonNames",
+        "moons",
+        "planetNames",
+        "planets"
+      ],
+      "filled": [
+        "moonNames",
+        "moons",
+        "planetNames",
+        "planets"
+      ]
     },
     "hyades/agt-sosuelt-htf/exploration-guide-1.jpg": {
       "type": "correct",
@@ -5048,7 +5988,7 @@
         "dissonant",
         "economy",
         "galaxy",
-        "sellPercent",
+        "stellarClass",
         "water",
         "wealth"
       ],
@@ -5057,7 +5997,7 @@
         "dissonant",
         "economy",
         "galaxy",
-        "sellPercent",
+        "stellarClass",
         "water",
         "wealth"
       ]
@@ -5089,13 +6029,27 @@
     },
     "hyades/agt-sugaare-helek-htf/discoveries-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "name",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "name",
+        "planets"
+      ]
     },
     "hyades/agt-sugaare-helek-htf/discoveries-2.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "hyades/agt-sugaare-helek-htf/exploration-guide-1.jpg": {
       "type": "correct",
@@ -5106,6 +6060,7 @@
       "type": "correct",
       "correct": [
         "conflict",
+        "coreDistanceLy",
         "dissonant",
         "economy",
         "galaxy",
@@ -5115,6 +6070,7 @@
       ],
       "filled": [
         "conflict",
+        "coreDistanceLy",
         "dissonant",
         "economy",
         "galaxy",
@@ -5150,13 +6106,27 @@
     },
     "hyades/agt-supprun-htf/discoveries-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "name",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "name",
+        "planets"
+      ]
     },
     "hyades/agt-supprun-htf/discoveries-2.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "hyades/agt-supprun-htf/exploration-guide-1.jpg": {
       "type": "correct",
@@ -5209,13 +6179,27 @@
     },
     "hyades/agt-tamask-htf/discoveries-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "name",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "name",
+        "planets"
+      ]
     },
     "hyades/agt-tamask-htf/discoveries-2.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "hyades/agt-tamask-htf/exploration-guide-1.jpg": {
       "type": "correct",
@@ -5262,13 +6246,27 @@
     },
     "hyades/agt-uobraal-htf/discoveries-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "name",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "name",
+        "planets"
+      ]
     },
     "hyades/agt-uobraal-htf/discoveries-2.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "hyades/agt-uobraal-htf/exploration-guide-1.jpg": {
       "type": "correct",
@@ -5327,13 +6325,23 @@
     },
     "hyades/agt-vejeon-nako-ii-htf/discoveries-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "name",
+        "planets"
+      ],
+      "filled": [
+        "name",
+        "planets"
+      ]
     },
     "hyades/agt-vejeon-nako-ii-htf/discoveries-2.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "planets"
+      ],
+      "filled": [
+        "planets"
+      ]
     },
     "hyades/agt-vejeon-nako-ii-htf/exploration-guide-1.jpg": {
       "type": "correct",
@@ -5349,7 +6357,7 @@
         "dominantLifeform",
         "economy",
         "galaxy",
-        "sellPercent",
+        "stellarClass",
         "water",
         "wealth"
       ],
@@ -5360,7 +6368,7 @@
         "dominantLifeform",
         "economy",
         "galaxy",
-        "sellPercent",
+        "stellarClass",
         "water",
         "wealth"
       ]
@@ -5392,13 +6400,25 @@
     },
     "hyades/agt-vofaldu-dim-vi-htf/discoveries-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "hyades/agt-vofaldu-dim-vi-htf/discoveries-2.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "hyades/agt-vofaldu-dim-vi-htf/exploration-guide-1.jpg": {
       "type": "correct",
@@ -5411,9 +6431,11 @@
         "conflict",
         "coreDistanceLy",
         "dissonant",
+        "dominantLifeform",
         "economy",
         "galaxy",
         "sellPercent",
+        "stellarClass",
         "water",
         "wealth"
       ],
@@ -5421,9 +6443,11 @@
         "conflict",
         "coreDistanceLy",
         "dissonant",
+        "dominantLifeform",
         "economy",
         "galaxy",
         "sellPercent",
+        "stellarClass",
         "water",
         "wealth"
       ]
@@ -5455,13 +6479,27 @@
     },
     "hyades/agt-vudokum-ribh-htf/discoveries-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "name",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "name",
+        "planets"
+      ]
     },
     "hyades/agt-vudokum-ribh-htf/discoveries-2.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "moons",
+        "planets"
+      ],
+      "filled": [
+        "moons",
+        "planets"
+      ]
     },
     "hyades/agt-vudokum-ribh-htf/exploration-guide-1.jpg": {
       "type": "correct",
@@ -5474,12 +6512,14 @@
         "coreDistanceLy",
         "dissonant",
         "galaxy",
+        "stellarClass",
         "water"
       ],
       "filled": [
         "coreDistanceLy",
         "dissonant",
         "galaxy",
+        "stellarClass",
         "water"
       ]
     },
@@ -5499,13 +6539,21 @@
     },
     "hyades/agt-yappipo-htf/discoveries-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "planets"
+      ],
+      "filled": [
+        "planets"
+      ]
     },
     "hyades/agt-yappipo-htf/discoveries-2.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "planets"
+      ],
+      "filled": [
+        "planets"
+      ]
     },
     "hyades/agt-yappipo-htf/exploration-guide-1.jpg": {
       "type": "correct",
@@ -5554,13 +6602,21 @@
     },
     "hyades/agt-yolkinn-eakso-htf/discoveries-1.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "planets"
+      ],
+      "filled": [
+        "planets"
+      ]
     },
     "hyades/agt-yolkinn-eakso-htf/discoveries-2.jpg": {
       "type": "correct",
-      "correct": [],
-      "filled": []
+      "correct": [
+        "planets"
+      ],
+      "filled": [
+        "planets"
+      ]
     },
     "hyades/agt-yolkinn-eakso-htf/exploration-guide-1.jpg": {
       "type": "correct",
@@ -5578,7 +6634,6 @@
         "economy",
         "galaxy",
         "selected",
-        "stellarClass",
         "water",
         "wealth"
       ],
@@ -5591,7 +6646,6 @@
         "economy",
         "galaxy",
         "selected",
-        "stellarClass",
         "water",
         "wealth"
       ]
@@ -5663,7 +6717,6 @@
     "isdoraijung/artissaa/galaxy-map-1.jpg": {
       "type": "correct",
       "correct": [
-        "buyPercent",
         "conflict",
         "coreDistanceLy",
         "dissonant",
@@ -5672,11 +6725,11 @@
         "galaxy",
         "selected",
         "sellPercent",
+        "stellarClass",
         "water",
         "wealth"
       ],
       "filled": [
-        "buyPercent",
         "conflict",
         "coreDistanceLy",
         "dissonant",
@@ -5685,6 +6738,7 @@
         "galaxy",
         "selected",
         "sellPercent",
+        "stellarClass",
         "water",
         "wealth"
       ]
@@ -5821,26 +6875,20 @@
     "isdoraijung/gavelses/galaxy-map-1.jpg": {
       "type": "correct",
       "correct": [
-        "buyPercent",
         "conflict",
         "coreDistanceLy",
         "dissonant",
         "economy",
         "galaxy",
-        "sellPercent",
-        "stellarClass",
         "water",
         "wealth"
       ],
       "filled": [
-        "buyPercent",
         "conflict",
         "coreDistanceLy",
         "dissonant",
         "economy",
         "galaxy",
-        "sellPercent",
-        "stellarClass",
         "water",
         "wealth"
       ]
@@ -5897,6 +6945,7 @@
         "dissonant",
         "selected",
         "sellPercent",
+        "stellarClass",
         "water"
       ],
       "filled": [
@@ -5904,6 +6953,7 @@
         "dissonant",
         "selected",
         "sellPercent",
+        "stellarClass",
         "water"
       ]
     },
@@ -5933,7 +6983,6 @@
         "galaxy",
         "selected",
         "sellPercent",
-        "stellarClass",
         "water",
         "wealth"
       ],
@@ -5947,7 +6996,6 @@
         "galaxy",
         "selected",
         "sellPercent",
-        "stellarClass",
         "water",
         "wealth"
       ]
@@ -6049,7 +7097,7 @@
         "economy",
         "galaxy",
         "selected",
-        "sellPercent",
+        "stellarClass",
         "water",
         "wealth"
       ],
@@ -6062,7 +7110,7 @@
         "economy",
         "galaxy",
         "selected",
-        "sellPercent",
+        "stellarClass",
         "water",
         "wealth"
       ]
@@ -6090,6 +7138,7 @@
         "dominantLifeform",
         "economy",
         "galaxy",
+        "stellarClass",
         "water"
       ],
       "filled": [
@@ -6099,6 +7148,7 @@
         "dominantLifeform",
         "economy",
         "galaxy",
+        "stellarClass",
         "water"
       ]
     },
@@ -6124,7 +7174,6 @@
         "economy",
         "galaxy",
         "selected",
-        "sellPercent",
         "stellarClass",
         "water",
         "wealth"
@@ -6135,7 +7184,6 @@
         "economy",
         "galaxy",
         "selected",
-        "sellPercent",
         "stellarClass",
         "water",
         "wealth"
@@ -6158,6 +7206,7 @@
     "isdoraijung/nalagdursk/galaxy-map-1.jpg": {
       "type": "correct",
       "correct": [
+        "buyPercent",
         "conflict",
         "coreDistanceLy",
         "dominantLifeform",
@@ -6168,6 +7217,7 @@
         "wealth"
       ],
       "filled": [
+        "buyPercent",
         "conflict",
         "coreDistanceLy",
         "dominantLifeform",
@@ -6242,11 +7292,9 @@
         "conflict",
         "coreDistanceLy",
         "dissonant",
-        "dominantLifeform",
         "economy",
         "galaxy",
         "selected",
-        "sellPercent",
         "stellarClass",
         "water",
         "wealth"
@@ -6256,11 +7304,9 @@
         "conflict",
         "coreDistanceLy",
         "dissonant",
-        "dominantLifeform",
         "economy",
         "galaxy",
         "selected",
-        "sellPercent",
         "stellarClass",
         "water",
         "wealth"
@@ -6333,7 +7379,6 @@
         "galaxy",
         "selected",
         "sellPercent",
-        "stellarClass",
         "water",
         "wealth"
       ],
@@ -6345,7 +7390,6 @@
         "galaxy",
         "selected",
         "sellPercent",
-        "stellarClass",
         "water",
         "wealth"
       ]
@@ -6374,6 +7418,7 @@
         "economy",
         "selected",
         "sellPercent",
+        "stellarClass",
         "water",
         "wealth"
       ],
@@ -6385,6 +7430,7 @@
         "economy",
         "selected",
         "sellPercent",
+        "stellarClass",
         "water",
         "wealth"
       ]
@@ -6487,12 +7533,14 @@
         "dissonant",
         "galaxy",
         "selected",
+        "stellarClass",
         "water"
       ],
       "filled": [
         "dissonant",
         "galaxy",
         "selected",
+        "stellarClass",
         "water"
       ]
     },
@@ -6591,7 +7639,6 @@
     "isdoraijung/yeklusa-gobor-xvi/galaxy-map-1.jpg": {
       "type": "correct",
       "correct": [
-        "buyPercent",
         "conflict",
         "coreDistanceLy",
         "dissonant",
@@ -6599,11 +7646,11 @@
         "economy",
         "galaxy",
         "sellPercent",
+        "stellarClass",
         "water",
         "wealth"
       ],
       "filled": [
-        "buyPercent",
         "conflict",
         "coreDistanceLy",
         "dissonant",
@@ -6611,6 +7658,7 @@
         "economy",
         "galaxy",
         "sellPercent",
+        "stellarClass",
         "water",
         "wealth"
       ]
@@ -6666,6 +7714,8 @@
         "dominantLifeform",
         "economy",
         "galaxy",
+        "selected",
+        "stellarClass",
         "water"
       ],
       "filled": [
@@ -6674,6 +7724,8 @@
         "dominantLifeform",
         "economy",
         "galaxy",
+        "selected",
+        "stellarClass",
         "water"
       ]
     },

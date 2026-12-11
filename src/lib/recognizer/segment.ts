@@ -49,7 +49,7 @@ const overlap = (a: Box, b: Box): number => Math.min(a.x1, b.x1) - Math.max(a.x0
  * line. `u` is the HUD scale: marks under a fifth of a unit in either direction are specks and dropped. `mode` is the
  * channel the text stands out on: `max` for coloured text (orange, green), `min` for white or grey text.
  */
-export function segmentLine(image: RgbaImage, box: Box, u: number, mode: GrayMode = 'max'): Line | null {
+export function segmentLine(image: RgbaImage, box: Box, u: number, mode: GrayMode = 'max', runGap = 1): Line | null {
   const b = clampBox(box, image.width, image.height);
   if (b.x1 - b.x0 < 2 || b.y1 - b.y0 < 2) return null;
   const gray = toGray(image, mode, b);
@@ -101,8 +101,8 @@ export function segmentLine(image: RgbaImage, box: Box, u: number, mode: GrayMod
       groups.push({ x0: m.x0, y0: m.y0, x1: m.x1, y1: m.y1, labels: [m.label] });
     }
   }
-  // The line is the run of characters with the most ink between gaps wider than a cap height; a small mark far
-  // from both neighbours is a speck.
+  // The line is the run of characters with the most ink between gaps wider than `runGap` cap heights; a small mark
+  // far from both neighbours is a speck.
   const gapAt = (i: number) => (i <= 0 || i >= groups.length ? Infinity : groups[i].x0 - groups[i - 1].x1);
   const kept = groups.filter(
     (g, i) => g.y1 - g.y0 >= 0.4 * capHeight || gapAt(i) <= 0.5 * capHeight || gapAt(i + 1) <= 0.5 * capHeight,
@@ -110,7 +110,7 @@ export function segmentLine(image: RgbaImage, box: Box, u: number, mode: GrayMod
   const runsOf: Group[][] = [];
   for (const g of kept) {
     const last = runsOf[runsOf.length - 1];
-    if (last && g.x0 - last[last.length - 1].x1 <= capHeight) last.push(g);
+    if (last && g.x0 - last[last.length - 1].x1 <= runGap * capHeight) last.push(g);
     else runsOf.push([g]);
   }
   const ink = (r: Group[]) => r.reduce((n, g) => n + (g.x1 - g.x0) * (g.y1 - g.y0), 0);

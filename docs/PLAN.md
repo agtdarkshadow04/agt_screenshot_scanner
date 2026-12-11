@@ -273,6 +273,13 @@ Rules:
   galaxy map name alone stays `read`) in which every character is above the confirmation threshold. A field
   with one source (the discoverer, planet and moon names) is confirmed that way or by the player; a name
   that is cut off or has a weak character stays `read`.
+- **Names in the game's font:** a capital I and a lowercase l are the same stroke, so names are read with the two as
+  one shape, and the **name rule** picks the letter: a capital I at the start of a word and in a word of capitals
+  only (`XVIII`, `HTF`), a lowercase l inside a word with lowercase letters. The capitals that are their lowercase
+  letter made larger (C, O, S, V, W, X, Z) are lowercase after a lowercase letter, and digits are never split by a
+  space nor a slash set apart (`Ibata 17/G8`). Every name in the corpus follows these rules. A name too long for
+  its place scrolls in it: a reading that may be part of a scrolling name is not read (§5). Planet and moon names
+  are read only when the discoveries list shows as many of each as its counts line says.
 - **Never guess:** a character or glyph below its threshold leaves the field `missing` with the crop shown,
   rather than a plausible wrong value. Thresholds are tuned on the corpus so that wrong values stay below the
   target in §10.

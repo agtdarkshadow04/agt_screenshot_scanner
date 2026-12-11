@@ -14,10 +14,12 @@ import {
   findPanelRule, listEntries, panelLineBox, PANEL_LINES, readLifeform, readList, readTrade, tradePatterns, type PanelLine,
 } from '../../src/lib/recognizer/panel';
 import { segmentLine } from '../../src/lib/recognizer/segment';
+import { discoveriesLayout } from '../../src/lib/recognizer/discoveries';
 
 const PANEL_FIELDS = [
   'selected', 'stellarClass', 'water', 'dissonant', 'dominantLifeform', 'economy', 'wealth', 'sellPercent', 'buyPercent', 'conflict',
 ] as const;
+const DISCOVERIES_FIELDS = ['name', 'planets', 'moons', 'planetNames', 'moonNames'] as const;
 import { BASELINE_FILE, loadRecognizer, loadTemplates, lockedCommit } from './corpus';
 import { decodeScreenshot } from './decode';
 import { checkResults, runCase, type Baseline, type Case, type ExpectedEntry } from './harness';
@@ -122,7 +124,7 @@ describe('screenshot fixtures', () => {
       const { fields } = scanScreenshot(image, { recognizer });
       for (const field of PANEL_FIELDS) {
         if (fields[field] === undefined) continue;
-        assert.equal(fields[field].value, shot.expected[field], `${shot.path} ${field}`);
+        assert.deepEqual(fields[field].value, shot.expected[field], `${shot.path} ${field}`);
         read += 1;
       }
       const rule = findPanelRule(image);
@@ -146,6 +148,31 @@ describe('screenshot fixtures', () => {
       }
     }
     assert.ok(read >= maps.length * 5, `${read} read`);
+  });
+
+  it('find the discoveries page\'s rows and read its fields, never a wrong value', () => {
+    const recognizer = loadRecognizer();
+    const pages = fixtures.screenshots.filter((s) => s.screenType === 'discoveries');
+    let read = 0;
+    for (const shot of pages) {
+      const image = decodeScreenshot(join(DIR, shot.path));
+      const layout = discoveriesLayout(image);
+      const { planets, moons } = shot.expected as { planets: number; moons: number };
+      // The system, then a row with the right icon for each of its planets and moons.
+      assert.ok(layout?.system, shot.path);
+      assert.equal(layout.system.scrolling, !shot.expected.name, shot.path);
+      assert.equal(layout.bodies.length, planets + moons, shot.path);
+      assert.equal(layout.bodies.filter((b) => b.kind === 'moon').length, moons, shot.path);
+      assert.equal(layout.bodies.filter((b) => b.kind === 'planet').length, planets, shot.path);
+      const { fields } = scanScreenshot(image, { recognizer });
+      for (const field of DISCOVERIES_FIELDS) {
+        if (fields[field] === undefined) continue;
+        assert.deepEqual(fields[field].value, shot.expected[field], `${shot.path} ${field}`);
+        read += 1;
+      }
+    }
+    // Most pages' counts; names only where every character is strong.
+    assert.ok(read >= pages.length * 1.5, `${read} read`);
   });
 
   it('are the corpus files as recorded, listed once each', () => {
