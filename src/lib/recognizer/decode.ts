@@ -12,7 +12,10 @@ interface Unit {
   halves?: [Float32Array, Float32Array];
 }
 
-/** A line's characters classified. */
+/**
+ * A line's characters classified. Never change one in place once it has been read: `matchPattern()` keeps what it
+ * works out about a line for the next pattern. Build a new line instead.
+ */
 export interface ClassifiedLine {
   units: Unit[];
   glyphs: Glyph[];
@@ -337,7 +340,8 @@ const log = (p: number) => Math.log(Math.max(FLOOR, p));
  * between fixed words), with the same splits, end skips and specks, and each slot's characters chosen on the best
  * alignment, its probability taken among the slot's characters. With `specks` false, no speck inside the line is left
  * out (where a speck can be a character, such as a minus sign). Null when no alignment reads the whole pattern, or a
- * literal has a character the model does not know.
+ * literal has a character the model does not know. What is worked out about the line is kept for the next pattern, so
+ * the line must not be changed after it has been matched.
  */
 export function matchPattern(line: ClassifiedLine, pattern: readonly PatternPart[], { specks = true } = {}): PatternMatch | null {
   const cache = lineCache(line);
