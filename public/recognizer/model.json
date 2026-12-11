@@ -8,6 +8,6 @@
     72
   ],
   "charset": "%'(),-./0123456789:ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz¦",
-  "sha256": "e15b3b855e0498426163b5ce846618d84a7da6ba004ed08f3c974dbb1351b569",
+  "sha256": "86d7ab7905668836da7a5c424168ced04bf5e32e051ff0f9ac9b630be79ca7d0",
   "licence": "CC0 1.0 for the contributors' rights in the screenshots it was trained on (public/recognizer/LICENSE). The game font is Hello Games' (No Man's Sky). Trained on the agt_screenshot_scanner_corpus screenshots by tools/train/."
 }

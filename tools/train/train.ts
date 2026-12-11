@@ -90,6 +90,8 @@ interface LineKind {
   cut: (shot: Shot) => { box: Box; mode: GrayMode; runGap?: number } | null;
   /** The texts it may show for the screenshot's expected values and the system's record; null when unknown. */
   texts: (entry: Entry, record: Entry, shot: Shot) => string[] | null;
+  /** Characters whose pictures in this line are not trained on: a shape that other characters share here. */
+  leaveOut?: string;
 }
 
 /** A field as the scanner reads it from the lines (classified), and, for a closed list, without its expected value. */
@@ -188,6 +190,9 @@ const LINES: LineKind[] = [
       const layout = shot.discoveries();
       return layout && { box: layout.counts, mode: DISCOVERIES_TEXT, runGap: COUNTS_RUN_GAP };
     },
+    // This line's 1 is a bare stem, the shape of I and l: trained as a 1 it weakens the 1 of every other line.
+    // `readCounts()` takes a 1 from its singular word.
+    leaveOut: '1',
     texts: (e) => (typeof e.planets === 'number' && typeof e.moons === 'number' ? [countsText(e.planets, e.moons)] : null),
   },
   {
@@ -331,7 +336,7 @@ async function main(): Promise<void> {
   
   // Cut the lines and label their characters.
   const examples: Example[] = [];
-  const labelled: { system: string; text: string; pictures: Float32Array[]; pairs: Float32Array[] }[] = [];
+  const labelled: { system: string; text: string; leaveOut: string; pictures: Float32Array[]; pairs: Float32Array[] }[] = [];
   const screenTypes = new Set(LINES.map((l) => l.screenType));
   const shots = index.screenshots.filter((s) => s.use.includes('train') && screenTypes.has(s.screenType));
   for (const shot of shots.sort((a, b) => byCode(a.path, b.path))) {
@@ -362,7 +367,7 @@ async function main(): Promise<void> {
         for (const text of texts) {
           const found = line && labelLine(line, text.replace(/ /g, '').length);
           if (found) {
-            labelled.push({ system, text: text.replace(/ /g, ''), ...found });
+            labelled.push({ system, text: text.replace(/ /g, ''), leaveOut: kind.leaveOut ?? '', ...found });
             break;
           }
         }
@@ -372,8 +377,8 @@ async function main(): Promise<void> {
     examples.push({ system, path: shot.path, screenType: shot.screenType, entry, lines, kinds });
   }
   const charset = [...new Set(labelled.flatMap((l) => [...l.text]))].sort(byCode).join('') + PAIR;
-  const samples: Sample[] = labelled.flatMap(({ system, text, pictures, pairs }) => [
-    ...pictures.map((features, i) => ({ system, label: charset.indexOf(text[i]), features })),
+  const samples: Sample[] = labelled.flatMap(({ system, text, leaveOut, pictures, pairs }) => [
+    ...pictures.flatMap((features, i) => (leaveOut.includes(text[i]) ? [] : [{ system, label: charset.indexOf(text[i]), features }])),
     ...pairs.map((features) => ({ system, label: charset.indexOf(PAIR), features })),
   ]);
   const systems = [...new Set(examples.map((e) => e.system))].sort(byCode);

@@ -9,6 +9,7 @@ import { clampBox, uiScale, type Box, type GrayMode, type RgbaImage } from '../i
 import type { ClassifiedLine, PatternPart } from './decode';
 import { DISTANCE_THRESHOLDS, GALAXY_THRESHOLDS, textStatus, type TextReading } from './galaxy';
 import { readName, type NameReading } from './names';
+import { GLYPH_SIZE } from './segment';
 import { choosePattern } from './panel';
 
 /** The page's text is white or grey on darker rows. */
@@ -49,8 +50,11 @@ export function findHeaderBar(image: RgbaImage): HeaderBar | null {
 export const DISCOVERIES_LAYOUT = {
   /** The header's title: where its text starts (after the pencil icon) and where it is clipped. */
   title: { x0: 90, start: 104, x1: 664, y0: -8, y1: 38 },
-  /** "4 PLANETS / 2 MOONS" (or "3 PLANETS"), under the name and the "Discovered … by" line. */
-  counts: { x0: 5, x1: 500, y0: 88, y1: 117 },
+  /**
+   * "4 PLANETS / 2 MOONS" (or "3 PLANETS"), under the name and the "Discovered … by" line: from past the frame line
+   * some pages show at the left (to 1 unit in from 5), well before the text (16 units in).
+   */
+  counts: { x0: 10, x1: 500, y0: 88, y1: 117 },
   /** The list's first row's top, the distance between rows, a row's height and the number of rows shown. */
   list: { top: 86, pitch: 60, height: 51, rows: 11 },
   /** Where a system row and a planet or moon row (indented) start. */
@@ -245,6 +249,15 @@ export interface CountsReading {
   moons?: TextReading<number>;
 }
 
+/** The classes a bare stem is read as, the counts line's 1 included. */
+const STEM_CLASSES = ['1', 'I', 'l', 'i'];
+/**
+ * The counts line's 1, as a share of the stem classes and a width in cap heights. On the corpus, every 1 is read at 0.90
+ * or more and measures 0.24 to 0.29; every other digit is read at 0.01 or less and measures 0.57 or more.
+ */
+const STEM_MASS = 0.75;
+const STEM_WIDTH = 0.4;
+
 /** "4 PLANETS / 2 MOONS", "1 PLANET / 1 MOON", "3 PLANETS": each number with its status; none without moons is 0. */
 export function readCounts(line: ClassifiedLine): CountsReading {
   const choice = choosePattern(line, COUNT_PATTERNS);
@@ -257,10 +270,20 @@ export function readCounts(line: ClassifiedLine): CountsReading {
   if (!words) return {};
   const number = (at: number, plural: boolean): TextReading<number> | null => {
     const digits = choice.match.parts[at];
+    // A singular word says the number: "1 MOON". This 1 is a bare stem, the shape of I and l, which the network is
+    // not trained on (`leaveOut` in the training tool), so it is checked as a stem: one whole character, narrow, and
+    // read mostly as one of the stem classes. Any other digit before a word whose S was lost is not a 1.
+    if (!plural) {
+      const [from, to] = choice.match.spans[at];
+      const unit = line.units[from];
+      const stem = STEM_CLASSES.reduce((s, c) => s + (line.index.has(c) ? unit.whole[line.index.get(c)!] : 0), 0);
+      const narrow = line.glyphs[from].features[GLYPH_SIZE * GLYPH_SIZE] <= STEM_WIDTH;
+      return to - from === 1 && digits.text.length === 1 && narrow && stem >= STEM_MASS ? { value: 1, status: words } : null;
+    }
     const status = textStatus({ weakest: Math.min(...digits.probabilities) }, DISTANCE_THRESHOLDS);
     const value = Number(digits.text);
-    // The word must agree with the number: "1 PLANET", "2 PLANETS".
-    if (!status || /^0./.test(digits.text) || (value === 1) === plural) return null;
+    // A plural word never follows 1: "2 PLANETS".
+    if (!status || /^0./.test(digits.text) || value === 1) return null;
     return { value, status: status === 'confirmed' && words === 'confirmed' ? 'confirmed' : 'read' };
   };
   const out: CountsReading = {};
