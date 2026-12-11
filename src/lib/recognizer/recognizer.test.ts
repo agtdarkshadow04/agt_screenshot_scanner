@@ -275,6 +275,32 @@ describe('text recognizer', () => {
       ],
     };
     assert.equal(readName(turner)?.value, 'Turner');
+    // A mark read confidently as one t but as wide as two touching ones is two: its halves, or no name at all.
+    const touching = (halves: boolean) => {
+      const line = wordsOf('Eanett');
+      const tt = glyph(CHARSET.indexOf('t'));
+      tt.features[GLYPH_SIZE * GLYPH_SIZE] = 1.14;
+      const t = glyph(CHARSET.indexOf('t')).features;
+      line.glyphs.splice(4, 2, { ...tt, gapBefore: 0.1, ...(halves ? { halves: [t, t] as [Float32Array, Float32Array] } : {}) });
+      return readName(classifyLine(model, line))?.value ?? null;
+    };
+    assert.equal(touching(true), 'Eanett');
+    assert.equal(touching(false), null);
+    // Three touching letters split in two: a half still too wide for its letter leaves the name unread.
+    const three = wordsOf('Eanettl');
+    const ttl = glyph(CHARSET.indexOf('t'));
+    ttl.features[GLYPH_SIZE * GLYPH_SIZE] = 1.5;
+    const wideT = glyph(CHARSET.indexOf('t')).features;
+    wideT[GLYPH_SIZE * GLYPH_SIZE] = 0.9;
+    three.glyphs.splice(4, 3, { ...ttl, gapBefore: 0.1, halves: [glyph(CHARSET.indexOf('t')).features, wideT] });
+    assert.equal(readName(classifyLine(model, three)), null);
+    // An apostrophe or a full stop wider than a stem is not one.
+    const apostrophe = (width: number) => {
+      const line = wordsOf("Ka'sa");
+      line.glyphs[2].features[GLYPH_SIZE * GLYPH_SIZE] = width;
+      return readName(classifyLine(model, line))?.value ?? null;
+    };
+    assert.deepEqual([apostrophe(0.2), apostrophe(0.5)], ["Ka'sa", null]);
     // A weak character: read below the confirmation threshold, nothing below the reading one.
     const weak = (p: number) => {
       const line = classifyLine(model, wordsOf('Uzenu'));
