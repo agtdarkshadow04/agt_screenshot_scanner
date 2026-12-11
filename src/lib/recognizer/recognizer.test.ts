@@ -212,20 +212,27 @@ describe('text recognizer', () => {
     // A mark the network finds likelier two touching characters than one stays in doubt, even when every name
     // character it might be is weaker still: "rn" read whole is not a confident "m".
     const paired = echoModel(CHARSET + PAIR);
-    const turner = classifyLine(paired, wordsOf('Turner'));
-    turner.units.splice(3, 2, {
-      whole: Object.assign(new Float32Array(CHARSET.length + 1), { [CHARSET.indexOf('m')]: 0.4, [CHARSET.length]: 0.6 }),
-      halves: [turner.units[3].whole, turner.units[4].whole],
-    });
-    turner.glyphs.splice(3, 2, turner.glyphs[3]);
+    const plain = classifyLine(paired, wordsOf('Turner'));
+    const turner = {
+      ...plain,
+      units: [
+        ...plain.units.slice(0, 3),
+        {
+          whole: Object.assign(new Float32Array(CHARSET.length + 1), { [CHARSET.indexOf('m')]: 0.4, [CHARSET.length]: 0.6 }),
+          halves: [plain.units[3].whole, plain.units[4].whole] as [Float32Array, Float32Array],
+        },
+        ...plain.units.slice(5),
+      ],
+      glyphs: [...plain.glyphs.slice(0, 4), ...plain.glyphs.slice(5)],
+    };
     assert.equal(readName(turner)?.value, 'Turner');
     // A weak character: read below the confirmation threshold, nothing below the reading one.
     const weak = (p: number) => {
       const line = classifyLine(model, wordsOf('Uzenu'));
-      line.units[2].whole.fill(0);
-      line.units[2].whole[CHARSET.indexOf('e')] = p;
-      line.units[2].whole[CHARSET.indexOf('c')] = 1 - p;
-      return readName(line);
+      const whole = new Float32Array(line.units[2].whole.length);
+      whole[CHARSET.indexOf('e')] = p;
+      whole[CHARSET.indexOf('c')] = 1 - p;
+      return readName({ ...line, units: line.units.map((unit, i) => (i === 2 ? { whole } : unit)) });
     };
     assert.deepEqual([weak(0.97)?.status, weak(0.93)?.status, weak(0.8)], ['confirmed', 'read', null]);
     // A gap that could be a space or a letter gap leaves the name unread.
