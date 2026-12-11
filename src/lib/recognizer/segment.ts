@@ -20,9 +20,10 @@ export interface Glyph {
   gapBefore: number;
   features: Float32Array;
   /**
-   * Whether it is a stem with its dot, as an i or a j: two marks sharing columns, the upper one small (at most
-   * `DOT_SIZE` cap heights each way) and wholly above the other. A stroke broken in two, or with a stray mark below
-   * it, is not.
+   * Whether it may be a stem with its dot, as an i or a j: two marks sharing columns, the upper one small (at most
+   * `DOT_SIZE` cap heights each way) and wholly above the other, which rises no higher than `STEM_RISE` above the
+   * baseline. A stroke broken in the middle, or with a stray mark below it, is not; one broken near its top can look
+   * the same, so the name reader also asks the network (`readName()`).
    */
   dotted: boolean;
   /**
@@ -128,7 +129,7 @@ export function segmentLine(image: RgbaImage, box: Box, u: number, mode: GrayMod
       box: { x0: g.x0 + b.x0, y0: g.y0 + b.y0, x1: g.x1 + b.x0, y1: g.y1 + b.y0 },
       gapBefore: i > 0 ? (g.x0 - line[i - 1].x1) / capHeight : Infinity,
       features: features(g, g.labels),
-      dotted: isDotted(g.parts, capHeight),
+      dotted: isDotted(g.parts, capHeight, baseline),
     };
     if (g.x1 - g.x0 > SPLIT_WIDTH * capHeight && g.x1 - g.x0 <= SPLIT_MAX * capHeight) {
       const cut = leastInkColumn(labels, gray.width, g);
@@ -143,12 +144,18 @@ export function segmentLine(image: RgbaImage, box: Box, u: number, mode: GrayMod
 
 /** The most a dot measures each way, in cap heights. */
 const DOT_SIZE = 0.35;
+/**
+ * The most a dotted stem rises above the baseline, in cap heights: an i's stem stops at the x-height (0.72 to 0.74 in
+ * the corpus), a stroke's lower piece reaches higher unless it broke near its top.
+ */
+const STEM_RISE = 0.85;
 
-/** Whether two joined marks are a stem and its dot: the upper one small and wholly above the other. */
-function isDotted(parts: Box[], cap: number): boolean {
+/** Whether two joined marks may be a stem and its dot: the upper one small and wholly above a stem as low as an i's. */
+function isDotted(parts: Box[], cap: number, baseline: number): boolean {
   if (parts.length !== 2) return false;
   const [dot, stem] = [...parts].sort((a, b) => a.y0 - b.y0);
-  return dot.y1 <= stem.y0 && dot.y1 - dot.y0 <= DOT_SIZE * cap && dot.x1 - dot.x0 <= DOT_SIZE * cap;
+  return dot.y1 <= stem.y0 && dot.y1 - dot.y0 <= DOT_SIZE * cap && dot.x1 - dot.x0 <= DOT_SIZE * cap
+    && baseline - stem.y0 <= STEM_RISE * cap;
 }
 
 /** The column in the middle part of a box (30–70% of its width) with the fewest of its own pixels. */

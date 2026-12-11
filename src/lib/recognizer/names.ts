@@ -166,8 +166,9 @@ export function readName(line: ClassifiedLine, thresholds: TextThresholds = NAME
     let p = choice.p;
     if (choice.heights && x === null) p = choice.own;
     else if (choice.heights && height >= CASE_RISE * x!) {
-      // A tall stroke with its dot is an i, without one an I or an l; for a half, the network's reading.
-      char = choice.heights.stem && dotted ? choice.heights.short : choice.heights.tall;
+      // A tall stroke with its dot is an i, without one an I or an l; for a half, the network's reading. A stroke broken
+      // near its top looks dotted too, so a dotted stem is an i only when the network also reads it as one.
+      char = choice.heights.stem && dotted && choice.char === choice.heights.short ? choice.heights.short : choice.heights.tall;
       p = choice.heights.stem && dotted !== undefined ? choice.p : choice.heights.tallP;
     } else if (choice.heights) char = choice.heights.short;
     // A space only where one may be: never between digits or beside a slash.

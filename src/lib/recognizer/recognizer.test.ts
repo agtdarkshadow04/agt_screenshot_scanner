@@ -219,6 +219,10 @@ describe('text recognizer', () => {
       dotted.glyphs[at].dotted = true;
     }
     assert.equal(readName(classifyLine(model, dotted))?.value, 'Wiki');
+    // A stroke broken near its top may look dotted: it stays an I or an l unless the network reads an i.
+    const broken = wordsOf('Ruhll A23');
+    broken.glyphs[4].dotted = true;
+    assert.equal(readName(classifyLine(model, broken))?.value, 'Ruhll A23');
     // A stroke is an i when it is short, and an I or an l when it is tall and one mark, whichever the network reads.
     for (const [read, shown] of [
       ['Nubri Viii', 'Nubri VIII'],
@@ -438,6 +442,22 @@ describe('text recognizer', () => {
     const pieces = segmentLine(broken, { x0: 0, y0: 0, x1: width, y1: height }, 1)!;
     assert.equal(pieces.glyphs.length, 3);
     assert.deepEqual(pieces.glyphs.map((g) => g.dotted), [false, false, false]);
+    // An i's stem stops at the x-height; a stroke broken right under its top still rises above it (cap height 20).
+    const tops: RgbaImage = { width, height: 40, data: new Uint8ClampedArray(width * 40 * 4) };
+    for (let i = 3; i < width * 40 * 4; i += 4) tops.data[i] = 255;
+    const mark = (x0: number, y0: number, x1: number, y1: number) => {
+      for (let y = y0; y < y1; y += 1) for (let x = x0; x < x1; x += 1) tops.data.set([255, 255, 255, 255], (y * width + x) * 4);
+    };
+    mark(5, 10, 8, 30); // l
+    mark(12, 10, 15, 11); // a stroke broken right under its top
+    mark(12, 12, 15, 30);
+    mark(20, 12, 23, 15); // an i: its dot, and its stem up to the x-height
+    mark(20, 16, 23, 30);
+    mark(28, 10, 31, 30); // two more l's, so the line's top is the l's
+    mark(34, 10, 37, 30);
+    const high = segmentLine(tops, { x0: 0, y0: 0, x1: width, y1: 40 }, 1)!;
+    assert.equal(high.capHeight, 20);
+    assert.deepEqual(high.glyphs.map((g) => g.dotted), [false, false, true, false, false]);
     assert.equal(line.glyphs[0].gapBefore, Infinity);
     assert.equal(line.glyphs[1].gapBefore, 0.4);
     // Touching characters are offered in halves; a bar wider than two characters is not.
